@@ -1,0 +1,105 @@
+{
+  "title": {
+    "en": "Good to know",
+    "fr": "Bon à savoir",
+    "ar": "معلومات مفيدة"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "A few points that make a smart home project easier."
+      },
+      {
+        "h2": "Before you start"
+      },
+      {
+        "ul": [
+          "Decide early: wired systems such as KNX are easiest before the walls are closed.",
+          "Plan the network first: cameras, panels and phones all depend on it.",
+          "Keep a neutral wire in the switch boxes; it widens the choice of devices.",
+          "Think in scenes (evening, sleep, away) rather than in buttons."
+        ]
+      },
+      {
+        "h2": "Papers to keep"
+      },
+      {
+        "ul": [
+          "The plan of circuits and the list of devices.",
+          "Warranties and manuals.",
+          "Passwords and the KNX project file."
+        ]
+      },
+      {
+        "h2": "Safety"
+      },
+      {
+        "p": "Electrical and security work is carried out by qualified, authorised people, under the rules of the emirate."
+      }
+    ],
+    "fr": [
+      {
+        "p": "Quelques points qui facilitent un projet de maison connectée."
+      },
+      {
+        "h2": "Avant de commencer"
+      },
+      {
+        "ul": [
+          "Décidez tôt : un système filaire comme KNX se pose plus facilement avant la fermeture des murs.",
+          "Prévoyez d'abord le réseau : caméras, écrans et téléphones en dépendent.",
+          "Gardez un neutre dans les boîtes d'interrupteurs : le choix d'appareils est plus large.",
+          "Pensez en scènes (soirée, nuit, absence) plutôt qu'en boutons."
+        ]
+      },
+      {
+        "h2": "Documents à garder"
+      },
+      {
+        "ul": [
+          "Le plan des circuits et la liste des appareils.",
+          "Les garanties et les notices.",
+          "Les mots de passe et le fichier du projet KNX."
+        ]
+      },
+      {
+        "h2": "Sécurité"
+      },
+      {
+        "p": "Les travaux électriques et de sécurité sont confiés à des personnes qualifiées et autorisées, selon les règles de l'émirat."
+      }
+    ],
+    "ar": [
+      {
+        "p": "نقاط تسهّل مشروع المنزل الذكي."
+      },
+      {
+        "h2": "قبل أن تبدأ"
+      },
+      {
+        "ul": [
+          "قرّر مبكراً: الأنظمة السلكية مثل KNX أسهل قبل إغلاق الجدران.",
+          "خطّط للشبكة أولاً: الكاميرات واللوحات والهواتف تعتمد عليها.",
+          "احتفظ بخط محايد في علب المفاتيح، فهو يوسّع خيارات الأجهزة.",
+          "فكّر بالمشاهد (مساء، نوم، غياب) لا بالأزرار."
+        ]
+      },
+      {
+        "h2": "مستندات تحتفظ بها"
+      },
+      {
+        "ul": [
+          "مخطط الدوائر وقائمة الأجهزة.",
+          "الضمانات وكتيبات الاستعمال.",
+          "كلمات المرور وملف مشروع KNX."
+        ]
+      },
+      {
+        "h2": "السلامة"
+      },
+      {
+        "p": "أعمال الكهرباء والأمان ينفّذها أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+      }
+    ]
+  }
+}

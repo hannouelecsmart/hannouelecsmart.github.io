@@ -1,0 +1,87 @@
+{
+  "title": {
+    "en": "Terms of Use",
+    "fr": "Conditions d'utilisation",
+    "ar": "شروط الاستخدام"
+  },
+  "body": {
+    "en": [
+      {
+        "h2": "About this website"
+      },
+      {
+        "p": "A guide to smart homes, with a device catalogue and a planner. Nothing is sold, installed or quoted on this website, and advice given by message is general: it is not a quote, a design or an order."
+      },
+      {
+        "h2": "Catalogue"
+      },
+      {
+        "p": "Devices are described for reference. Check current specifications with the manufacturer, and availability, approvals and permits in the UAE with a licensed supplier."
+      },
+      {
+        "h2": "Security and electrical work"
+      },
+      {
+        "p": "In Dubai, security equipment is supplied and installed by SIRA-licensed companies, and electrical work by licensed contractors. This website offers neither."
+      },
+      {
+        "h2": "Brands"
+      },
+      {
+        "p": "Brand names and logos belong to their owners and only identify the devices. This website does not represent them."
+      }
+    ],
+    "fr": [
+      {
+        "h2": "À propos du site"
+      },
+      {
+        "p": "Un guide de la maison connectée, avec catalogue et planificateur. Rien n'est vendu, posé ni chiffré sur ce site ; le conseil donné par message est général : ce n'est ni un devis, ni une étude, ni une commande."
+      },
+      {
+        "h2": "Catalogue"
+      },
+      {
+        "p": "Les appareils sont décrits à titre de référence. Vérifiez les caractéristiques auprès du fabricant, et la disponibilité, les homologations et autorisations aux Émirats auprès d'un fournisseur agréé."
+      },
+      {
+        "h2": "Sécurité et électricité"
+      },
+      {
+        "p": "À Dubaï, les équipements de sécurité sont fournis et posés par des entreprises agréées SIRA, et l'électricité par des entreprises agréées. Ce site ne propose ni l'un ni l'autre."
+      },
+      {
+        "h2": "Marques"
+      },
+      {
+        "p": "Les noms et logos appartiennent à leurs propriétaires et servent seulement à identifier les appareils. Le site ne les représente pas."
+      }
+    ],
+    "ar": [
+      {
+        "h2": "عن الموقع"
+      },
+      {
+        "p": "دليل للمنزل الذكي مع كتالوج ومخطِّط. لا يُباع شيء على الموقع ولا يُركَّب ولا يُسعَّر، والاستشارة عبر الرسائل عامة: ليست عرض سعر ولا تصميماً ولا طلباً."
+      },
+      {
+        "h2": "الكتالوج"
+      },
+      {
+        "p": "تُعرض الأجهزة للمرجع. تحقّق من المواصفات لدى المصنّع، ومن التوفر والاعتمادات والتصاريح في الإمارات لدى مورّد مرخّص."
+      },
+      {
+        "h2": "الأمان والكهرباء"
+      },
+      {
+        "p": "في دبي تُورَّد معدات الأمن وتُركَّب عبر شركات مرخّصة من SIRA، والكهرباء عبر مقاولين مرخّصين. هذا الموقع لا يعرض أياً منهما."
+      },
+      {
+        "h2": "العلامات"
+      },
+      {
+        "p": "أسماء العلامات وشعاراتها ملك لأصحابها وتُستعمل للتعريف بالأجهزة فقط، والموقع لا يمثّلها."
+      }
+    ]
+  }
+}

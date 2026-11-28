@@ -1,0 +1,74 @@
+{
+  "id": "sonoff-zbmini-extreme",
+  "brand": "SONOFF",
+  "title": {
+    "en": "SONOFF ZBMINI Extreme",
+    "fr": "SONOFF ZBMINI Extreme",
+    "ar": "سونوف ZBMINI Extreme"
+  },
+  "short_description": {
+    "en": "Ultra-compact Zigbee 3.0 smart switch.",
+    "fr": "Interrupteur intelligent Zigbee 3.0 ultra-compact.",
+    "ar": "مفتاح ذكي Zigbee 3.0 فائق الصغر."
+  },
+  "description": {
+    "en": "The ZBMINI Extreme is a tiny smart switch designed to slip behind your existing wall switch and turn any ordinary light or appliance into a smart one — without changing how it looks. It's so compact it fits even the tightest European wall boxes, and it keeps your familiar wall switch fully functional so the rest of your household won't notice anything new. Because it speaks Zigbee, it also helps strengthen your smart home's mesh network, making nearby devices more reliable. It pairs seamlessly with Home Assistant, Zigbee2MQTT, and most major Zigbee hubs, giving you remote control, automations, and voice control through Alexa or Google Home.",
+    "fr": "Le ZBMINI Extreme est un minuscule interrupteur intelligent conçu pour se glisser derrière votre interrupteur mural existant et rendre n'importe quelle lumière ou appareil intelligent — sans rien changer à l'apparence de votre installation. Si compact qu'il s'intègre même dans les boîtiers les plus étroits, il préserve le fonctionnement habituel de votre interrupteur mural pour que personne ne remarque le changement. Comme il utilise Zigbee, il renforce aussi le réseau mesh de votre maison connectée et améliore la fiabilité des appareils voisins. Il s'intègre parfaitement avec Home Assistant, Zigbee2MQTT et la plupart des hubs Zigbee, vous offrant contrôle à distance, automatisations et commande vocale via Alexa ou Google Home.",
+    "ar": "ZBMINI Extreme هو مفتاح ذكي صغير جداً مصمم ليُركَّب خلف مفتاح الحائط الموجود لديك ويحوّل أي إضاءة أو جهاز عادي إلى جهاز ذكي — دون تغيير شكل التركيب. حجمه الصغير جداً يسمح بتركيبه حتى في أضيق علب الحائط، ويحافظ على عمل مفتاح الحائط بشكله الطبيعي حتى لا يلاحظ أحد في المنزل أي تغيير. ولأنه يستعمل Zigbee، فإنه يقوّي أيضاً شبكة mesh في منزلك الذكي ويجعل الأجهزة المجاورة أكثر استقراراً. يتكامل بسلاسة مع Home Assistant وZigbee2MQTT ومعظم Zigbee hubs، مما يمنحك التحكم عن بُعد والأتمتة والتحكم الصوتي عبر Alexa أو Google Home."
+  },
+  "technology": [
+    "Zigbee"
+  ],
+  "product_type": "Smart Relay",
+  "installation": "Behind wall switch",
+  "specs": {
+    "en": {
+      "Power Supply": "100–240 VAC, 50/60Hz",
+      "Max Load": "10A (2,400W @ 240V)",
+      "Wireless Protocol": "Zigbee 3.0",
+      "Zigbee Router": "Yes (up to 64 end devices)",
+      "Neutral Wire": "Required",
+      "Compatible Switches": "Momentary, Door contact, SPDT, Rocker",
+      "Housing Material": "PC V0 (flame-retardant)",
+      "Dimensions": "39.5 × 33 × 16.8 mm",
+      "Operating Temperature": "-10°C to 40°C",
+      "Humidity": "5% to 95% RH (non-condensing)",
+      "Hub Required": "Yes (Zigbee hub)"
+    },
+    "fr": {
+      "Alimentation": "100–240 VAC, 50/60Hz",
+      "Charge Max": "10A (2 400W @ 240V)",
+      "Protocole Sans Fil": "Zigbee 3.0",
+      "Routeur Zigbee": "Oui (jusqu'à 64 appareils)",
+      "Fil Neutre": "Requis",
+      "Interrupteurs Compatibles": "Momentané, Contact de porte, SPDT, Bascule",
+      "Matériau": "PC V0 (ignifugé)",
+      "Dimensions": "39,5 × 33 × 16,8 mm",
+      "Température de Fonctionnement": "-10°C à 40°C",
+      "Humidité": "5% à 95% HR (sans condensation)",
+      "Hub Requis": "Oui (hub Zigbee)"
+    },
+    "ar": {
+      "مصدر الطاقة": "100–240 فولت متردد، 50/60 هرتز",
+      "أقصى حمولة": "10 أمبير (2,400 واط عند 240 فولت)",
+      "بروتوكول لاسلكي": "Zigbee 3.0",
+      "موجه Zigbee": "نعم (حتى 64 جهاز)",
+      "سلك محايد": "مطلوب",
+      "المفاتيح المتوافقة": "لحظي، ملامس باب، SPDT، هزاز",
+      "المادة": "PC V0 (مقاوم للحريق)",
+      "الأبعاد": "39.5 × 33 × 16.8 مم",
+      "درجة حرارة التشغيل": "-10 إلى 40 درجة مئوية",
+      "الرطوبة": "5% إلى 95% (بدون تكثف)",
+      "موزع مطلوب": "نعم (موزع Zigbee)"
+    }
+  },
+  "images": [
+    "sonoff-zbmini-extreme.png"
+  ],
+  "files": [
+    {
+      "name": "Knowledge Base",
+      "url": "https://help.sonoff.tech/docs/zbminir2"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Draft: not for search engines yet. At launch replace with the block in docs/LAUNCH.md
+User-agent: *
+Disallow: /

@@ -1,0 +1,18 @@
+{
+  "id": "reyee",
+  "brand": "Reyee",
+  "country_of_origin": "China",
+  "founded": 2019,
+  "website": "https://reyee.ruijie.com/en-global/",
+  "logo": "/assets/brands/reyee.svg",
+  "tagline": {
+    "en": "Cloud-managed networking for small and medium businesses, by Ruijie.",
+    "fr": "Réseaux managés dans le cloud pour PME, par Ruijie.",
+    "ar": "شبكات مُدارة من السحابة للشركات الصغيرة والمتوسطة، من Ruijie."
+  },
+  "description": {
+    "en": "Reyee is the SMB-focused networking brand of Ruijie Networks, a top-tier Chinese networking vendor, positioned to bring cloud-managed Wi-Fi and switching to small and medium businesses worldwide. Its lineup spans wireless access points, managed and PoE switches, routers, firewalls and a unified cloud management platform. The brand targets hospitality, retail, education, warehousing and small offices that need professional-grade networking without enterprise complexity or pricing. Its distinguishing strength is the combination of carrier-grade radio engineering inherited from its parent and a free cloud controller designed for simple, secure deployment — letting installers manage many sites from a single dashboard.",
+    "fr": "Reyee est la marque réseau dédiée aux PME de Ruijie Networks, un acteur chinois majeur du networking, positionnée pour apporter le Wi-Fi et le switching managés dans le cloud aux petites et moyennes entreprises du monde entier. Sa gamme couvre les points d'accès sans fil, switches managés et PoE, routeurs, pare-feu et une plateforme de gestion cloud unifiée. La marque cible l'hôtellerie, le retail, l'éducation, la logistique et les petits bureaux qui ont besoin d'un networking professionnel sans la complexité ni les prix d'une solution entreprise. Sa force distinctive est l'alliance d'une ingénierie radio de niveau opérateur, héritée de sa maison mère, et d'un contrôleur cloud gratuit pensé pour un déploiement simple et sécurisé — permettant aux installateurs de gérer plusieurs sites depuis un seul tableau de bord.",
+    "ar": "Reyee هي العلامة الشبكية المخصّصة للشركات الصغيرة والمتوسطة من Ruijie Networks، أحد كبار مزوّدي الشبكات الصينيين، أُطلقت لتقديم Wi-Fi وswitching مُدارَين من السحابة للشركات الصغيرة والمتوسطة حول العالم. تغطّي تشكيلتها Access Points لاسلكية، وSwitches مُدارة وPoE، وRouters، وFirewalls، ومنصّة إدارة سحابية موحّدة. تستهدف العلامة قطاع الفنادق والتجزئة والتعليم والمستودعات والمكاتب الصغيرة التي تحتاج شبكة احترافية دون تعقيد حلول المؤسسات أو أسعارها. ميزتها الأبرز الجمع بين هندسة لاسلكية بمستوى المشغّلين موروثة من الشركة الأمّ، وcloud controller مجاني مصمَّم للنشر السهل والآمن — يمنح المركّبين القدرة على إدارة عدّة مواقع من dashboard واحد."
+  }
+}

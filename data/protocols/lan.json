@@ -1,0 +1,119 @@
+{
+  "id": "lan",
+  "name": "LAN",
+  "match": ["LAN", "PoE"],
+  "standard": "IEEE 802.3",
+  "seo_title": {
+    "en": "Wired LAN and PoE: cameras, Wi-Fi, intercoms",
+    "fr": "LAN filaire et PoE : caméras, Wi-Fi, visiophones",
+    "ar": "شبكة LAN سلكية وPoE: كاميرات وWi-Fi واتصال داخلي"
+  },
+  "kicker": {
+    "en": "Wired network · Ethernet",
+    "fr": "Réseau filaire · Ethernet",
+    "ar": "شبكة سلكية · Ethernet"
+  },
+  "tagline": {
+    "en": "The wired backbone of the house — internet, cameras, intercoms, Wi-Fi access points and smart systems — with PoE power on the same cable.",
+    "fr": "L'épine dorsale filaire de la maison — internet, caméras, visiophones, points d'accès Wi-Fi et domotique — avec l'alimentation PoE sur le même câble.",
+    "ar": "العمود الفقري السلكي للبيت — الإنترنت والكاميرات والاتصال الداخلي ونقاط وصول Wi-Fi والأنظمة الذكية — مع طاقة PoE على نفس الكابل."
+  },
+  "medium": {
+    "en": "Network cable · PoE",
+    "fr": "Câble réseau · PoE",
+    "ar": "كابل شبكة · PoE"
+  },
+  "description": {
+    "en": "The LAN is the wired network of the house: Ethernet cables run from the router and a switch to everything that needs a fast, stable connection — computers and TVs, security cameras and their recorder, video intercoms, Wi-Fi access points and smart-home systems. With PoE (Power over Ethernet) the same cable also powers the device, so a camera on the façade, a door station or a ceiling access point needs no socket of its own. Cameras on a cable record around the clock without dropping out, and the Wi-Fi in a large house is only as good as this backbone: access points wired to the switch cover every floor. Smart-home systems plug in too — KNX through an IP interface, hubs and panel modules on a cable instead of the Wi-Fi.",
+    "fr": "Le LAN est le réseau filaire de la maison : des câbles Ethernet partent du routeur et d'un switch vers tout ce qui a besoin d'une connexion rapide et stable — ordinateurs et TV, caméras de surveillance et leur enregistreur, visiophones, points d'accès Wi-Fi et domotique. Avec le PoE (Power over Ethernet), le même câble alimente aussi l'appareil : une caméra en façade, une platine de rue ou un point d'accès au plafond n'ont pas besoin de prise. Les caméras sur câble enregistrent en continu sans décrocher, et dans une grande maison le Wi-Fi ne vaut que ce que vaut cette épine dorsale : des points d'accès câblés au switch couvrent chaque étage. La domotique s'y branche aussi — KNX par une interface IP, passerelles et modules de tableau sur câble plutôt qu'en Wi-Fi.",
+    "ar": "شبكة LAN هي الشبكة السلكية للبيت: كابلات Ethernet تمتد من الراوتر ومن محوّل الشبكة إلى كل ما يحتاج اتصالاً سريعاً ومستقراً — الحواسيب والتلفاز، وكاميرات المراقبة وجهاز تسجيلها، وأنظمة الاتصال الداخلي بالفيديو، ونقاط وصول Wi-Fi، وأنظمة المنزل الذكي. ومع PoE (الطاقة عبر Ethernet) يغذّي نفس الكابل الجهاز بالكهرباء أيضاً، فلا تحتاج كاميرا الواجهة أو وحدة الباب أو نقطة الوصول في السقف إلى مقبس خاص بها. والكاميرات الموصولة بالكابل تسجّل على مدار الساعة دون انقطاع، وجودة Wi-Fi في البيوت الكبيرة بقدر جودة هذا العمود الفقري: نقاط وصول موصولة بالكابل إلى المحوّل تغطي كل طابق. وتتصل به أنظمة المنزل الذكي أيضاً — KNX عبر واجهة بروتوكول الإنترنت، والبوابات ووحدات اللوحة بكابل بدل Wi-Fi."
+  },
+  "when": {
+    "en": [
+      "New build or renovation: network cables go in with the electrical wiring.",
+      "Security cameras: one PoE cable per camera, recording around the clock.",
+      "Video intercoms and access points: data and power on a single cable.",
+      "Large houses and anything that must never drop: access points on every floor, hubs and interfaces on a cable."
+    ],
+    "fr": [
+      "Construction neuve ou rénovation : les câbles réseau se posent avec le câblage électrique.",
+      "Caméras de surveillance : un câble PoE par caméra, enregistrement en continu.",
+      "Visiophones et points d'accès : données et alimentation sur un seul câble.",
+      "Grandes maisons et tout ce qui ne doit jamais décrocher : points d'accès à chaque étage, passerelles et interfaces sur câble."
+    ],
+    "ar": [
+      "بناء جديد أو تجديد: كابلات الشبكة تُمدّ مع أسلاك الكهرباء.",
+      "كاميرات المراقبة: كابل PoE واحد لكل كاميرا، وتسجيل على مدار الساعة.",
+      "الاتصال الداخلي بالفيديو ونقاط الوصول: البيانات والطاقة على كابل واحد.",
+      "البيوت الكبيرة وكل ما يجب ألا ينقطع: نقاط وصول في كل طابق، والبوابات والواجهات على كابل."
+    ]
+  },
+  "less_suited": {
+    "en": "Devices that move, or sit far from any cable route — Wi-Fi reaches them better.",
+    "fr": "Les appareils qui bougent, ou loin de tout passage de câble — le Wi-Fi les atteint mieux.",
+    "ar": "الأجهزة المتنقلة أو البعيدة عن أي مسار للكابلات — يصلها Wi-Fi بشكل أفضل."
+  },
+  "graph": {
+    "view": [1060, 390],
+    "nodes": [
+      {"id": "router", "icon": "router", "x": 170, "y": 70, "w": 210},
+      {"id": "switch", "icon": "switch", "x": 530, "y": 70, "w": 180, "accent": true},
+      {"id": "ap", "icon": "ap", "x": 80, "y": 250},
+      {"id": "door", "icon": "door", "x": 380, "y": 250},
+      {"id": "monitor", "icon": "monitor", "x": 530, "y": 250},
+      {"id": "knx", "icon": "ip", "x": 680, "y": 250},
+      {"id": "modules", "icon": "actuators", "x": 830, "y": 250},
+      {"id": "hub", "icon": "hub", "x": 980, "y": 250},
+      {"id": "note", "kind": "text", "x": 530, "y": 360},
+      {"id": "camera", "icon": "cameras", "x": 230, "y": 250}
+    ],
+    "links": [
+      ["router", "switch", "wire"],
+      ["switch", "ap", "wire"],
+      ["switch", "door", "wire"],
+      ["switch", "monitor", "wire"],
+      ["switch", "knx", "wire"],
+      ["switch", "modules", "wire"],
+      ["switch", "hub", "wire"],
+      ["switch", "camera", "wire"]
+    ]
+  },
+  "diagram_labels": {
+    "en": {
+      "router": "Router · internet",
+      "switch": "PoE switch",
+      "ap": "Access point",
+      "door": "Door station",
+      "monitor": "Indoor monitor",
+      "knx": "KNX IP interface",
+      "modules": "Panel modules",
+      "hub": "Smart-home hub",
+      "note": "One cable carries the data — and, with PoE, the power too",
+      "camera": "PoE camera"
+    },
+    "fr": {
+      "router": "Routeur · internet",
+      "switch": "Switch PoE",
+      "ap": "Point d'accès",
+      "door": "Platine de rue",
+      "monitor": "Écran intérieur",
+      "knx": "Interface IP\nKNX",
+      "modules": "Modules\nde tableau",
+      "hub": "Passerelle",
+      "note": "Un seul câble transporte les données — et, avec le PoE, l'alimentation",
+      "camera": "Caméra PoE"
+    },
+    "ar": {
+      "router": "الراوتر · الإنترنت",
+      "switch": "محوّل شبكة PoE",
+      "ap": "نقطة وصول",
+      "door": "وحدة الباب",
+      "monitor": "شاشة داخلية",
+      "knx": "واجهة KNX\nبروتوكول الإنترنت",
+      "modules": "وحدات اللوحة",
+      "hub": "بوابة المنزل الذكي",
+      "note": "كابل واحد ينقل البيانات — ومع PoE ينقل الطاقة أيضاً",
+      "camera": "كاميرا PoE"
+    }
+  }
+}

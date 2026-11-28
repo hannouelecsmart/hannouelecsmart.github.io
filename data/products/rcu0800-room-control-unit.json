@@ -1,0 +1,80 @@
+{
+  "id": "rcu0800-room-control-unit",
+  "brand": "EAE Technology",
+  "technology": [
+    "KNX"
+  ],
+  "product_type": "Room Control Unit",
+  "also_types": ["Shutter"],
+  "installation": "DIN Rail mounting",
+  "title": {
+    "en": "RCU0800 Room Control Unit",
+    "fr": "RCU0800 Unité de contrôle de pièce",
+    "ar": "RCU0800 وحدة التحكم بالغرفة"
+  },
+  "short_description": {
+    "en": "All-in-one KNX device for unified room control.",
+    "fr": "Appareil KNX tout-en-un pour un contrôle unifié de la pièce.",
+    "ar": "جهاز KNX شامل للتحكم الموحد بجميع وحدات الغرفة."
+  },
+  "description": {
+    "en": "The RCU0800 is a compact KNX room controller designed for individual rooms such as hotel rooms, small apartments, or single offices. With 8 relay outputs and no onboard inputs, it delivers clean output-only control of lighting, blinds, and fan coils while relying on external KNX switches or sensors for commands. Its space-efficient design makes it the ideal choice when you need reliable automation in a single room without added complexity.",
+    "fr": "Le RCU0800 est un contrôleur de pièce KNX compact conçu pour les espaces individuels tels que les chambres d'hôtel, les petits appartements ou les bureaux individuels. Avec 8 sorties relais et aucune entrée embarquée, il assure un contrôle efficace de l'éclairage, des stores et des ventilo-convecteurs en s'appuyant sur des interrupteurs ou capteurs KNX externes. Sa conception peu encombrante en fait le choix idéal pour une automatisation fiable dans une seule pièce sans complexité supplémentaire.",
+    "ar": "وحدة RCU0800 هي وحدة تحكم KNX مدمجة مصممة للغرف الفردية مثل غرف الفنادق والشقق الصغيرة والمكاتب المستقلة. مع 8 مخرجات ريليه وبدون مداخل مدمجة، توفر تحكمًا فعالًا في الإضاءة والستائر ووحدات التكييف بالاعتماد على مفاتيح أو حساسات KNX خارجية. تصميمها الموفر للمساحة يجعلها الخيار المثالي للأتمتة الموثوقة في غرفة واحدة دون تعقيد إضافي."
+  },
+  "specs": {
+    "en": {
+      "Relay Outputs": "8 x 16A",
+      "Dry Contact Inputs": "None",
+      "Shutter/Blind Channels": "Up to 4",
+      "Fan Coil Channels": "Up to 2",
+      "Mounting": "DIN Rail (35mm)",
+      "Power": "KNX bus powered"
+    },
+    "fr": {
+      "Sorties relais": "8 x 16A",
+      "Entrées contact sec": "Aucune",
+      "Canaux store/volet": "Jusqu'à 4",
+      "Canaux ventilo-convecteur": "Jusqu'à 2",
+      "Montage": "Rail DIN (35mm)",
+      "Alimentation": "Alimenté par bus KNX"
+    },
+    "ar": {
+      "مخرجات الريليه": "8 × 16A",
+      "مداخل الاتصال الجاف": "لا يوجد",
+      "قنوات الستائر/الشتر": "حتى 4",
+      "قنوات الفان كويل": "حتى 2",
+      "التركيب": "سكة DIN (35 مم)",
+      "الطاقة": "تغذية عبر ناقل KNX"
+    }
+  },
+  "images": [
+    "rcu0800-room-control-unit.png"
+  ],
+  "files": [
+    {
+      "name": "CE Certificate",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/CE-RCU-V2-EAE-TEK-EN-R10_1.pdf"
+    },
+    {
+      "name": "KNX Certificate",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/KNX-Certificate-RC0800v2_2.pdf"
+    },
+    {
+      "name": "Datasheet V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Datasheet-RCXXYYv2-v1.0_1.pdf"
+    },
+    {
+      "name": "Installation Manual V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Installation-Manual-RCUXXYYv2-v1.0_3.pdf"
+    },
+    {
+      "name": "Product Manual V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Product-Manual-RCUXXYYv2-R1.0-0_1.pdf"
+    },
+    {
+      "name": "ETS Product Folder V.2 (.knxprod)",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/KNXRoomControlUnit_v2_0_en_de_es_fr_it_1.knxprod"
+    }
+  ]
+}

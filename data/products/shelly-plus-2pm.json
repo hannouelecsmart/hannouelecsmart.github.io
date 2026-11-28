@@ -1,0 +1,99 @@
+{
+  "id": "shelly-plus-2pm",
+  "brand": "Shelly",
+  "title": {
+    "en": "Shelly Plus 2PM",
+    "fr": "Shelly Plus 2PM",
+    "ar": "شيلي بلس 2PM"
+  },
+  "short_description": {
+    "en": "2-channel smart relay with power metering.",
+    "fr": "Relais intelligent 2 canaux avec mesure de puissance.",
+    "ar": "مرحل ذكي بقناتين مع قياس الطاقة."
+  },
+  "description": {
+    "en": "The Shelly Plus 2PM gives you two independent channels in one compact device, each with its own power monitoring. Use it to control two separate lights or appliances from a single unit, or switch it to roller shutter mode to automate your blinds and shutters with precise position control. It fits behind your wall switch and connects via Wi-Fi or Bluetooth, letting you manage everything from your phone. Track energy usage on both channels to understand exactly where your electricity is going.",
+    "fr": "Le Shelly Plus 2PM offre deux canaux independants dans un seul appareil compact, chacun avec son propre suivi de consommation. Utilisez-le pour controler deux eclairages ou appareils distincts depuis une seule unite, ou passez en mode volet roulant pour automatiser vos stores et volets avec un controle precis de la position. Il se glisse derriere votre interrupteur mural et se connecte via Wi-Fi ou Bluetooth pour tout gerer depuis votre telephone. Suivez la consommation energetique sur les deux canaux pour comprendre exactement ou va votre electricite.",
+    "ar": "يمنحك Shelly Plus 2PM قناتين مستقلتين في جهاز واحد مدمج، كل قناة مزودة بمراقبة استهلاك الطاقة الخاصة بها. استخدمه للتحكم بمصباحين أو جهازين منفصلين من وحدة واحدة، أو فعّل وضع الستائر لأتمتة الستائر والمصاريع مع تحكم دقيق بالموضع. يتسع خلف مفتاح الحائط ويتصل عبر الواي فاي أو البلوتوث لإدارة كل شيء من هاتفك. تتبع استهلاك الطاقة على كلتا القناتين لمعرفة أين تذهب الكهرباء بالضبط."
+  },
+  "technology": [
+    "Wi-Fi",
+    "Bluetooth"
+  ],
+  "product_type": "Smart Relay",
+  "also_types": ["Shutter"],
+  "installation": "Behind wall switch",
+  "specs": {
+    "en": {
+      "Power Supply": "110–240 VAC / 24 VDC ±10%",
+      "Power Consumption": "< 1.4 W",
+      "Output Channels": "2 Relays with power metering",
+      "Max Current (per channel)": "10A",
+      "Max Total Current": "16A (18A peak)",
+      "Max Switching Voltage (AC)": "240 V",
+      "Max Switching Voltage (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Wi-Fi Range": "Up to 30m indoor / 50m outdoor",
+      "Processor": "ESP32-U4WDH",
+      "Flash Memory": "4 MB",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Operating Temperature": "-20°C to 40°C",
+      "Humidity": "30% to 70% RH",
+      "Conductor Cross-section": "0.5–1.5 mm²"
+    },
+    "fr": {
+      "Alimentation": "110–240 VAC / 24 VDC ±10%",
+      "Consommation": "< 1,4 W",
+      "Canaux de Sortie": "2 Relais avec mesure de puissance",
+      "Courant Max (par canal)": "10A",
+      "Courant Total Max": "16A (18A crête)",
+      "Tension de Commutation Max (AC)": "240 V",
+      "Tension de Commutation Max (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Portée Wi-Fi": "Jusqu'à 30m intérieur / 50m extérieur",
+      "Processeur": "ESP32-U4WDH",
+      "Mémoire Flash": "4 Mo",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Température de Fonctionnement": "-20°C à 40°C",
+      "Humidité": "30% à 70% HR",
+      "Section de Conducteur": "0,5–1,5 mm²"
+    },
+    "ar": {
+      "مصدر الطاقة": "110–240 فولت متردد / 24 فولت مستمر ±10%",
+      "استهلاك الطاقة": "< 1.4 واط",
+      "قنوات الخرج": "2 مرحل مع قياس الطاقة",
+      "التيار الأقصى (لكل قناة)": "10 أمبير",
+      "التيار الإجمالي الأقصى": "16 أمبير (18 أمبير ذروة)",
+      "أقصى جهد تبديل (AC)": "240 فولت",
+      "أقصى جهد تبديل (DC)": "30 فولت",
+      "واي فاي": "802.11 b/g/n",
+      "بلوتوث": "4.2",
+      "مدى الواي فاي": "حتى 30 متر داخلي / 50 متر خارجي",
+      "المعالج": "ESP32-U4WDH",
+      "ذاكرة فلاش": "4 ميجابايت",
+      "الأبعاد": "37 × 42 × 16 مم",
+      "درجة حرارة التشغيل": "-20 إلى 40 درجة مئوية",
+      "الرطوبة": "30% إلى 70%",
+      "مقطع الموصل": "0.5–1.5 مم²"
+    }
+  },
+  "images": [
+    "shelly-plus-2pm.png",
+    "shelly-plus-2pm-2.jpg",
+    "shelly-plus-2pm-3.jpg",
+    "shelly-plus-2pm-4.jpg",
+    "shelly-plus-2pm-5.jpg"
+  ],
+  "files": [
+    {
+      "name": "User Guide",
+      "url": "https://kb.shelly.cloud/knowledge-base/shelly-plus-2pm"
+    },
+    {
+      "name": "Documentation",
+      "url": "https://www.shelly.com/blogs/documentation/shelly-plus-2pm"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "wifi",
+  "name": "Wi-Fi",
+  "match": ["Wi-Fi"],
+  "standard": "IEEE 802.11",
+  "seo_title": {
+    "en": "Wi-Fi network, cameras and smart devices",
+    "fr": "Wi-Fi : réseau, caméras et maison connectée",
+    "ar": "Wi-Fi: الشبكة والكاميرات والمنزل الذكي"
+  },
+  "kicker": {
+    "en": "Wireless · IEEE 802.11",
+    "fr": "Sans fil · IEEE 802.11",
+    "ar": "لاسلكي · IEEE 802.11"
+  },
+  "tagline": {
+    "en": "The wireless network the whole house shares — phones and TVs, cameras, intercoms and smart devices alike.",
+    "fr": "Le réseau sans fil de toute la maison — téléphones et TV, caméras, visiophones et appareils connectés.",
+    "ar": "الشبكة اللاسلكية التي يتشاركها البيت كله — الهواتف والتلفاز والكاميرات وأنظمة الاتصال الداخلي والأجهزة الذكية."
+  },
+  "medium": {
+    "en": "Radio · 2.4 / 5 GHz",
+    "fr": "Radio · 2,4 / 5 GHz",
+    "ar": "موجات راديو · 2.4 / 5 GHz"
+  },
+  "description": {
+    "en": "Wi-Fi is the wireless network the whole house shares: phones, laptops and TVs, but also security cameras, video intercoms, wall displays and smart modules for lighting and shutters. Every device joins the home router directly, with no extra hub. For cameras and intercoms that means live video on the phone, at home or away; for smart devices it is worth knowing where the control runs — devices that work locally keep going when the internet is down, while cloud-dependent ones stop answering the app. Since every device takes a share of the network, a solid router and well-placed access points make the difference between a reliable installation and a frustrating one.",
+    "fr": "Le Wi-Fi est le réseau sans fil que partage toute la maison : téléphones, ordinateurs et TV, mais aussi caméras de surveillance, visiophones, écrans muraux et modules connectés pour l'éclairage et les volets. Chaque appareil rejoint directement la box, sans passerelle supplémentaire. Pour les caméras et les visiophones, cela veut dire la vidéo en direct sur le téléphone, à la maison comme à l'extérieur ; pour les appareils connectés, il faut savoir où se fait la commande — ceux qui fonctionnent en local continuent sans internet, ceux qui dépendent d'un cloud ne répondent plus à l'appli. Comme chaque appareil prend sa part du réseau, un bon routeur et des points d'accès bien placés font la différence entre une installation fiable et une installation pénible.",
+    "ar": "Wi-Fi هي الشبكة اللاسلكية التي يتشاركها البيت كله: الهواتف والحواسيب والتلفاز، وأيضاً كاميرات المراقبة وأنظمة الاتصال الداخلي بالفيديو والشاشات الحائطية والوحدات الذكية للإضاءة والستائر. كل جهاز يتصل مباشرة بالراوتر، دون جهاز وسيط إضافي. بالنسبة للكاميرات وأنظمة الاتصال الداخلي، يعني ذلك الفيديو المباشر على الهاتف داخل البيت وخارجه، أما الأجهزة الذكية فمن المهم معرفة مكان تنفيذ التحكم — الأجهزة التي تعمل محلياً تواصل العمل عند انقطاع الإنترنت، والتي تعتمد على السحابة تتوقف عن الاستجابة للتطبيق. ولأن كل جهاز يأخذ حصته من الشبكة، فإن راوتراً جيداً ونقاط وصول في أماكن مناسبة هي ما يصنع الفرق بين تركيب موثوق وآخر مُتعب."
+  },
+  "when": {
+    "en": [
+      "Finished homes: cameras, intercoms and smart modules added without pulling new cables.",
+      "One network for everyone: phones, TVs, laptops and smart devices together.",
+      "Cameras where a cable cannot go: a garden, a gate, an outbuilding within range.",
+      "Start small and grow: a camera or a few rooms first, more later."
+    ],
+    "fr": [
+      "Logements déjà finis : caméras, visiophones et modules connectés ajoutés sans tirer de câbles.",
+      "Un seul réseau pour tous : téléphones, TV, ordinateurs et appareils connectés ensemble.",
+      "Des caméras là où un câble ne passe pas : jardin, portail, dépendance à portée.",
+      "Commencer petit puis grandir : une caméra ou quelques pièces d'abord, la suite plus tard."
+    ],
+    "ar": [
+      "المنازل الجاهزة: كاميرات وأنظمة اتصال داخلي ووحدات ذكية تُضاف دون تمديد كابلات.",
+      "شبكة واحدة للجميع: الهواتف والتلفاز والحواسيب والأجهزة الذكية معاً.",
+      "كاميرات حيث لا يصل الكابل: حديقة أو بوابة أو ملحق ضمن مدى الشبكة.",
+      "ابدأ صغيراً ثم توسّع: كاميرا أو بضع غرف أولاً، والباقي لاحقاً."
+    ]
+  },
+  "less_suited": {
+    "en": "Many cameras recording around the clock, or dozens of devices on a weak network — a wired LAN with PoE, KNX or Zigbee fit better there.",
+    "fr": "De nombreuses caméras qui enregistrent en continu, ou des dizaines d'appareils sur un réseau faible — un LAN filaire avec PoE, KNX ou Zigbee y conviennent mieux.",
+    "ar": "كاميرات كثيرة تسجّل على مدار الساعة، أو عشرات الأجهزة على شبكة ضعيفة — هنا شبكة LAN سلكية مع PoE أو KNX أو Zigbee أنسب."
+  },
+  "graph": {
+    "view": [1060, 390],
+    "nodes": [
+      {"id": "cloud", "icon": "cloud", "x": 170, "y": 70, "w": 210},
+      {"id": "router", "icon": "router", "x": 530, "y": 70, "accent": true},
+      {"id": "phone", "icon": "phone", "x": 890, "y": 70, "w": 210},
+      {"id": "relay", "icon": "relay", "x": 80, "y": 250},
+      {"id": "dimmer", "icon": "dimmer", "x": 230, "y": 250},
+      {"id": "shutter", "icon": "shutter", "x": 380, "y": 250},
+      {"id": "display", "icon": "panel", "x": 530, "y": 250},
+      {"id": "door", "icon": "door", "x": 830, "y": 250},
+      {"id": "monitor", "icon": "monitor", "x": 980, "y": 250},
+      {"id": "note", "kind": "text", "x": 530, "y": 360},
+      {"id": "camera", "icon": "cameras", "x": 680, "y": 250}
+    ],
+    "links": [
+      ["cloud", "router", "net"],
+      ["phone", "router", "radio"],
+      ["router", "relay", "radio"],
+      ["router", "dimmer", "radio"],
+      ["router", "shutter", "radio"],
+      ["router", "display", "radio"],
+      ["router", "door", "radio"],
+      ["router", "monitor", "radio"],
+      ["router", "camera", "radio"]
+    ]
+  },
+  "diagram_labels": {
+    "en": {
+      "cloud": "Cloud · remote access",
+      "router": "Wi-Fi router",
+      "phone": "Phone app",
+      "relay": "Relay modules",
+      "dimmer": "Dimmer",
+      "shutter": "Shutter module",
+      "display": "Wall display",
+      "door": "Door station",
+      "monitor": "Indoor monitor",
+      "note": "Every device joins the router; the cloud is only for access from outside",
+      "camera": "Wi-Fi camera"
+    },
+    "fr": {
+      "cloud": "Cloud · accès à distance",
+      "router": "Routeur Wi-Fi",
+      "phone": "Appli mobile",
+      "relay": "Modules relais",
+      "dimmer": "Variateur",
+      "shutter": "Module volets",
+      "display": "Écran mural",
+      "door": "Platine de rue",
+      "monitor": "Écran intérieur",
+      "note": "Chaque appareil rejoint le routeur ; le cloud sert seulement à distance",
+      "camera": "Caméra Wi-Fi"
+    },
+    "ar": {
+      "cloud": "السحابة · التحكم عن بعد",
+      "router": "راوتر Wi-Fi",
+      "phone": "تطبيق الهاتف",
+      "relay": "وحدات التحكم",
+      "dimmer": "مخفّت الإضاءة",
+      "shutter": "وحدة الستائر",
+      "display": "شاشة حائطية",
+      "door": "وحدة الباب",
+      "monitor": "شاشة داخلية",
+      "note": "كل جهاز يتصل بالراوتر، والسحابة فقط للوصول من خارج البيت",
+      "camera": "كاميرا Wi-Fi"
+    }
+  }
+}

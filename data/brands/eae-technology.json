@@ -1,0 +1,18 @@
+{
+  "id": "eae-technology",
+  "brand": "EAE Technology",
+  "country_of_origin": "Turkey",
+  "founded": 1973,
+  "website": "https://www.eaetechnology.com",
+  "logo": "/assets/brands/eae-technology.svg",
+  "tagline": {
+    "en": "KNX building automation and lighting control, engineered and manufactured in Türkiye.",
+    "fr": "Automatisation KNX des bâtiments et contrôle d'éclairage, conçus et fabriqués en Turquie.",
+    "ar": "أتمتة المباني والتحكم في الإضاءة بمعيار KNX، تصميم وتصنيع تركي."
+  },
+  "description": {
+    "en": "EAE Technology is an Istanbul-based Turkish manufacturer specialising in KNX building automation and lighting control, with its full product range designed and manufactured in-house. The portfolio covers touch panels, room control units for hospitality, DIN-rail actuators and dimmers, universal interfaces, KNX-IP routers, line couplers and KNX power supplies — all built around the KNX, DALI and TCP/IP standards. The brand serves the hotel, residential, and commercial-and-industrial building sectors, with dedicated product lines for each segment. As a KNX Association member and authorised KNX training centre since 2012, EAE differentiates itself by combining strict standards compliance with direct control over development and quality, from a vertically integrated industrial group operating across more than 100 countries.",
+    "fr": "EAE Technology est un fabricant turc basé à Istanbul, spécialisé dans l'automatisation KNX des bâtiments et le contrôle d'éclairage, dont l'ensemble de la gamme est conçu et produit en interne. Le portefeuille couvre les panneaux tactiles, room control units pour l'hôtellerie, actionneurs et variateurs sur rail DIN, interfaces universelles, routeurs KNX-IP, coupleurs de ligne et alimentations KNX — tous construits autour des standards KNX, DALI et TCP/IP. La marque s'adresse aux secteurs hôtelier, résidentiel et tertiaire/industriel, avec des lignes de produits dédiées à chaque segment. Membre de la KNX Association et centre de formation KNX agréé depuis 2012, EAE se distingue en alliant stricte conformité aux normes et maîtrise directe du développement et de la qualité, depuis un groupe industriel verticalement intégré présent dans plus de 100 pays.",
+    "ar": "EAE Technology شركة تركية مقرّها إسطنبول متخصّصة في أتمتة المباني والتحكم في الإضاءة بمعيار KNX، تُصمَّم منتجاتها وتُصنَّع بالكامل داخلياً. تغطّي محفظتها Touch Panels، وRoom Control Units للقطاع الفندقي، وActuators وDimmers لـ DIN Rail، وUniversal Interfaces، وKNX-IP Routers، وLine Couplers، ومزوّدات طاقة KNX — كلها مبنية على معايير KNX وDALI وTCP/IP. تخدم العلامة قطاع الفنادق والقطاع السكني والقطاع التجاري والصناعي بخطوط منتجات مخصّصة لكل شريحة. وبوصفها عضواً في KNX Association ومركزاً معتمداً للتدريب على KNX منذ 2012، تتميّز EAE بالجمع بين الالتزام الصارم بالمعايير والتحكم المباشر في التطوير والجودة، انطلاقاً من مجموعة صناعية متكاملة عمودياً تعمل في أكثر من 100 بلد."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "rg-rap62",
+  "brand": "Reyee",
+  "title": {
+    "en": "Reyee RG-RAP62",
+    "fr": "Reyee RG-RAP62",
+    "ar": "ريي RG-RAP62"
+  },
+  "short_description": {
+    "en": "Wi-Fi 6 dual-band ceiling access point.",
+    "fr": "Point d'accès plafond Wi-Fi 6 bi-bande.",
+    "ar": "نقطة وصول سقفية Wi-Fi 6 ثنائية النطاق."
+  },
+  "description": {
+    "en": "A Wi-Fi 6 access point that mounts discreetly on the ceiling to deliver strong, fast wireless coverage across your space. Designed to handle many devices at once, it's perfect for busy offices, hotels, and restaurants where reliable connectivity is essential. It supports mesh networking, so you can add more access points to seamlessly extend coverage without dead zones. The unit is powered through the network cable, meaning only one cable is needed for both data and power. Includes free cloud management so you can monitor and control your network from anywhere.",
+    "fr": "Un point d'accès Wi-Fi 6 qui se monte discrètement au plafond pour offrir une couverture sans fil puissante et rapide dans tout votre espace. Conçu pour gérer de nombreux appareils simultanément, il est idéal pour les bureaux, hôtels et restaurants où une connectivité fiable est indispensable. Il prend en charge le réseau maillé (mesh), permettant d'ajouter d'autres points d'accès pour étendre la couverture sans zones mortes. L'appareil est alimenté par le câble réseau, ce qui signifie qu'un seul câble suffit pour les données et l'alimentation. Inclut la gestion cloud gratuite pour surveiller et contrôler votre réseau depuis n'importe où.",
+    "ar": "نقطة وصول Wi-Fi 6 تُثبت بشكل أنيق على السقف لتوفير تغطية لاسلكية قوية وسريعة في جميع أنحاء المكان. مصممة للتعامل مع عدد كبير من الأجهزة في آن واحد، مما يجعلها مثالية للمكاتب والفنادق والمطاعم المزدحمة حيث الاتصال الموثوق ضروري. تدعم شبكة mesh، مما يتيح إضافة نقاط وصول أخرى لتوسيع التغطية بسلاسة دون مناطق ميتة. تعمل عبر كابل الشبكة مباشرة، أي أن كابلاً واحداً يكفي للبيانات والطاقة معاً. تتضمن إدارة سحابية مجانية لمراقبة شبكتك والتحكم بها من أي مكان."
+  },
+  "technology": [
+    "Wi-Fi",
+    "LAN"
+  ],
+  "product_type": "Access Point",
+  "installation": "Ceiling mounting",
+  "specs": {
+    "en": {
+      "Wi-Fi Standard": "Wi-Fi 6 (802.11ax/ac/a/b/g/n)",
+      "Max Data Rate": "1,774 Mbps",
+      "5 GHz Speed": "1,201 Mbps (2x2 MU-MIMO)",
+      "2.4 GHz Speed": "573 Mbps (2x2 MU-MIMO)",
+      "Spatial Streams": "4 (dual-radio)",
+      "Ethernet Port": "1 × Gigabit RJ45",
+      "Power Supply": "PoE/PoE+ or DC 12V 1.5A",
+      "Max Power Consumption": "12.95 W",
+      "Max Clients (5 GHz)": "256",
+      "Max Clients (2.4 GHz)": "64",
+      "Antennas": "Built-in omnidirectional",
+      "IP Rating": "IP41",
+      "Dimensions": "Ø175 × 39 mm",
+      "Weight": "≤ 0.4 kg",
+      "Operating Temperature": "0°C to 40°C"
+    },
+    "fr": {
+      "Norme Wi-Fi": "Wi-Fi 6 (802.11ax/ac/a/b/g/n)",
+      "Débit Max": "1 774 Mbps",
+      "Vitesse 5 GHz": "1 201 Mbps (2x2 MU-MIMO)",
+      "Vitesse 2,4 GHz": "573 Mbps (2x2 MU-MIMO)",
+      "Flux Spatiaux": "4 (double radio)",
+      "Port Ethernet": "1 × Gigabit RJ45",
+      "Alimentation": "PoE/PoE+ ou DC 12V 1,5A",
+      "Consommation Max": "12,95 W",
+      "Clients Max (5 GHz)": "256",
+      "Clients Max (2,4 GHz)": "64",
+      "Antennes": "Omnidirectionnelles intégrées",
+      "Indice IP": "IP41",
+      "Dimensions": "Ø175 × 39 mm",
+      "Poids": "≤ 0,4 kg",
+      "Température de Fonctionnement": "0°C à 40°C"
+    },
+    "ar": {
+      "معيار الواي فاي": "Wi-Fi 6 (802.11ax/ac/a/b/g/n)",
+      "أقصى سرعة": "1,774 ميجابت/ثانية",
+      "سرعة 5 جيجاهرتز": "1,201 ميجابت/ثانية (2x2 MU-MIMO)",
+      "سرعة 2.4 جيجاهرتز": "573 ميجابت/ثانية (2x2 MU-MIMO)",
+      "التدفقات المكانية": "4 (راديو مزدوج)",
+      "منفذ إيثرنت": "1 × Gigabit RJ45",
+      "مصدر الطاقة": "PoE/PoE+ أو DC 12V 1.5A",
+      "أقصى استهلاك": "12.95 واط",
+      "أقصى أجهزة (5 جيجاهرتز)": "256",
+      "أقصى أجهزة (2.4 جيجاهرتز)": "64",
+      "الهوائيات": "متعددة الاتجاهات مدمجة",
+      "تصنيف الحماية": "IP41",
+      "الأبعاد": "Ø175 × 39 مم",
+      "الوزن": "≤ 0.4 كجم",
+      "درجة حرارة التشغيل": "0 إلى 40 درجة مئوية"
+    }
+  },
+  "images": [
+    "rg-rap62.png"
+  ],
+  "files": [
+    {
+      "name": "Datasheet",
+      "url": "https://reyee.ruijie.com/en-global/resources/preview/rg-rap62-datasheet"
+    },
+    {
+      "name": "Product Page",
+      "url": "https://reyee.ruijie.com/en-global/products/reyee-wireless/reyee-indoor-ap/rg-rap62/"
+    }
+  ]
+}

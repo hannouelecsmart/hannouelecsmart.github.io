@@ -1,0 +1,69 @@
+{
+  "id": "eae-knx-power-supply-ps640",
+  "brand": "EAE Technology",
+  "title": {
+    "en": "EAE KNX Power Supply 640mA",
+    "fr": "Alimentation EAE KNX 640mA",
+    "ar": "مزود طاقة EAE KNX 640mA"
+  },
+  "short_description": {
+    "en": "Stable 30V DC power supply for KNX TP lines with integrated choke.",
+    "fr": "Alimentation stable 30V DC pour lignes KNX TP avec self intégrée.",
+    "ar": "إمداد طاقة ثابت 30 فولت لخطوط KNX TP مع محوّل مدمج."
+  },
+  "description": {
+    "en": "The PS640 power supply is the essential foundation of any KNX smart home system, delivering reliable power to all connected devices on the bus line. Installed neatly inside your electrical panel, it works silently in the background to keep your entire smart home running smoothly. Built-in protection guards against short circuits and power surges, so your system stays safe and operational at all times. If you are building a KNX-based smart home, this is the first component you need.",
+    "fr": "L'alimentation PS640 est le socle indispensable de tout système domotique KNX, fournissant une énergie fiable à l'ensemble des appareils connectés sur le bus. Installée discrètement dans votre tableau électrique, elle fonctionne en silence pour assurer le bon fonctionnement de toute votre maison connectée. Sa protection intégrée contre les courts-circuits et les surtensions garantit la sécurité et la continuité de votre installation. Si vous construisez une maison intelligente KNX, c'est le premier composant dont vous avez besoin.",
+    "ar": "يُعدّ مزوّد الطاقة PS640 الأساس الذي لا غنى عنه لأي نظام منزل ذكي يعمل بتقنية KNX، حيث يوفّر طاقة موثوقة لجميع الأجهزة المتصلة على خط الناقل. يُثبَّت بشكل أنيق داخل لوحة الكهرباء ويعمل بصمت في الخلفية ليحافظ على تشغيل منزلك الذكي بسلاسة. تحميه وسائل حماية مدمجة من قصر الدائرة وارتفاع الجهد، مما يضمن سلامة نظامك واستمراريته في جميع الأوقات. إذا كنت تبني منزلاً ذكياً بتقنية KNX، فهذا هو المكوّن الأول الذي تحتاجه."
+  },
+  "technology": [
+    "KNX"
+  ],
+  "product_type": "Power Supply",
+  "installation": "DIN Rail mounting",
+  "specs": {
+    "en": {
+      "Input Voltage": "150-275V AC, 50/60Hz",
+      "Outputs": "KNX Bus (30VDC) + Additional (30VDC)",
+      "Protection": "Short-circuit, overload",
+      "Features": "LED indicators, Reset button"
+    },
+    "fr": {
+      "Tension d'Entrée": "150-275V AC, 50/60Hz",
+      "Sorties": "Bus KNX (30VDC) + Supplémentaire (30VDC)",
+      "Protection": "Court-circuit, surcharge",
+      "Caractéristiques": "Indicateurs LED, Bouton de réinitialisation"
+    },
+    "ar": {
+      "جهد الدخل": "150-275 فولت تيار متردد، 50/60 هرتز",
+      "المخارج": "ناقل KNX (30 فولت) + إضافي (30 فولت)",
+      "الحماية": "قصر الدائرة، زيادة الحمل",
+      "المميزات": "مؤشرات LED، زر إعادة الضبط"
+    }
+  },
+  "images": [
+    "eae-knx-power-supply-ps640.png"
+  ],
+  "files": [
+    {
+      "name": "CE Certificate",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/CE-PSU-EAE-TEK-EN-R4.pdf"
+    },
+    {
+      "name": "Datasheet",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Datasheet-PS320_PS640-R3.0.pdf"
+    },
+    {
+      "name": "Installation Manual",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Installation-Manual-PS320_PS640-R3.0_1.pdf"
+    },
+    {
+      "name": "Product Manual",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/PS320_640-User-Manual.pdf"
+    },
+    {
+      "name": "Product Catalog",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/ps640-power-supply_1.pdf"
+    }
+  ]
+}

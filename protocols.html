@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/assets/favicon-144x144.png" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="KNX, Wi-Fi, Zigbee, Matter, Thread, Bluetooth and wired LAN explained: how each smart home system works, when it fits, and devices that use it." data-i18n-meta="meta_description_protocols" />
+
+    <link rel="alternate" hreflang="en" href="https://hannouelecsmart.ae/protocols.html" />
+    <link rel="alternate" hreflang="fr" href="https://hannouelecsmart.ae/fr/protocols.html" />
+    <link rel="alternate" hreflang="ar" href="https://hannouelecsmart.ae/ar/protocols.html" />
+    <link rel="alternate" hreflang="x-default" href="https://hannouelecsmart.ae/protocols.html" />
+    <link rel="canonical" href="https://hannouelecsmart.ae/protocols.html" />
+    <meta name="keywords" content="knx uae, zigbee, matter, thread, wi-fi smart home, smart home protocols" />
+    <meta property="og:title" content="Smart Home Protocols | HannouElecSmart" />
+    <meta property="og:description" content="KNX, Wi-Fi, Zigbee, Matter, Thread, Bluetooth and wired LAN explained: how each smart home system works, when it fits, and devices that use it." data-i18n-meta="meta_description_protocols" />
+    <meta property="og:url" content="https://hannouelecsmart.ae/protocols.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:site_name" content="HannouElecSmart" />
+    <meta property="og:image" content="https://hannouelecsmart.ae/assets/android-chrome-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Smart Home Protocols | HannouElecSmart" />
+    <meta name="twitter:description" content="KNX, Wi-Fi, Zigbee, Matter, Thread, Bluetooth and wired LAN explained: how each smart home system works, when it fits, and devices that use it." data-i18n-meta="meta_description_protocols" />
+    <meta name="twitter:image" content="https://hannouelecsmart.ae/assets/android-chrome-512x512.png" />
+    <meta data-draft name="robots" content="noindex, nofollow">
+
+
+    <title data-i18n-title="page_title_protocols">Smart Home Protocols: KNX, Zigbee, Wi-Fi, Matter | HannouElecSmart</title>
+
+    <!-- SPA Integration -->
+
+    <!-- Localization Script -->
+    <!-- Shared helpers: taxonomy labels + protocol icons (must precede the page scripts) -->
+    <script defer src="/assets/site-core.js"></script>
+<!-- Find Your Solution wizard: its script and styles load on the first click
+         (assets/find-solution.js + .css, ~16 KB), not with every page. -->
+    <script>
+      (function () {
+        function load() {
+          if (window.FindSolution || window.__fsLoading) return;
+          window.__fsLoading = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = '/assets/find-solution.css';
+          var js = function () {
+            var s = document.createElement('script');
+            s.src = '/assets/find-solution.js';
+            document.head.appendChild(s);
+          };
+          css.onload = js; css.onerror = js;   // styles first, so it never opens unstyled
+          document.head.appendChild(css);
+        }
+        // capture phase, registered while the page is parsed: a click on any wizard button
+        // is caught even before the page's other scripts have run
+        document.addEventListener('click', function (e) {
+          var hit = e.target.closest && e.target.closest('[data-trigger="find-solution"]');
+          if (!hit) return;
+          e.preventDefault();
+          e.stopPropagation();
+          load();
+          var building = hit.getAttribute('data-building');
+          (function tryOpen(retries) {
+            if (window.FindSolution && typeof window.FindSolution.open === 'function') {
+              window.FindSolution.open({ building: building });
+            } else if (retries > 0) {
+              setTimeout(function () { tryOpen(retries - 1); }, 80);
+            }
+          })(125);   // up to 10 s on a slow connection
+        }, true);
+      })();
+    </script>
+    <!-- WhatsApp Cart -->
+    <link rel="stylesheet" href="/assets/cart.css">
+    <script defer src="/assets/cart.js"></script>
+    <script>
+      (function () {
+        document.addEventListener('click', function (e) {
+          var hit = e.target.closest('[data-trigger="cart-open"], [data-trigger="cart-add"]');
+          if (!hit) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var pending;
+          if (hit.getAttribute('data-trigger') === 'cart-add') {
+            var id = hit.getAttribute('data-product-id');
+            var qty = 1;
+            if (hit.hasAttribute('data-qty-source')) {
+              var row = hit.closest('[data-cart-row], .pd-cart-row');
+              var input = row ? row.querySelector('.pd-qty-input, .cart-qty-input') : null;
+              if (input) {
+                var v = parseInt(input.value, 10);
+                qty = (Number.isFinite(v) && v > 0) ? Math.min(99, v) : 1;
+              }
+            }
+            pending = { type: 'add', id: id, qty: qty };
+          } else {
+            pending = { type: 'open' };
+          }
+          (function tryRun(retries) {
+            if (window.Cart) {
+              if (pending.type === 'add') window.Cart.add(pending.id, pending.qty);
+              else window.Cart.open();
+            } else if (retries > 0) {
+              setTimeout(function () { tryRun(retries - 1); }, 80);
+            }
+          })(50);
+        }, true);
+      })();
+    </script>
+
+    <!-- Shared styling consistent with products & projects pages -->
+    <script defer src="/assets/analytics.js"></script>
+    <!-- se:head -->
+    <link rel="stylesheet" href="/assets/se.css">
+    <link rel="stylesheet" href="/assets/se-pages.css">
+    <script defer src="/assets/se.js"></script>
+    <script type="application/ld+json" id="protocols-itemlist-jsonld">{"@context": "https://schema.org", "@type": "ItemList", "name": "Protocols", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://hannouelecsmart.ae/protocols/knx.html", "name": "KNX"}, {"@type": "ListItem", "position": 2, "url": "https://hannouelecsmart.ae/protocols/wifi.html", "name": "Wi-Fi"}, {"@type": "ListItem", "position": 3, "url": "https://hannouelecsmart.ae/protocols/lan.html", "name": "LAN"}, {"@type": "ListItem", "position": 4, "url": "https://hannouelecsmart.ae/protocols/bluetooth.html", "name": "Bluetooth"}, {"@type": "ListItem", "position": 5, "url": "https://hannouelecsmart.ae/protocols/zigbee.html", "name": "Zigbee"}, {"@type": "ListItem", "position": 6, "url": "https://hannouelecsmart.ae/protocols/matter.html", "name": "Matter"}, {"@type": "ListItem", "position": 7, "url": "https://hannouelecsmart.ae/protocols/thread.html", "name": "Thread"}]}</script>
+  </head>
+  <body class="se-page pg-protocols">
+    <!-- se:layout -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" data-se><div class="wrap hdr-in"><a class="logo" href="/" aria-label="Back to home"><img class="logo-mark" src="/assets/logo-mark.webp" alt="" width="40" height="40"><img class="logo-type" src="/assets/logo-word.webp" alt="HannouElecSmart" width="760" height="80"></a><nav class="nav" aria-label="Main"><a href="/products.html">Products</a><a href="/brands.html">Brands</a><a href="/protocols.html" aria-current="page">Protocols</a><a href="/articles.html">Articles</a><a href="/#services">Topics</a></nav><div class="hdr-tools"><div class="lang" role="group" aria-label="Language"><a href="/protocols.html" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/fr/protocols.html" hreflang="fr" lang="fr">FR</a><a href="/ar/protocols.html" hreflang="ar" lang="ar">ع</a></div><button class="icon-btn" type="button" data-trigger="cart-open" aria-label="Open my list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 15h4.5"/></svg><span class="count" data-cart-badge></span></button><button class="btn btn-primary btn-sm hdr-cta" type="button" data-trigger="find-solution">Plan your project</button><button class="icon-btn burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div class="wires knx" aria-hidden="true"><i class="ye"></i><i class="wh"></i><i class="bk"></i><i class="rd"></i></div></header>
+<div class="menu" id="menu" data-se><nav aria-label="Menu"><a href="/products.html">Products<span>01</span></a><a href="/brands.html">Brands<span>02</span></a><a href="/protocols.html">Protocols<span>03</span></a><a href="/articles.html">Articles<span>04</span></a><a href="/#services">Topics<span>05</span></a></nav><div class="menu-foot"><div class="lang" role="group" aria-label="Language"><a href="/protocols.html" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/fr/protocols.html" hreflang="fr" lang="fr">FR</a><a href="/ar/protocols.html" hreflang="ar" lang="ar">ع</a></div><button class="btn btn-primary btn-sm" type="button" data-trigger="find-solution">Plan your project</button></div></div>
+<main id="main" data-se><section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sep"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">Protocols</span></nav><div class="page-head-grid"><div class="reveal"><p class="kicker">Protocols · 7 protocols</p><h1 class="h2">How the devices talk to each other</h1></div><p class="lead">Every smart home runs on one or more protocols. Here is how each one works, where it fits best, and devices that use it.</p></div></div></section><section class="wrap"><div class="ledger"><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><img src="/assets/knx-logo.svg" alt=""></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/knx.html">KNX</a></h2><span class="ledger-origin">Open standard · ISO/IEC 14543</span></div><p class="ledger-tag">One wired bus for lighting, shutters, climate and scenes — the open standard behind serious smart buildings.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>55</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0114 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><b>Wi-Fi</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/wifi.html">Wi-Fi</a></h2><span class="ledger-origin">Wireless · IEEE 802.11</span></div><p class="ledger-tag">The wireless network the whole house shares — phones and TVs, cameras, intercoms and smart devices alike.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>18</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 20 3-3h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2l3 3z"/><path d="M6 8v1"/><path d="M10 8v1"/><path d="M14 8v1"/><path d="M18 8v1"/></svg><b>LAN</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/lan.html">LAN</a></h2><span class="ledger-origin">Wired network · Ethernet</span></div><p class="ledger-tag">The wired backbone of the house — internet, cameras, intercoms, Wi-Fi access points and smart systems — with PoE power on the same cable.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>17</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg><b>Bluetooth</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/bluetooth.html">Bluetooth</a></h2><span class="ledger-origin">Short range · Bluetooth Low Energy</span></div><p class="ledger-tag">Short-range radio between your phone and a device — for quick setup, and as a bridge for small battery sensors.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>11</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M32.042,9.792c4.595,1.238,4.88,3.165,5.524,5.048C34.841,17.664,17.35,35.7,17.35,35.7s10.901,1.177,23.487-1.003c-0.001,0.029-0.002,0.048-0.003,0.076C42.829,31.661,44,27.97,44,24c0-11.046-8.954-20-20-20c-5.634,0-10.715,2.338-14.35,6.087C15.489,9.124,26.89,8.403,32.042,9.792z"/><path d="M14.724,37.285c-1.982-0.347-4.212-2.131-4.707-5.302c1.437-1.239,19.994-20.507,19.994-20.507c-7.008-0.424-14.569-0.465-22.237,0.864C5.408,15.625,4,19.644,4,24c0,11.046,8.954,20,20,20c6.173,0,11.689-2.8,15.358-7.195C35.486,37.33,23.257,38.769,14.724,37.285z"/></svg><b>Zigbee</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/zigbee.html">Zigbee</a></h2><span class="ledger-origin">Wireless mesh · IEEE 802.15.4</span></div><p class="ledger-tag">A low-power wireless mesh: every mains-powered device passes the signal on, and battery sensors run for years.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>7</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M152 134.4c21.5 17.5 47.1 29.2 74.4 34.2V22.9l29.7-17.1 29.6 17.1v145.6c27.3-4.9 52.9-16.7 74.5-34.2l53.8 31.1c-87.6 86.6-228.5 86.6-316.1 0zm65.5 371.8C248.7 387 178.1 264.9 59.3 232.5v62.3c25.9 9.9 48.9 26.2 66.8 47.4L0 414.9v34.2l29.7 17 126.1-72.8c9.4 26.1 12 54.2 7.6 81.5zm235.3-273.7C334 265 263.6 387.1 294.8 506.2l54-31.2c-4.4-27.4-1.7-55.4 7.6-81.5l126 72.7 29.6-17.1v-34.2l-126.1-72.8c17.9-21.2 40.9-37.5 66.8-47.4z"/></svg><b>Matter</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/matter.html">Matter</a></h2><span class="ledger-origin">Open standard · Connectivity Standards Alliance</span></div><p class="ledger-tag">One device, every app: Matter works with Apple Home, Google Home, Amazon Alexa and SmartThings — at the same time, and locally.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>1</b><span>in the catalogue</span></div></article><article class="ledger-row crop-host"><div class="ledger-logo recess crop"><span class="proto-mark" aria-hidden="true"><svg viewBox="0 0 165 165" fill="currentColor" aria-hidden="true"><path d="M82.498,0C37.008,0,0,37.008,0,82.496c0,45.181,36.51,81.977,81.573,82.476V82.569l-27.002-0.002c-8.023,0-14.554,6.53-14.554,14.561c0,8.023,6.531,14.551,14.554,14.551v17.98c-17.939,0-32.534-14.595-32.534-32.531c0-17.944,14.595-32.543,32.534-32.543l27.002,0.004v-9.096c0-14.932,12.146-27.08,27.075-27.08c14.932,0,27.082,12.148,27.082,27.08c0,14.931-12.15,27.08-27.082,27.08l-9.097-0.001v80.641C136.889,155.333,165,122.14,165,82.496C165,37.008,127.99,0,82.498,0z"/><path d="M117.748,55.493c0-5.016-4.082-9.098-9.1-9.098c-5.015,0-9.097,4.082-9.097,9.098v9.097l9.097,0.001C113.666,64.591,117.748,60.51,117.748,55.493z"/></svg><b>Thread</b></span></div><div><div class="ledger-name"><h2 class="h3"><a href="/protocols/thread.html">Thread</a></h2><span class="ledger-origin">IPv6 wireless mesh · IEEE 802.15.4</span></div><p class="ledger-tag">A low-power wireless mesh that speaks the internet&#x27;s language — the radio Matter uses for small devices.</p></div><div class="ledger-focus"></div><div class="ledger-count"><b>1</b><span>in the catalogue</span></div></article></div></section><section class="wrap sec-tight"><div class="cta"><div class="cta-copy"><span class="kicker">Free advice</span><h2 class="h2">Have an idea for your home?</h2><p>Tell us about it. We help you see clearly which solution suits your home, free of charge.</p></div><div class="cta-side"><button class="btn btn-primary" type="button" data-trigger="find-solution">Plan your project</button><a class="btn btn-line" href="https://wa.me/971501183165?text=Hello%2C%20I%20have%20a%20question%20about%20a%20smart%20home." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg>Free advice on WhatsApp</a><a class="btn btn-line" href="https://www.instagram.com/ahmedhannou/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram</a></div></div></section></main>
+<footer class="ftr" id="contact" data-se><div class="wires" aria-hidden="true"><i class="br"></i><i class="bk"></i><i class="gy"></i><i class="bl"></i><i class="pe"></i></div><div class="wrap"><div class="ftr-grid"><div class="ftr-about"><a class="logo" href="/"><img class="logo-mark" src="/assets/logo-mark.webp" alt="" width="40" height="40"><img class="logo-type" src="/assets/logo-word.webp" alt="HannouElecSmart" width="760" height="80"></a><p>From the first idea to the last detail: lighting, climate, security and Wi-Fi that work as one.</p></div><div><h2>Explore</h2><ul><li><a href="/products.html">Products</a></li><li><a href="/brands.html">Brands</a></li><li><a href="/protocols.html">Protocols</a></li><li><a href="/articles.html">Articles</a></li><li><a href="/#services">Topics</a></li><li><button type="button" data-trigger="find-solution">Plan your project</button></li></ul></div><div><h2>Catalogue</h2><ul><li><a href="/products.html?category=controls">Switches &amp; Touch Panels</a></li><li><a href="/products.html?category=actuators">Actuators &amp; Room Controllers</a></li><li><a href="/products.html?category=dimming">Dimming</a></li><li><a href="/products.html?category=shutters">Shutters &amp; Blinds</a></li><li><a href="/products.html?category=smart-relays">Smart Relays</a></li><li><a href="/products.html?category=security">Intercom &amp; Security</a></li></ul></div><div><h2>Contact</h2><ul class="ftr-contact"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg><a href="https://wa.me/971501183165" target="_blank" rel="noopener">Free advice on WhatsApp</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><a href="https://www.instagram.com/ahmedhannou/" target="_blank" rel="noopener">Instagram</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>United Arab Emirates</span></li></ul></div></div><div class="ftr-base"><span>© 2026 HannouElecSmart</span><span class="ftr-legal"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/after-sales.html">Good to know</a></span></div></div></footer>
+<!-- /se:layout -->
+
+  </body>
+</html>

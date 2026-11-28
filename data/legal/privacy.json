@@ -1,0 +1,114 @@
+{
+  "title": {
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité",
+    "ar": "سياسة الخصوصية"
+  },
+  "body": {
+    "en": [
+      {
+        "h2": "What is collected"
+      },
+      {
+        "p": "Nothing you type in the list or the planner is sent to us, unless you choose to send it on WhatsApp. There are no forms, accounts or analytics."
+      },
+      {
+        "h2": "What stays in your browser"
+      },
+      {
+        "ul": [
+          "Your device list and your language choice, until you clear them.",
+          "The planner answers: they disappear when you close the window."
+        ]
+      },
+      {
+        "h2": "Sharing"
+      },
+      {
+        "p": "Copying or sharing happens on your device, to whom you choose. That recipient's own privacy rules then apply."
+      },
+      {
+        "h2": "If you write to us"
+      },
+      {
+        "p": "Messages on WhatsApp or Instagram are used only to answer you, and those services process them under their own rules, possibly outside the UAE. We pass your details to a company only if you ask for it or agree. You can ask us to delete the conversation."
+      },
+      {
+        "h2": "Hosting"
+      },
+      {
+        "p": "Like any website, the hosting service may keep technical logs such as IP addresses for security."
+      }
+    ],
+    "fr": [
+      {
+        "h2": "Ce qui est collecté"
+      },
+      {
+        "p": "Rien de ce que vous saisissez dans la liste ou le planificateur ne nous est envoyé, sauf si vous choisissez de l'envoyer sur WhatsApp. Il n'y a ni formulaire, ni compte, ni mesure d'audience."
+      },
+      {
+        "h2": "Ce qui reste dans votre navigateur"
+      },
+      {
+        "ul": [
+          "Votre liste d'appareils et votre langue, jusqu'à ce que vous les effaciez.",
+          "Les réponses du planificateur : elles disparaissent à la fermeture."
+        ]
+      },
+      {
+        "h2": "Partage"
+      },
+      {
+        "p": "La copie ou le partage se fait sur votre appareil, vers qui vous choisissez. Les règles de ce destinataire s'appliquent alors."
+      },
+      {
+        "h2": "Si vous nous écrivez"
+      },
+      {
+        "p": "Les messages WhatsApp ou Instagram servent uniquement à vous répondre ; ces services les traitent selon leurs règles, parfois hors des Émirats. Vos coordonnées ne sont transmises à une entreprise qu'à votre demande ou avec votre accord. Vous pouvez demander l'effacement de la conversation."
+      },
+      {
+        "h2": "Hébergement"
+      },
+      {
+        "p": "Comme pour tout site, l'hébergeur peut conserver des journaux techniques, dont l'adresse IP, pour la sécurité."
+      }
+    ],
+    "ar": [
+      {
+        "h2": "ما الذي يُجمع"
+      },
+      {
+        "p": "لا يُرسل إلينا شيء مما تكتبه في القائمة أو المخطِّط، إلا إذا اخترت إرساله عبر واتساب. لا نماذج ولا حسابات ولا أدوات قياس."
+      },
+      {
+        "h2": "ما يبقى في متصفحك"
+      },
+      {
+        "ul": [
+          "قائمة أجهزتك واختيار اللغة، إلى أن تمسحهما.",
+          "إجابات المخطِّط: تختفي عند إغلاق النافذة."
+        ]
+      },
+      {
+        "h2": "المشاركة"
+      },
+      {
+        "p": "النسخ أو المشاركة يتمان على جهازك وإلى من تختاره، وعندها تسري قواعد الخصوصية لدى المستلم."
+      },
+      {
+        "h2": "إذا راسلتنا"
+      },
+      {
+        "p": "تُستعمل رسائل واتساب أو إنستغرام للرد عليك فقط، وتعالجها هاتان الخدمتان وفق قواعدهما وقد يكون ذلك خارج الإمارات. لا نمرّر بياناتك إلى شركة إلا بطلبك أو موافقتك. ويمكنك طلب حذف المحادثة."
+      },
+      {
+        "h2": "الاستضافة"
+      },
+      {
+        "p": "كأي موقع، قد تحتفظ خدمة الاستضافة بسجلات تقنية مثل عنوان IP لأغراض الأمان."
+      }
+    ]
+  }
+}

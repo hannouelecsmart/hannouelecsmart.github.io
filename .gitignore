@@ -1,0 +1,9 @@
+scripts/__pycache__/
+__pycache__/
+*.pyc
+.tmp_*/
+
+# Not published: legal notes, local tools
+docs/
+.claude/
+.vscode/

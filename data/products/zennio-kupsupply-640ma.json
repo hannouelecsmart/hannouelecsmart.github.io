@@ -1,0 +1,85 @@
+{
+  "id": "zennio-kupsupply-640ma",
+  "brand": "Zennio",
+  "technology": ["KNX"],
+  "product_type": "Power Supply",
+  "installation": "DIN Rail mounting",
+
+  "title": {
+    "en": "Zennio KUPSupply 640mA KNX Power Supply",
+    "fr": "Alimentation KNX Zennio KUPSupply 640mA",
+    "ar": "مصدر طاقة KNX Zennio KUPSupply 640mA"
+  },
+
+  "short_description": {
+    "en": "Universal KNX power supply 640 mA with auxiliary 29 V output.",
+    "fr": "Alimentation KNX universelle 640 mA avec sortie auxiliaire 29 V.",
+    "ar": "مصدر طاقة KNX عالمي 640 mA مع خرج مساعد 29 فولت."
+  },
+
+  "description": {
+    "en": "The Zennio KUPSupply 640mA is a universal KNX system power supply designed for medium to large KNX installations. It accepts a wide-range AC input (110–240 V) so it can be deployed in any country without an adapter, and delivers 29 V DC SELV with a total combined output of 640 mA shared between the KNX bus and an auxiliary 29 V DC output — ideal for powering bus-powered sensors or additional low-voltage devices directly from the same unit. Onboard short-circuit and overvoltage protection keep the installation safe, and a front-panel LED instantly signals any overload condition so faults are spotted at a glance. The 4.5 DIN-module footprint fits neatly in a standard electrical enclosure alongside actuators and other DIN-rail equipment.",
+    "fr": "Le Zennio KUPSupply 640mA est une alimentation système KNX universelle conçue pour les installations KNX moyennes à grandes. Il accepte une large plage d'entrée secteur (110–240 V) pour être déployé dans n'importe quel pays sans adaptateur, et délivre 29 V CC SELV avec un courant total combiné de 640 mA partagé entre le bus KNX et une sortie auxiliaire 29 V CC — idéal pour alimenter des capteurs bus ou des appareils basse tension supplémentaires. Des protections contre les courts-circuits et les surtensions intégrées sécurisent l'installation, et une LED en façade signale instantanément toute surcharge. Le format 4,5 modules DIN s'intègre parfaitement dans une armoire électrique standard.",
+    "ar": "Zennio KUPSupply 640mA هو مصدر طاقة نظام KNX عالمي مصمم للتركيبات المتوسطة والكبيرة. يقبل جهداً دخل واسعاً (110–240 فولت) للنشر في أي بلد دون محول، ويوفر 29 فولت تيار مستمر SELV بتيار إجمالي مشترك 640 mA بين ناقل KNX وخرج مساعد 29 فولت — مثالي لتغذية الحساسات أو الأجهزة الإضافية مباشرةً من نفس الوحدة. تحمي دوائر الحماية من قصر الدارة والجهد الزائد التركيب، ومؤشر LED أمامي يكشف أي حمل زائد فور وقوعه. البصمة الصغيرة 4.5 وحدة DIN تتناسب بسهولة مع الخزانة الكهربائية القياسية."
+  },
+
+  "specs": {
+    "en": {
+      "Model Reference": "ZPSU640",
+      "Input Voltage": "110–240 V AC, 50/60 Hz",
+      "Output Voltage": "29 V DC SELV",
+      "Output Current": "640 mA (KNX bus + auxiliary, shared)",
+      "Auxiliary Output": "29 V DC (shared with KNX bus)",
+      "DIN Modules": "4.5",
+      "Dimensions": "67 × 90 × 79 mm",
+      "Weight": "274 g",
+      "Operating Temperature": "−5 to +45 °C",
+      "Protection": "IP20",
+      "Short-circuit Protection": "Yes",
+      "Overvoltage Protection": "Yes",
+      "Overload Indicator": "Front LED",
+      "Reset Button": "Yes"
+    },
+    "fr": {
+      "Référence modèle": "ZPSU640",
+      "Tension d'entrée": "110–240 V CA, 50/60 Hz",
+      "Tension de sortie": "29 V CC SELV",
+      "Courant de sortie": "640 mA (bus KNX + auxiliaire, partagé)",
+      "Sortie auxiliaire": "29 V CC (partagée avec le bus KNX)",
+      "Modules DIN": "4,5",
+      "Dimensions": "67 × 90 × 79 mm",
+      "Poids": "274 g",
+      "Température de fonctionnement": "−5 à +45 °C",
+      "Protection": "IP20",
+      "Protection court-circuit": "Oui",
+      "Protection surtension": "Oui",
+      "Indicateur de surcharge": "LED frontale",
+      "Bouton de réinitialisation": "Oui"
+    },
+    "ar": {
+      "المرجع": "ZPSU640",
+      "جهد الدخل": "110–240 فولت تيار متردد، 50/60 هرتز",
+      "جهد الخرج": "29 فولت تيار مستمر SELV",
+      "تيار الخرج": "640 mA (ناقل KNX + مساعد، مشترك)",
+      "الخرج المساعد": "29 فولت تيار مستمر (مشترك مع ناقل KNX)",
+      "وحدات DIN": "4.5",
+      "الأبعاد": "67 × 90 × 79 مم",
+      "الوزن": "274 غ",
+      "درجة حرارة التشغيل": "−5 إلى +45 درجة مئوية",
+      "الحماية": "IP20",
+      "حماية قصر الدارة": "نعم",
+      "حماية الجهد الزائد": "نعم",
+      "مؤشر الحمل الزائد": "LED أمامي",
+      "زر الإعادة": "نعم"
+    }
+  },
+
+  "images": ["zennio-kupsupply-640ma.png"],
+
+  "files": [
+    {
+      "name": "Product Page (Manuals & Downloads)",
+      "url": "https://www.zennio.com/product/kupsupply-640ma/"
+    }
+  ]
+}

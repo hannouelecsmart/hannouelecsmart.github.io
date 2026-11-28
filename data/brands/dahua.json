@@ -1,0 +1,18 @@
+{
+  "id": "dahua",
+  "brand": "Dahua",
+  "country_of_origin": "China",
+  "founded": 2001,
+  "website": "https://www.dahuasecurity.com",
+  "logo": "/assets/brands/dahua.svg",
+  "tagline": {
+    "en": "Video-centric AIoT solutions for surveillance, intercom and access control.",
+    "fr": "Solutions AIoT centrées sur la vidéo pour la vidéosurveillance, l'interphonie et le contrôle d'accès.",
+    "ar": "حلول AIoT بمحورية الفيديو للمراقبة والـ intercom وأنظمة access control."
+  },
+  "description": {
+    "en": "Dahua Technology is a Chinese provider of video-centric AIoT solutions, recognised as one of the world's largest manufacturers of IP video, video intercom and access-control hardware. Its portfolio spans IP cameras across every form factor, NVRs and storage, video intercom systems, access control, alarm panels, interactive displays, networking and AI analytics platforms. The brand serves smart-city programmes, enterprise security across finance and healthcare, and small-to-medium business projects that need integrated security as a single coherent stack. Its distinguishing strength is deep vertical integration from silicon to software, paired with broad support for open standards (ONVIF, RTSP, SIP) and an extensive cloud-management and developer ecosystem that lets its hardware plug into any third-party VMS or building-management platform.",
+    "fr": "Dahua Technology est un fournisseur chinois de solutions AIoT centrées sur la vidéo, reconnu comme l'un des plus grands fabricants mondiaux de matériel vidéo IP, d'interphonie vidéo et de contrôle d'accès. Son portefeuille couvre les caméras IP sous toutes leurs formes, NVR et stockage, systèmes d'interphonie vidéo, contrôle d'accès, centrales d'alarme, écrans interactifs, équipements réseau et plateformes d'analyse IA. La marque s'adresse aux programmes de smart city, à la sécurité des grandes entreprises (banque, santé) et aux projets de PME qui ont besoin d'une sécurité intégrée comme une stack cohérente unique. Sa force distinctive est une intégration verticale profonde, du silicium au logiciel, alliée à un large support des standards ouverts (ONVIF, RTSP, SIP) et à un écosystème étendu de gestion cloud et de développeurs, permettant à son matériel de s'intégrer à n'importe quel VMS tiers ou plateforme de gestion de bâtiment.",
+    "ar": "Dahua Technology شركة صينية متخصّصة في حلول AIoT بمحورية الفيديو، وتُعدّ من أكبر مصنّعي عتاد الفيديو IP وvideo intercom وaccess control في العالم. تغطّي محفظتها كاميرات IP بكل أشكالها، وNVRs وأنظمة تخزين، وأنظمة intercom بالفيديو، وaccess control، ولوحات إنذار، وشاشات تفاعلية، ومعدّات شبكية، ومنصّات تحليلات AI. تخدم العلامة برامج المدن الذكية، وأمن المؤسسات الكبرى في قطاعَي البنوك والصحة، ومشاريع الشركات الصغيرة والمتوسطة التي تحتاج منظومة أمنية متكاملة موحّدة. ميزتها الأبرز التكامل العمودي العميق من الـ silicon إلى الـ software، مع دعم واسع للمعايير المفتوحة (ONVIF وRTSP وSIP) ومنظومة سحابية وتطويرية واسعة، فيندمج عتادها في أي منصّة VMS أو building-management خارجية."
+  }
+}

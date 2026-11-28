@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/assets/favicon-144x144.png" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/android-chrome-512x512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quelles données personnelles ce site traite, pourquoi, et comment les faire corriger ou effacer." data-i18n-meta="meta_description_privacy">
+
+    <link rel="alternate" hreflang="en" href="https://hannouelecsmart.ae/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://hannouelecsmart.ae/fr/privacy.html" />
+    <link rel="alternate" hreflang="ar" href="https://hannouelecsmart.ae/ar/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://hannouelecsmart.ae/privacy.html" />
+    <link rel="canonical" href="https://hannouelecsmart.ae/fr/privacy.html" />
+    <meta property="og:title" content="Politique de confidentialité | HannouElecSmart Émirats" />
+    <meta property="og:description" content="Quelles données personnelles ce site traite, pourquoi, et comment les faire corriger ou effacer." />
+    <meta property="og:url" content="https://hannouelecsmart.ae/fr/privacy.html" />
+    <meta property="og:type" content="website" />
+    
+    
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+    <meta property="og:site_name" content="HannouElecSmart" />
+    <meta property="og:image" content="https://hannouelecsmart.ae/assets/android-chrome-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Politique de confidentialité | HannouElecSmart Émirats" />
+    <meta name="twitter:description" content="Quelles données personnelles ce site traite, pourquoi, et comment les faire corriger ou effacer." />
+    <meta name="twitter:image" content="https://hannouelecsmart.ae/assets/android-chrome-512x512.png" />
+    <meta data-draft name="robots" content="noindex, nofollow">
+
+
+    <title data-i18n-title="page_title_privacy">Politique de confidentialité | HannouElecSmart Émirats</title>
+
+    <!-- SPA Integration -->
+
+    <!-- Localization Script -->
+    <!-- Shared helpers: taxonomy labels + protocol icons (must precede the page scripts) -->
+    <script defer src="/assets/site-core.js"></script>
+<!-- Find Your Solution wizard: its script and styles load on the first click
+         (assets/find-solution.js + .css, ~16 KB), not with every page. -->
+    <script>
+      (function () {
+        function load() {
+          if (window.FindSolution || window.__fsLoading) return;
+          window.__fsLoading = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = '/assets/find-solution.css';
+          var js = function () {
+            var s = document.createElement('script');
+            s.src = '/assets/find-solution.js';
+            document.head.appendChild(s);
+          };
+          css.onload = js; css.onerror = js;   // styles first, so it never opens unstyled
+          document.head.appendChild(css);
+        }
+        // capture phase, registered while the page is parsed: a click on any wizard button
+        // is caught even before the page's other scripts have run
+        document.addEventListener('click', function (e) {
+          var hit = e.target.closest && e.target.closest('[data-trigger="find-solution"]');
+          if (!hit) return;
+          e.preventDefault();
+          e.stopPropagation();
+          load();
+          var building = hit.getAttribute('data-building');
+          (function tryOpen(retries) {
+            if (window.FindSolution && typeof window.FindSolution.open === 'function') {
+              window.FindSolution.open({ building: building });
+            } else if (retries > 0) {
+              setTimeout(function () { tryOpen(retries - 1); }, 80);
+            }
+          })(125);   // up to 10 s on a slow connection
+        }, true);
+      })();
+    </script>
+    <!-- WhatsApp Cart -->
+    <link rel="stylesheet" href="/assets/cart.css">
+    <script defer src="/assets/cart.js"></script>
+    <script>
+      (function () {
+        document.addEventListener('click', function (e) {
+          var hit = e.target.closest('[data-trigger="cart-open"], [data-trigger="cart-add"]');
+          if (!hit) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var pending;
+          if (hit.getAttribute('data-trigger') === 'cart-add') {
+            var id = hit.getAttribute('data-product-id');
+            var qty = 1;
+            if (hit.hasAttribute('data-qty-source')) {
+              var row = hit.closest('[data-cart-row], .pd-cart-row');
+              var input = row ? row.querySelector('.pd-qty-input, .cart-qty-input') : null;
+              if (input) {
+                var v = parseInt(input.value, 10);
+                qty = (Number.isFinite(v) && v > 0) ? Math.min(99, v) : 1;
+              }
+            }
+            pending = { type: 'add', id: id, qty: qty };
+          } else {
+            pending = { type: 'open' };
+          }
+          (function tryRun(retries) {
+            if (window.Cart) {
+              if (pending.type === 'add') window.Cart.add(pending.id, pending.qty);
+              else window.Cart.open();
+            } else if (retries > 0) {
+              setTimeout(function () { tryRun(retries - 1); }, 80);
+            }
+          })(50);
+        }, true);
+      })();
+    </script>
+
+    <!-- Shared styling consistent with products & projects pages -->
+    <script defer src="/assets/analytics.js"></script>
+    <!-- se:head -->
+    <link rel="stylesheet" href="/assets/se.css">
+    <link rel="stylesheet" href="/assets/se-pages.css">
+    <script defer src="/assets/se.js"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy | HannouElecSmart UAE", "url": "https://hannouelecsmart.ae/privacy.html"}</script>
+  </head>
+  <body class="se-page pg-legal">
+    <!-- se:layout -->
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="hdr" data-se><div class="wrap hdr-in"><a class="logo" href="/fr/" aria-label="Retour à l&#x27;accueil"><img class="logo-mark" src="/assets/logo-mark.webp" alt="" width="40" height="40"><img class="logo-type" src="/assets/logo-word.webp" alt="HannouElecSmart" width="760" height="80"></a><nav class="nav" aria-label="Main"><a href="/fr/products.html">Produits</a><a href="/fr/brands.html">Marques</a><a href="/fr/protocols.html">Protocoles</a><a href="/fr/articles.html">Articles</a><a href="/fr/#services">Sujets</a></nav><div class="hdr-tools"><div class="lang" role="group" aria-label="Language"><a href="/privacy.html" hreflang="en" lang="en">EN</a><a href="/fr/privacy.html" hreflang="fr" lang="fr" class="on" aria-current="true">FR</a><a href="/ar/privacy.html" hreflang="ar" lang="ar">ع</a></div><button class="icon-btn" type="button" data-trigger="cart-open" aria-label="Ouvrir ma liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 15h4.5"/></svg><span class="count" data-cart-badge></span></button><button class="btn btn-primary btn-sm hdr-cta" type="button" data-trigger="find-solution">Planifier mon projet</button><button class="icon-btn burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div class="wires knx" aria-hidden="true"><i class="ye"></i><i class="wh"></i><i class="bk"></i><i class="rd"></i></div></header>
+<div class="menu" id="menu" data-se><nav aria-label="Menu"><a href="/fr/products.html">Produits<span>01</span></a><a href="/fr/brands.html">Marques<span>02</span></a><a href="/fr/protocols.html">Protocoles<span>03</span></a><a href="/fr/articles.html">Articles<span>04</span></a><a href="/fr/#services">Sujets<span>05</span></a></nav><div class="menu-foot"><div class="lang" role="group" aria-label="Language"><a href="/privacy.html" hreflang="en" lang="en">EN</a><a href="/fr/privacy.html" hreflang="fr" lang="fr" class="on" aria-current="true">FR</a><a href="/ar/privacy.html" hreflang="ar" lang="ar">ع</a></div><button class="btn btn-primary btn-sm" type="button" data-trigger="find-solution">Planifier mon projet</button></div></div>
+<main id="main" data-se><div class="wrap pd-wrap art-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">Accueil</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sep"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">Politique de confidentialité</span></nav><header class="art-head"><p class="kicker">Projet — à relire avant mise en ligne</p><h1 class="h2">Politique de confidentialité</h1></header><div class="art-body"><h2>Ce qui est collecté</h2><p>Rien de ce que vous saisissez dans la liste ou le planificateur ne nous est envoyé, sauf si vous choisissez de l&#x27;envoyer sur WhatsApp. Il n&#x27;y a ni formulaire, ni compte, ni mesure d&#x27;audience.</p><h2>Ce qui reste dans votre navigateur</h2><ul><li>Votre liste d&#x27;appareils et votre langue, jusqu&#x27;à ce que vous les effaciez.</li><li>Les réponses du planificateur : elles disparaissent à la fermeture.</li></ul><h2>Partage</h2><p>La copie ou le partage se fait sur votre appareil, vers qui vous choisissez. Les règles de ce destinataire s&#x27;appliquent alors.</p><h2>Si vous nous écrivez</h2><p>Les messages WhatsApp ou Instagram servent uniquement à vous répondre ; ces services les traitent selon leurs règles, parfois hors des Émirats. Vos coordonnées ne sont transmises à une entreprise qu&#x27;à votre demande ou avec votre accord. Vous pouvez demander l&#x27;effacement de la conversation.</p><h2>Hébergement</h2><p>Comme pour tout site, l&#x27;hébergeur peut conserver des journaux techniques, dont l&#x27;adresse IP, pour la sécurité.</p></div></div></main>
+<footer class="ftr" id="contact" data-se><div class="wires" aria-hidden="true"><i class="br"></i><i class="bk"></i><i class="gy"></i><i class="bl"></i><i class="pe"></i></div><div class="wrap"><div class="ftr-grid"><div class="ftr-about"><a class="logo" href="/fr/"><img class="logo-mark" src="/assets/logo-mark.webp" alt="" width="40" height="40"><img class="logo-type" src="/assets/logo-word.webp" alt="HannouElecSmart" width="760" height="80"></a><p>De la première idée au dernier détail : éclairage, climat, sécurité et Wi-Fi qui ne font qu&#x27;un.</p></div><div><h2>Explorer</h2><ul><li><a href="/fr/products.html">Produits</a></li><li><a href="/fr/brands.html">Marques</a></li><li><a href="/fr/protocols.html">Protocoles</a></li><li><a href="/fr/articles.html">Articles</a></li><li><a href="/fr/#services">Sujets</a></li><li><button type="button" data-trigger="find-solution">Planifier mon projet</button></li></ul></div><div><h2>Catalogue</h2><ul><li><a href="/fr/products.html?category=controls">Interrupteurs &amp; écrans tactiles</a></li><li><a href="/fr/products.html?category=actuators">Actionneurs &amp; contrôleurs de pièce</a></li><li><a href="/fr/products.html?category=dimming">Variation d&#x27;éclairage</a></li><li><a href="/fr/products.html?category=shutters">Volets &amp; stores</a></li><li><a href="/fr/products.html?category=smart-relays">Relais intelligents</a></li><li><a href="/fr/products.html?category=security">Interphonie &amp; sécurité</a></li></ul></div><div><h2>Contact</h2><ul class="ftr-contact"><li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg><a href="https://wa.me/971501183165" target="_blank" rel="noopener">Conseil gratuit sur WhatsApp</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><a href="https://www.instagram.com/ahmedhannou/" target="_blank" rel="noopener">Instagram</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Émirats arabes unis</span></li></ul></div></div><div class="ftr-base"><span>© 2026 HannouElecSmart</span><span class="ftr-legal"><a href="/fr/privacy.html">Confidentialité</a> · <a href="/fr/terms.html">Conditions</a> · <a href="/fr/after-sales.html">Bon à savoir</a></span></div></div></footer>
+<!-- /se:layout -->
+  </body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "id": "shelly-1-gen3",
+  "brand": "Shelly",
+  "title": {
+    "en": "Shelly 1 Gen3",
+    "fr": "Shelly 1 Gen3",
+    "ar": "شيلي 1 الجيل الثالث"
+  },
+  "short_description": {
+    "en": "Gen3 single-channel smart relay switch.",
+    "fr": "Relais intelligent Gen3 mono-canal.",
+    "ar": "مرحل ذكي الجيل الثالث بقناة واحدة."
+  },
+  "description": {
+    "en": "The Shelly 1 Gen3 turns any regular light switch into a smart switch without replacing the switch itself. It installs discreetly behind your existing wall switch, so nothing changes visually in your home. Once connected, you can control your lights or appliances remotely from your phone, set schedules, create automations, and use voice commands through Alexa or Google Home. It is the simplest way to start building a smart home one room at a time.",
+    "fr": "Le Shelly 1 Gen3 transforme n'importe quel interrupteur classique en interrupteur connecte, sans remplacer l'interrupteur existant. Il s'installe discretement derriere votre interrupteur mural, sans aucun changement visible dans votre interieur. Une fois connecte, vous pouvez controler vos lumieres ou appareils a distance depuis votre telephone, programmer des horaires, creer des automatisations et utiliser la commande vocale via Alexa ou Google Home. C'est la facon la plus simple de demarrer votre maison intelligente, piece par piece.",
+    "ar": "يحول Shelly 1 Gen3 اي مفتاح اضاءة عادي الى مفتاح ذكي دون الحاجة لتغيير المفتاح نفسه. يتم تركيبه بشكل خفي خلف مفتاح الحائط الحالي، فلا يتغير شيء في مظهر منزلك. بمجرد توصيله، يمكنك التحكم بالاضاءة او الاجهزة عن بعد من هاتفك، وضبط جداول زمنية، وانشاء اوامر تلقائية، واستخدام الاوامر الصوتية عبر Alexa او Google Home. انه ابسط طريقة لبدء تحويل منزلك الى منزل ذكي غرفة تلو الاخرى."
+  },
+  "technology": [
+    "Wi-Fi",
+    "Bluetooth"
+  ],
+  "product_type": "Smart Relay",
+  "installation": "Behind wall switch",
+  "specs": {
+    "en": {
+      "Power Supply": "110–240 VAC / 24–48 VDC / 12 VDC",
+      "Power Consumption": "< 1.2 W",
+      "Output Channels": "1 Relay",
+      "Max Switching Current (AC)": "16A",
+      "Max Switching Current (DC)": "10A",
+      "Max Switching Voltage (AC)": "240 V",
+      "Max Switching Voltage (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Processor": "ESP-Shelly-C38F",
+      "Flash Memory": "8 MB",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Weight": "26 g",
+      "Operating Temperature": "-20°C to 40°C",
+      "Conductor Cross-section": "0.5–4 mm²"
+    },
+    "fr": {
+      "Alimentation": "110–240 VAC / 24–48 VDC / 12 VDC",
+      "Consommation": "< 1,2 W",
+      "Canaux de Sortie": "1 Relais",
+      "Courant de Commutation Max (AC)": "16A",
+      "Courant de Commutation Max (DC)": "10A",
+      "Tension de Commutation Max (AC)": "240 V",
+      "Tension de Commutation Max (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Processeur": "ESP-Shelly-C38F",
+      "Mémoire Flash": "8 Mo",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Poids": "26 g",
+      "Température de Fonctionnement": "-20°C à 40°C",
+      "Section de Conducteur": "0,5–4 mm²"
+    },
+    "ar": {
+      "مصدر الطاقة": "110–240 فولت متردد / 24–48 فولت مستمر / 12 فولت مستمر",
+      "استهلاك الطاقة": "< 1.2 واط",
+      "قنوات الخرج": "1 مرحل",
+      "تيار التبديل الأقصى (AC)": "16 أمبير",
+      "تيار التبديل الأقصى (DC)": "10 أمبير",
+      "أقصى جهد تبديل (AC)": "240 فولت",
+      "أقصى جهد تبديل (DC)": "30 فولت",
+      "واي فاي": "802.11 b/g/n",
+      "بلوتوث": "4.2",
+      "المعالج": "ESP-Shelly-C38F",
+      "ذاكرة فلاش": "8 ميجابايت",
+      "الأبعاد": "37 × 42 × 16 مم",
+      "الوزن": "26 غرام",
+      "درجة حرارة التشغيل": "-20 إلى 40 درجة مئوية",
+      "مقطع الموصل": "0.5–4 مم²"
+    }
+  },
+  "images": [
+    "shelly-1-gen3.png",
+    "shelly-1-gen3-2.jpg",
+    "shelly-1-gen3-3.jpg",
+    "shelly-1-gen3-4.jpg"
+  ],
+  "files": [
+    {
+      "name": "Knowledge Base",
+      "url": "https://kb.shelly.cloud/knowledge-base/shelly-1-gen3"
+    },
+    {
+      "name": "Documentation",
+      "url": "https://www.shelly.com/blogs/documentation/shelly-1-gen3"
+    }
+  ]
+}

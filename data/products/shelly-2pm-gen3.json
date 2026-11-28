@@ -1,0 +1,95 @@
+{
+  "id": "shelly-2pm-gen3",
+  "brand": "Shelly",
+  "title": {
+    "en": "Shelly 2PM Gen3",
+    "fr": "Shelly 2PM Gen3",
+    "ar": "شيلي 2PM الجيل الثالث"
+  },
+  "short_description": {
+    "en": "Gen3 2-channel smart relay with power metering.",
+    "fr": "Relais intelligent Gen3 2 canaux avec mesure de puissance.",
+    "ar": "مرحل ذكي الجيل الثالث بقناتين مع قياس الطاقة."
+  },
+  "description": {
+    "en": "The Shelly 2PM Gen3 packs two independent smart channels into a single device, each with its own energy tracking. You can use it to control two separate lights or appliances independently, or switch it to shutter mode to operate a motorized roller blind or curtain with precise position control. Built-in power metering on each channel lets you monitor consumption and spot wasteful usage. It fits behind a standard wall switch and works with schedules, automations, and voice assistants like Alexa and Google Home. For rooms where you need to control more than one thing, the 2PM Gen3 saves both space and cost.",
+    "fr": "Le Shelly 2PM Gen3 reunit deux canaux intelligents independants dans un seul appareil, chacun avec son propre suivi energetique. Vous pouvez l'utiliser pour controler deux lumieres ou appareils separement, ou passer en mode volet pour piloter un store motorise ou un rideau avec un controle precis de la position. La mesure de puissance integree sur chaque canal vous permet de surveiller la consommation et de reperer les gaspillages. Il s'installe derriere un interrupteur mural standard et fonctionne avec les programmations, les automatisations et les assistants vocaux comme Alexa et Google Home. Pour les pieces ou vous avez besoin de controler plusieurs equipements, le 2PM Gen3 vous fait gagner de la place et de l'argent.",
+    "ar": "يجمع Shelly 2PM Gen3 قناتين ذكيتين مستقلتين في جهاز واحد، كل منهما مع تتبع خاص باستهلاك الطاقة. يمكنك استخدامه للتحكم بمصباحين او جهازين بشكل مستقل، او تحويله الى وضع الستائر لتشغيل ستارة كهربائية او مظلة بتحكم دقيق بالموضع. قياس الطاقة المدمج في كل قناة يتيح لك مراقبة الاستهلاك واكتشاف الهدر. يتم تركيبه خلف مفتاح حائط عادي ويعمل مع الجداول الزمنية والاوامر التلقائية والمساعدات الصوتية مثل Alexa وGoogle Home. للغرف التي تحتاج فيها للتحكم باكثر من جهاز، يوفر لك 2PM Gen3 المساحة والتكلفة معا."
+  },
+  "technology": [
+    "Wi-Fi",
+    "Bluetooth"
+  ],
+  "product_type": "Smart Relay",
+  "also_types": ["Shutter"],
+  "installation": "Behind wall switch",
+  "specs": {
+    "en": {
+      "Power Supply": "110–240 VAC / 24 VDC ±10%",
+      "Power Consumption": "< 1.4 W",
+      "Output Channels": "2 Relays with power metering",
+      "Max Current (per channel)": "10A",
+      "Max Total Current": "16A (18A peak)",
+      "Max Switching Voltage (AC)": "240 V",
+      "Max Switching Voltage (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Processor": "ESP-Shelly-C38F",
+      "Flash Memory": "8 MB",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Weight": "30 g",
+      "Operating Temperature": "-20°C to 40°C",
+      "Conductor Cross-section": "0.5–4 mm²"
+    },
+    "fr": {
+      "Alimentation": "110–240 VAC / 24 VDC ±10%",
+      "Consommation": "< 1,4 W",
+      "Canaux de Sortie": "2 Relais avec mesure de puissance",
+      "Courant Max (par canal)": "10A",
+      "Courant Total Max": "16A (18A crête)",
+      "Tension de Commutation Max (AC)": "240 V",
+      "Tension de Commutation Max (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "Processeur": "ESP-Shelly-C38F",
+      "Mémoire Flash": "8 Mo",
+      "Dimensions": "37 × 42 × 16 mm",
+      "Poids": "30 g",
+      "Température de Fonctionnement": "-20°C à 40°C",
+      "Section de Conducteur": "0,5–4 mm²"
+    },
+    "ar": {
+      "مصدر الطاقة": "110–240 فولت متردد / 24 فولت مستمر ±10%",
+      "استهلاك الطاقة": "< 1.4 واط",
+      "قنوات الخرج": "2 مرحل مع قياس الطاقة",
+      "التيار الأقصى (لكل قناة)": "10 أمبير",
+      "التيار الإجمالي الأقصى": "16 أمبير (18 أمبير ذروة)",
+      "أقصى جهد تبديل (AC)": "240 فولت",
+      "أقصى جهد تبديل (DC)": "30 فولت",
+      "واي فاي": "802.11 b/g/n",
+      "بلوتوث": "4.2",
+      "المعالج": "ESP-Shelly-C38F",
+      "ذاكرة فلاش": "8 ميجابايت",
+      "الأبعاد": "37 × 42 × 16 مم",
+      "الوزن": "30 غرام",
+      "درجة حرارة التشغيل": "-20 إلى 40 درجة مئوية",
+      "مقطع الموصل": "0.5–4 مم²"
+    }
+  },
+  "images": [
+    "shelly-2pm-gen3.png",
+    "shelly-2pm-gen3-2.jpg",
+    "shelly-2pm-gen3-3.jpg",
+    "shelly-2pm-gen3-4.jpg"
+  ],
+  "files": [
+    {
+      "name": "Knowledge Base",
+      "url": "https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen3"
+    },
+    {
+      "name": "Documentation",
+      "url": "https://www.shelly.com/blogs/documentation/shelly-2pm-gen3"
+    }
+  ]
+}

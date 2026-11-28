@@ -1,0 +1,18 @@
+{
+  "id": "tuya",
+  "brand": "Tuya",
+  "country_of_origin": "China",
+  "founded": 2014,
+  "website": "https://www.tuya.com",
+  "logo": "/assets/brands/tuya.svg",
+  "tagline": {
+    "en": "A global AI cloud platform powering connected products for thousands of brands.",
+    "fr": "Une plateforme cloud IA mondiale qui équipe les produits connectés de milliers de marques.",
+    "ar": "منصّة AI سحابية عالمية تشغّل المنتجات المتّصلة لآلاف العلامات."
+  },
+  "description": {
+    "en": "Tuya Smart is a publicly listed Chinese AI cloud platform provider founded in 2014, positioned as a neutral, open AIoT infrastructure that connects products end-to-end — from hardware module to cloud to consumer app. Its offering covers IoT cloud services, device-development tools, AI automation, and a portfolio of own-brand hardware including multi-protocol gateways, smart switches, sensors, plugs and bridges. The platform serves consumer brands, OEMs, system integrators and independent developers who need to bring connected products to market quickly. Its distinguishing strength is reach and openness: a global ecosystem in over 200 countries with millions of registered developers, built around interoperability — Zigbee, Matter, Thread and Wi-Fi unified under a single coherent stack.",
+    "fr": "Tuya Smart est un fournisseur chinois coté en bourse d'une plateforme cloud IA, fondé en 2014, positionné comme une infrastructure AIoT ouverte et neutre qui connecte les produits de bout en bout — du module matériel au cloud jusqu'à l'application consommateur. Son offre couvre les services cloud IoT, les outils de développement d'appareils, l'automatisation IA, et une gamme de matériel sous marque propre incluant passerelles multi-protocoles, interrupteurs intelligents, capteurs, prises et bridges. La plateforme s'adresse aux marques grand public, OEM, intégrateurs et développeurs indépendants qui doivent mettre rapidement sur le marché des produits connectés. Sa force distinctive est l'envergure et l'ouverture : un écosystème mondial présent dans plus de 200 pays, comptant des millions de développeurs enregistrés, fondé sur l'interopérabilité — Zigbee, Matter, Thread et Wi-Fi unifiés au sein d'une seule stack cohérente.",
+    "ar": "Tuya Smart مزوّد منصّة AI سحابية صيني مدرَج في البورصة، تأسّس سنة 2014، يضع نفسه كبنية AIoT مفتوحة ومحايدة تربط المنتجات من طرف إلى طرف — من الـ hardware module إلى السحابة وصولاً إلى تطبيق المستهلك. يغطّي عرضه خدمات IoT السحابية، وأدوات تطوير الأجهزة، وأتمتة AI، إضافة إلى تشكيلة عتاد بعلامته الخاصّة تشمل Gateways متعدّدة البروتوكولات، ومفاتيح ذكية ومستشعرات ومآخذ وbridges. تخدم المنصّة العلامات الاستهلاكية وشركات OEM والمدمجين والمطوّرين المستقلّين الذين يحتاجون إطلاق منتجات متّصلة بسرعة إلى السوق. ميزتها الأبرز الانتشار والانفتاح: منظومة عالمية في أكثر من 200 بلد مع ملايين المطوّرين المسجّلين، مبنية على قابلية التشغيل البيني — Zigbee وMatter وThread وWi-Fi موحّدة ضمن stack واحدة متماسكة."
+  }
+}

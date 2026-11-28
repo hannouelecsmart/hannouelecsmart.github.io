@@ -1,0 +1,97 @@
+{
+  "id": "shelly-pro-3",
+  "brand": "Shelly",
+  "title": {
+    "en": "Shelly Pro 3",
+    "fr": "Shelly Pro 3",
+    "ar": "شيلي برو 3"
+  },
+  "short_description": {
+    "en": "3-channel DIN rail smart relay switch.",
+    "fr": "Relais intelligent 3 canaux sur rail DIN.",
+    "ar": "مرحل ذكي بـ 3 قنوات على سكة DIN."
+  },
+  "description": {
+    "en": "The Shelly Pro 3 is a professional-grade smart relay that installs directly in your electrical panel on a standard DIN rail. It gives you independent control over three separate circuits, so you can automate lights, appliances, or other loads throughout your home from a single device. With Wi-Fi, Bluetooth, and a built-in LAN port for wired reliability, it stays connected even when your wireless network is under heavy load. Built-in overheat protection keeps your installation safe, while scheduling and automation features let you create routines that fit your lifestyle.",
+    "fr": "Le Shelly Pro 3 est un relais intelligent de qualité professionnelle qui s'installe directement dans votre tableau électrique sur un rail DIN standard. Il vous permet de contrôler indépendamment trois circuits distincts, idéal pour automatiser l'éclairage, les appareils ou d'autres charges dans toute votre maison depuis un seul appareil. Grâce au Wi-Fi, au Bluetooth et à un port LAN intégré pour une connexion filaire fiable, il reste connecté même lorsque votre réseau sans fil est très sollicité. La protection intégrée contre la surchauffe assure la sécurité de votre installation, tandis que les fonctions de programmation et d'automatisation vous permettent de créer des routines adaptées à votre quotidien.",
+    "ar": "شيلي برو 3 هو مرحل ذكي احترافي يُثبَّت مباشرة في لوحة التوزيع الكهربائية على سكة DIN القياسية. يمنحك تحكمًا مستقلًا في ثلاث دوائر كهربائية منفصلة، مما يتيح لك أتمتة الإضاءة والأجهزة والأحمال الأخرى في جميع أنحاء منزلك من جهاز واحد. بفضل اتصال Wi-Fi وBluetooth ومنفذ شبكة سلكي مدمج لضمان الموثوقية، يبقى متصلاً حتى عندما تكون شبكتك اللاسلكية تحت ضغط كبير. توفر الحماية المدمجة من الحرارة الزائدة أمان التركيب، بينما تتيح لك ميزات الجدولة والأتمتة إنشاء روتين يناسب نمط حياتك."
+  },
+  "technology": [
+    "Wi-Fi",
+    "Bluetooth",
+    "LAN"
+  ],
+  "product_type": "Actuator",
+  "installation": "DIN Rail mounting",
+  "specs": {
+    "en": {
+      "Power Supply": "110–240 VAC, 50/60Hz",
+      "Power Consumption": "< 3 W",
+      "Output Channels": "3 Relays",
+      "Max Current (per channel)": "16A",
+      "Max Total Current": "48A",
+      "Max Switching Voltage (AC)": "240 V",
+      "Max Switching Voltage (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "LAN": "RJ45",
+      "Wi-Fi Range": "Up to 30m indoor / 50m outdoor",
+      "Processor": "ESP32",
+      "Flash Memory": "8 MB",
+      "Dimensions": "96 × 53 × 59 mm",
+      "Operating Temperature": "-20°C to 40°C",
+      "Conductor Cross-section": "0.5–2.5 mm²"
+    },
+    "fr": {
+      "Alimentation": "110–240 VAC, 50/60Hz",
+      "Consommation": "< 3 W",
+      "Canaux de Sortie": "3 Relais",
+      "Courant Max (par canal)": "16A",
+      "Courant Total Max": "48A",
+      "Tension de Commutation Max (AC)": "240 V",
+      "Tension de Commutation Max (DC)": "30 V",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "LAN": "RJ45",
+      "Portée Wi-Fi": "Jusqu'à 30m intérieur / 50m extérieur",
+      "Processeur": "ESP32",
+      "Mémoire Flash": "8 Mo",
+      "Dimensions": "96 × 53 × 59 mm",
+      "Température de Fonctionnement": "-20°C à 40°C",
+      "Section de Conducteur": "0,5–2,5 mm²"
+    },
+    "ar": {
+      "مصدر الطاقة": "110–240 فولت متردد، 50/60 هرتز",
+      "استهلاك الطاقة": "< 3 واط",
+      "قنوات الخرج": "3 مرحلات",
+      "التيار الأقصى (لكل قناة)": "16 أمبير",
+      "التيار الإجمالي الأقصى": "48 أمبير",
+      "أقصى جهد تبديل (AC)": "240 فولت",
+      "أقصى جهد تبديل (DC)": "30 فولت",
+      "واي فاي": "802.11 b/g/n",
+      "بلوتوث": "4.2",
+      "شبكة سلكية": "RJ45",
+      "مدى الواي فاي": "حتى 30 متر داخلي / 50 متر خارجي",
+      "المعالج": "ESP32",
+      "ذاكرة فلاش": "8 ميجابايت",
+      "الأبعاد": "96 × 53 × 59 مم",
+      "درجة حرارة التشغيل": "-20 إلى 40 درجة مئوية",
+      "مقطع الموصل": "0.5–2.5 مم²"
+    }
+  },
+  "images": [
+    "shelly-pro-3.png",
+    "shelly-pro-3-2.jpg",
+    "shelly-pro-3-3.jpg"
+  ],
+  "files": [
+    {
+      "name": "Knowledge Base",
+      "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3"
+    },
+    {
+      "name": "Documentation",
+      "url": "https://www.shelly.com/blogs/documentation/shelly-pro-3"
+    }
+  ]
+}

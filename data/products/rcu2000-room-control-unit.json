@@ -1,0 +1,80 @@
+{
+  "id": "rcu2000-room-control-unit",
+  "brand": "EAE Technology",
+  "technology": [
+    "KNX"
+  ],
+  "product_type": "Room Control Unit",
+  "also_types": ["Shutter"],
+  "installation": "DIN Rail mounting",
+  "title": {
+    "en": "RCU2000 Room Control Unit",
+    "fr": "RCU2000 Unité de contrôle de pièce",
+    "ar": "RCU2000 وحدة التحكم بالغرفة"
+  },
+  "short_description": {
+    "en": "All-in-one KNX device for unified room control.",
+    "fr": "Appareil KNX tout-en-un pour un contrôle unifié de la pièce.",
+    "ar": "جهاز KNX شامل للتحكم الموحد بجميع وحدات الغرفة."
+  },
+  "description": {
+    "en": "The RCU2000 is the largest output-only KNX room controller in the EAE lineup, offering 20 relay outputs for extensive automation across entire floors, large commercial lobbies, or buildings with many independent circuits. It supports up to 10 shutter channels and 5 fan coil channels, making it capable of managing complex lighting scenes, multiple blind groups, and several HVAC zones from a single DIN-rail device. Input is handled by external KNX keypads, touch panels, or building management systems, giving system integrators full flexibility in designing the user interface.",
+    "fr": "Le RCU2000 est le plus grand contrôleur de pièce KNX en sortie seule de la gamme EAE, offrant 20 sorties relais pour une automatisation étendue sur des étages entiers, de grands halls commerciaux ou des bâtiments avec de nombreux circuits indépendants. Il prend en charge jusqu'à 10 canaux de stores et 5 canaux de ventilo-convecteurs, capable de gérer des scènes d'éclairage complexes, plusieurs groupes de stores et plusieurs zones CVC depuis un seul appareil sur rail DIN. L'entrée est gérée par des claviers KNX externes, des écrans tactiles ou des systèmes de gestion technique du bâtiment, offrant aux intégrateurs une flexibilité totale dans la conception de l'interface utilisateur.",
+    "ar": "وحدة RCU2000 هي أكبر وحدة تحكم KNX بمخرجات فقط في مجموعة EAE، وتوفر 20 مخرج ريليه للأتمتة الواسعة عبر طوابق كاملة أو ردهات تجارية كبيرة أو مبانٍ ذات دوائر مستقلة متعددة. تدعم حتى 10 قنوات ستائر و5 قنوات فان كويل، مما يجعلها قادرة على إدارة سيناريوهات إضاءة معقدة ومجموعات ستائر متعددة ومناطق تكييف متعددة من جهاز واحد على سكة DIN. يتم التعامل مع المداخل عبر لوحات مفاتيح KNX خارجية أو شاشات لمسية أو أنظمة إدارة المباني، مما يمنح المتكاملين مرونة كاملة في تصميم واجهة المستخدم."
+  },
+  "specs": {
+    "en": {
+      "Relay Outputs": "20 x 16A",
+      "Dry Contact Inputs": "None",
+      "Shutter/Blind Channels": "Up to 10",
+      "Fan Coil Channels": "Up to 5",
+      "Mounting": "DIN Rail (35mm)",
+      "Power": "KNX bus powered"
+    },
+    "fr": {
+      "Sorties relais": "20 x 16A",
+      "Entrées contact sec": "Aucune",
+      "Canaux store/volet": "Jusqu'à 10",
+      "Canaux ventilo-convecteur": "Jusqu'à 5",
+      "Montage": "Rail DIN (35mm)",
+      "Alimentation": "Alimenté par bus KNX"
+    },
+    "ar": {
+      "مخرجات الريليه": "20 × 16A",
+      "مداخل الاتصال الجاف": "لا يوجد",
+      "قنوات الستائر/الشتر": "حتى 10",
+      "قنوات الفان كويل": "حتى 5",
+      "التركيب": "سكة DIN (35 مم)",
+      "الطاقة": "تغذية عبر ناقل KNX"
+    }
+  },
+  "images": [
+    "rcu2000-room-control-unit.png"
+  ],
+  "files": [
+    {
+      "name": "CE Certificate",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/CE-RCU-V2-EAE-TEK-EN-R10_1.pdf"
+    },
+    {
+      "name": "KNX Certificate",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/KNX-Certificate-RC2000v2_2.pdf"
+    },
+    {
+      "name": "Datasheet V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Datasheet-RCXXYYv2-v1.0_1.pdf"
+    },
+    {
+      "name": "Installation Manual V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Installation-Manual-RCUXXYYv2-v1.0_3.pdf"
+    },
+    {
+      "name": "Product Manual V2",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/Product-Manual-RCUXXYYv2-R1.0-0_1.pdf"
+    },
+    {
+      "name": "ETS Product Folder V.2 (.knxprod)",
+      "url": "https://www.eaetechnology.com/upload/dosyalar/KNXRoomControlUnit_v2_0_en_de_es_fr_it_1.knxprod"
+    }
+  ]
+}

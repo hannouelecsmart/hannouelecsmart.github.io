@@ -1,0 +1,99 @@
+{
+  "id": "shelly-pro-dual-cover-shutter-pm",
+  "brand": "Shelly",
+  "title": {
+    "en": "Shelly Pro Dual Cover/Shutter PM",
+    "fr": "Shelly Pro Dual Cover/Shutter PM",
+    "ar": "شيلي برو للستائر والمصاريع المزدوجة PM"
+  },
+  "short_description": {
+    "en": "Dual cover/shutter controller with power metering.",
+    "fr": "Contrôleur double volet/store avec mesure de puissance.",
+    "ar": "وحدة تحكم مزدوجة للستائر مع قياس الطاقة."
+  },
+  "description": {
+    "en": "The Shelly Pro Dual Cover/Shutter PM is a professional smart controller designed to automate two motorized shutters, blinds, or curtains independently from your electrical panel. Built-in power metering tracks energy usage for each motor, helping you understand your consumption. The obstacle detection feature automatically stops the motor if something gets in the way, protecting both the mechanism and your family. It mounts on a standard DIN rail and connects via Wi-Fi, Bluetooth, or a wired LAN port for maximum reliability. Schedule your covers to open with the sunrise or close at night for privacy, comfort, and energy savings.",
+    "fr": "Le Shelly Pro Dual Cover/Shutter PM est un contrôleur intelligent professionnel conçu pour automatiser deux volets roulants, stores ou rideaux motorisés de manière indépendante depuis votre tableau électrique. La mesure de puissance intégrée suit la consommation de chaque moteur, vous aidant à comprendre votre utilisation d'énergie. La détection d'obstacles arrête automatiquement le moteur en cas de blocage, protégeant le mécanisme et votre famille. Il se monte sur un rail DIN standard et se connecte via Wi-Fi, Bluetooth ou un port LAN filaire pour une fiabilité maximale. Programmez vos volets pour s'ouvrir au lever du soleil ou se fermer la nuit pour plus d'intimité, de confort et d'économies d'énergie.",
+    "ar": "شيلي برو للستائر والمصاريع المزدوجة PM هو وحدة تحكم ذكية احترافية مصممة لأتمتة ستارتين أو مصراعين كهربائيين بشكل مستقل من لوحة التوزيع الكهربائية. يتتبع قياس الطاقة المدمج استهلاك كل محرك، مما يساعدك على فهم استهلاكك للطاقة. تقوم ميزة كشف العوائق بإيقاف المحرك تلقائيًا إذا واجه أي عائق، مما يحمي الآلية وعائلتك. يُثبَّت على سكة DIN قياسية ويتصل عبر Wi-Fi أو Bluetooth أو منفذ شبكة سلكي لأقصى موثوقية. قم بجدولة الستائر لتفتح مع شروق الشمس أو تغلق ليلاً لمزيد من الخصوصية والراحة وتوفير الطاقة."
+  },
+  "technology": [
+    "Wi-Fi",
+    "Bluetooth",
+    "LAN"
+  ],
+  "product_type": "Shutter",
+  "installation": "DIN Rail mounting",
+  "specs": {
+    "en": {
+      "Power Supply": "110–240 VAC",
+      "Power Consumption": "< 3 W",
+      "Output Channels": "2 Covers/Shutters (16A each)",
+      "Motor Power": "1.0 HP @ 240 VAC / 0.5 HP @ 120 VAC",
+      "Neutral Required": "No",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "LAN": "Yes",
+      "Wi-Fi Range": "Up to 30m indoor / 50m outdoor",
+      "Processor": "ESP32-D0WDQ6",
+      "Flash Memory": "8 MB",
+      "Dimensions": "96 × 53 × 59 mm",
+      "Operating Temperature": "-20°C to 40°C",
+      "Humidity": "30% to 70% RH",
+      "Conductor Cross-section": "0.5–2.5 mm²"
+    },
+    "fr": {
+      "Alimentation": "110–240 VAC",
+      "Consommation": "< 3 W",
+      "Canaux de Sortie": "2 Volets/Stores (16A chacun)",
+      "Puissance Moteur": "1.0 HP @ 240 VAC / 0.5 HP @ 120 VAC",
+      "Neutre Requis": "Non",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "4.2",
+      "LAN": "Oui",
+      "Portée Wi-Fi": "Jusqu'à 30m intérieur / 50m extérieur",
+      "Processeur": "ESP32-D0WDQ6",
+      "Mémoire Flash": "8 Mo",
+      "Dimensions": "96 × 53 × 59 mm",
+      "Température de Fonctionnement": "-20°C à 40°C",
+      "Humidité": "30% à 70% HR",
+      "Section de Conducteur": "0,5–2,5 mm²"
+    },
+    "ar": {
+      "مصدر الطاقة": "110–240 فولت تيار متردد",
+      "استهلاك الطاقة": "< 3 واط",
+      "قنوات الخرج": "2 ستائر/مصاريع (16 أمبير لكل قناة)",
+      "قدرة المحرك": "1.0 حصان @ 240 فولت / 0.5 حصان @ 120 فولت",
+      "الحيادي مطلوب": "لا",
+      "واي فاي": "802.11 b/g/n",
+      "بلوتوث": "4.2",
+      "شبكة سلكية": "نعم",
+      "مدى الواي فاي": "حتى 30 متر داخلي / 50 متر خارجي",
+      "المعالج": "ESP32-D0WDQ6",
+      "ذاكرة فلاش": "8 ميجابايت",
+      "الأبعاد": "96 × 53 × 59 مم",
+      "درجة حرارة التشغيل": "-20 إلى 40 درجة مئوية",
+      "الرطوبة": "30% إلى 70%",
+      "مقطع الموصل": "0.5–2.5 مم²"
+    }
+  },
+  "images": [
+    "shelly-pro-dual-cover-shutter-pm.png",
+    "shelly-pro-dual-cover-shutter-pm-2.jpg",
+    "shelly-pro-dual-cover-shutter-pm-3.jpg",
+    "shelly-pro-dual-cover-shutter-pm-4.jpg"
+  ],
+  "files": [
+    {
+      "name": "User Guide",
+      "url": "https://manuals.plus/shelly/pro-dual-cover-and-shutter-pm-smart-controller-manual"
+    },
+    {
+      "name": "Knowledge Base",
+      "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-dual-cover-pm"
+    },
+    {
+      "name": "EU Declaration of Conformity",
+      "url": "https://shelly.link/ProDualCoverPM_DoC"
+    }
+  ]
+}

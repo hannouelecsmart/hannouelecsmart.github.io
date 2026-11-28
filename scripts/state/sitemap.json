@@ -1,0 +1,438 @@
+{
+ "article:knx-new-build-guide": {
+  "hash": "43459f451f1b3154",
+  "lastmod": "2026-11-21"
+ },
+ "article:wifi-big-house-coverage": {
+  "hash": "a1a5898ba6375d19",
+  "lastmod": "2026-11-21"
+ },
+ "article:wifi-local-vs-cloud": {
+  "hash": "8e4f508409380b90",
+  "lastmod": "2026-11-25"
+ },
+ "brand:dahua": {
+  "hash": "83b5a368c521f5eb",
+  "lastmod": "2026-07-25"
+ },
+ "brand:eae-technology": {
+  "hash": "1ed22224d3f88f58",
+  "lastmod": "2026-07-25"
+ },
+ "brand:reyee": {
+  "hash": "e4a3d7d5f3b092ec",
+  "lastmod": "2026-07-25"
+ },
+ "brand:shelly": {
+  "hash": "dbaf321f550b2534",
+  "lastmod": "2026-07-25"
+ },
+ "brand:sonoff": {
+  "hash": "7b1affaa63349b7c",
+  "lastmod": "2026-07-25"
+ },
+ "brand:tuya": {
+  "hash": "c24712edfdccbc82",
+  "lastmod": "2026-07-25"
+ },
+ "brand:zennio": {
+  "hash": "7dc274624e2002cd",
+  "lastmod": "2026-07-25"
+ },
+ "page:after-sales.html": {
+  "hash": "9095f21832567add",
+  "lastmod": "2026-11-27"
+ },
+ "page:articles.html": {
+  "hash": "5d449c9d74771334",
+  "lastmod": "2026-11-27"
+ },
+ "page:brands.html": {
+  "hash": "8ac5b67d52b8d456",
+  "lastmod": "2026-11-27"
+ },
+ "page:index.html": {
+  "hash": "f69aa0ea0ded69d0",
+  "lastmod": "2026-11-27"
+ },
+ "page:privacy.html": {
+  "hash": "7219393e8a4288f9",
+  "lastmod": "2026-11-27"
+ },
+ "page:products.html": {
+  "hash": "e07fbcd49b49c7f0",
+  "lastmod": "2026-11-27"
+ },
+ "page:protocols.html": {
+  "hash": "7e1e83a093b94045",
+  "lastmod": "2026-11-27"
+ },
+ "page:terms.html": {
+  "hash": "16388eb8ca305f3a",
+  "lastmod": "2026-11-27"
+ },
+ "product:dahua-vth2421fb-fw-ip-indoor-monitor": {
+  "hash": "6114da6257fe1f11",
+  "lastmod": "2026-11-15"
+ },
+ "product:dahua-vth2621gb-gw-ip-indoor-monitor": {
+  "hash": "15cb852123c5e6b0",
+  "lastmod": "2026-11-15"
+ },
+ "product:dahua-vth8621kms-wp-indoor-monitor": {
+  "hash": "28d78422460430cf",
+  "lastmod": "2026-11-15"
+ },
+ "product:dahua-vto3311q-wp-villa-door-station": {
+  "hash": "a20382205a4cdde6",
+  "lastmod": "2026-11-15"
+ },
+ "product:dahua-vto6541h-s2-apartment-door-station": {
+  "hash": "a2b63e0610ee3125",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-ipi200-ip-interface": {
+  "hash": "8703619501851089",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-ipr200-ip-router": {
+  "hash": "1150a141cf3c79df",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-lc200-line-coupler": {
+  "hash": "22cfa57e1ecd28d1",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-miola-touch-panel": {
+  "hash": "6630b056a0241aab",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-oria-push-switches": {
+  "hash": "c289548d8eec8db9",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-power-supply-ps640": {
+  "hash": "cb7eb3f4cb8a3753",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-ps320-power-supply": {
+  "hash": "febc60fef2fdfab4",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-rosa-switches": {
+  "hash": "f9580fed98ad3ab5",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-rosa-thermostat": {
+  "hash": "8534592187890a7a",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-td4-touch-panel": {
+  "hash": "0d1331439e4ce045",
+  "lastmod": "2026-11-15"
+ },
+ "product:eae-knx-ui108-universal-interface": {
+  "hash": "1f6724e4fdcf4cf4",
+  "lastmod": "2026-11-15"
+ },
+ "product:moes-matter-zigbee-gateway": {
+  "hash": "ee7be825c825763c",
+  "lastmod": "2026-11-15"
+ },
+ "product:rcu0800-room-control-unit": {
+  "hash": "07615095b5d4dc9b",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu0808-room-control-unit": {
+  "hash": "6a89796e0c31fb47",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu1200-room-control-unit": {
+  "hash": "77de949eecb5b744",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu1212-room-control-unit": {
+  "hash": "c43f5bd32c68cfab",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu1600-room-control-unit": {
+  "hash": "2c2e537df2db6efe",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu1616-room-control-unit": {
+  "hash": "cab48e4acf1ea92b",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu2000-room-control-unit": {
+  "hash": "9b1bd6cf8d66dd1b",
+  "lastmod": "2026-11-22"
+ },
+ "product:rcu2018-room-control-unit": {
+  "hash": "bf46d131f98cea34",
+  "lastmod": "2026-11-22"
+ },
+ "product:reyee-ew1300g": {
+  "hash": "d8cf642c6a0b2062",
+  "lastmod": "2026-11-15"
+ },
+ "product:rg-eg105gw-t": {
+  "hash": "6f5f04e8c33a9b19",
+  "lastmod": "2026-11-15"
+ },
+ "product:rg-eg105gw-x": {
+  "hash": "e39b1573a1cada7a",
+  "lastmod": "2026-11-15"
+ },
+ "product:rg-es220gs-lp": {
+  "hash": "02caa2ccf5ad2394",
+  "lastmod": "2026-11-15"
+ },
+ "product:rg-rap2200f": {
+  "hash": "9517350c126a7aa2",
+  "lastmod": "2026-11-15"
+ },
+ "product:rg-rap62": {
+  "hash": "690153bb3606a294",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-1-gen3": {
+  "hash": "26cf8b2bd4335390",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-1pm-gen3": {
+  "hash": "30232094d6a3f784",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-2pm-gen3": {
+  "hash": "3409c73bfbce22c7",
+  "lastmod": "2026-11-22"
+ },
+ "product:shelly-dimmer-gen3": {
+  "hash": "b311eeb701fdafd3",
+  "lastmod": "2026-11-25"
+ },
+ "product:shelly-plus-1": {
+  "hash": "1745552ace9e6e38",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-plus-1pm": {
+  "hash": "993209582a914534",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-plus-2pm": {
+  "hash": "6d609fbf7e7f87f3",
+  "lastmod": "2026-11-22"
+ },
+ "product:shelly-pro-3": {
+  "hash": "1ea794bfbf14b498",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-pro-4pm": {
+  "hash": "ffaea8487bab07ce",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-pro-dual-cover-shutter-pm": {
+  "hash": "c7c8c0dbdb19d041",
+  "lastmod": "2026-11-15"
+ },
+ "product:shelly-wall-display": {
+  "hash": "6184e3e45a1907f7",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-mini-zb2gs": {
+  "hash": "e7fd7b64ed2a2a78",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-mini-zb2gs-l": {
+  "hash": "5f7c02fe5113ff99",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-mini-zbdim": {
+  "hash": "5b40e8ccfea83b10",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-mini-zbrbs": {
+  "hash": "16828964d0c369f5",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-zbmini-extreme": {
+  "hash": "5de6204355a4a9a6",
+  "lastmod": "2026-11-15"
+ },
+ "product:sonoff-zbmini-extreme-l2": {
+  "hash": "5de4bb95220d55d3",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-bin-t-2x": {
+  "hash": "774f8cfb27274e33",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-bin-t-4x": {
+  "hash": "6e2b4ca5a31d301d",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-bin-t-6x": {
+  "hash": "6ef7d1225f587c80",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-bin-t-8x": {
+  "hash": "bbf889b6dded0412",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-diminbox-dx2": {
+  "hash": "96fde805ece02ea4",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-diminbox-dx4": {
+  "hash": "0116dc05ce3982df",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-flat-70": {
+  "hash": "d0a67a39187375a8",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-inbox-20-v3": {
+  "hash": "26680204c383dd87",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-inbox-24-v3": {
+  "hash": "d10504d92fc3a4c9",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-kupsupply-160ma": {
+  "hash": "ab3a0462fa91e1f2",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-kupsupply-320ma": {
+  "hash": "42b94a3872749c17",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-kupsupply-640ma": {
+  "hash": "35e1d03e5ac83219",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-maxinbox-12": {
+  "hash": "2fae886ade3e8599",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-16-v4": {
+  "hash": "4411e99295a1250e",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-20": {
+  "hash": "58eea19502b54f1d",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-24-v2": {
+  "hash": "e684cb40ce52d430",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-66-v3": {
+  "hash": "d615132cdff27725",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-8-v4": {
+  "hash": "4a7c4277264794fb",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-maxinbox-88": {
+  "hash": "f0d0ded54f1990b7",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-minibox-20-v2": {
+  "hash": "02637381f634eecd",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-minibox-25-v3": {
+  "hash": "04061e2fac33dd1e",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-minibox-40-v3": {
+  "hash": "fc24b90eff3fba3b",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-minibox-45-v3": {
+  "hash": "03665704296fe733",
+  "lastmod": "2026-11-22"
+ },
+ "product:zennio-narrowdim-x2": {
+  "hash": "41d43a160b28e732",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-narrowdim-x4": {
+  "hash": "16a0ade3bd83711b",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-railquad-8": {
+  "hash": "d2b060d87e3ac6ab",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-tecla": {
+  "hash": "27168bd2ba189322",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-tecla-55": {
+  "hash": "7dae1d3a128ffb7f",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-tecla-70": {
+  "hash": "8dc02f34f770bcbf",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-tecla-xl": {
+  "hash": "615f961a833d8a30",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z100-touch-panel": {
+  "hash": "71905c611f012821",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z28": {
+  "hash": "cd2c650302679699",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z35-v3": {
+  "hash": "423ff325445408ff",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z40": {
+  "hash": "e84f64d2f36576b7",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z50": {
+  "hash": "c96aef595137958e",
+  "lastmod": "2026-11-15"
+ },
+ "product:zennio-z70-v2": {
+  "hash": "bef2272883bd750b",
+  "lastmod": "2026-11-15"
+ },
+ "protocol:bluetooth": {
+  "hash": "6c89dacb77a47238",
+  "lastmod": "2026-11-25"
+ },
+ "protocol:knx": {
+  "hash": "959e9c2c4ebaaf2b",
+  "lastmod": "2026-11-21"
+ },
+ "protocol:lan": {
+  "hash": "eefb551f1cf35a40",
+  "lastmod": "2026-11-21"
+ },
+ "protocol:matter": {
+  "hash": "4ed3ef4fcc8294fe",
+  "lastmod": "2026-11-21"
+ },
+ "protocol:thread": {
+  "hash": "a4246ac0d8047955",
+  "lastmod": "2026-11-21"
+ },
+ "protocol:wifi": {
+  "hash": "00307e199b407dbc",
+  "lastmod": "2026-11-21"
+ },
+ "protocol:zigbee": {
+  "hash": "92d68818c52d3624",
+  "lastmod": "2026-11-21"
+ }
+}

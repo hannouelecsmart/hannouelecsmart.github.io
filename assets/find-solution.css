@@ -1,0 +1,578 @@
+/* Find Your Solution — full-screen wizard modal
+   Self-contained styles, coloured by assets/se.css (design D). RTL aware via [dir="rtl"]. */
+
+:root {
+  /* Colours come from assets/se.css (design D); brand.css is gone. */
+  --fs-orange: var(--y-deep);
+  --fs-orange-dark: var(--graphite);
+  --fs-orange-light: var(--y-pale);
+  --fs-text: var(--ink);
+  --fs-text-muted: var(--ink-soft);
+  --fs-border: var(--line-strong);  /* warm hairline (was cool #e5e7eb) */
+  --fs-bg: var(--white);
+  --fs-bg-soft: var(--wash);
+  --fs-shadow:        0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Lock body scroll when modal open */
+body.fs-open { overflow: hidden; }
+
+/* Backdrop + modal container */
+.fs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Readex Pro', system-ui, -apple-system, sans-serif;
+  color: var(--fs-text);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.fs-modal.fs-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.fs-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.fs-modal-panel {
+  position: relative;
+  background: var(--fs-bg);
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  margin: 16px;
+  border-radius: 16px;
+  box-shadow: var(--fs-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fs-modal.fs-visible .fs-modal-panel {
+  transform: translateY(0);
+}
+
+/* Mobile: full screen */
+@media (max-width: 640px) {
+  .fs-modal-panel {
+    margin: 0;
+    max-height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* Close button */
+.fs-close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--fs-text);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease;
+  padding: 0;
+}
+.fs-close svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.fs-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+/* Header */
+.fs-header {
+  padding: 28px 28px 18px;
+  border-bottom: 1px solid var(--fs-border);
+  flex-shrink: 0;
+}
+.fs-title {
+  font-family: 'Readex Pro', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--fs-text);
+  padding-inline-end: 36px;
+}
+.fs-subtitle {
+  font-size: 0.9rem;
+  color: var(--fs-text-muted);
+  margin: 0 0 16px;
+}
+
+/* Progress bar */
+.fs-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fs-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--fs-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.fs-progress-bar {
+  height: 100%;
+  background: var(--fs-orange);
+  border-radius: 3px;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 0%;
+}
+.fs-progress-text {
+  font-size: 0.8rem;
+  color: var(--fs-text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Body — scrollable */
+.fs-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+.fs-step-fade {
+  animation: fsFadeIn 0.3s ease-out;
+}
+@keyframes fsFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Question */
+.fs-question {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--fs-text);
+}
+.fs-question-hint {
+  font-size: 0.85rem;
+  color: var(--fs-text-muted);
+  margin: 0 0 16px;
+}
+.fs-section + .fs-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--fs-border);
+}
+
+/* Option grid */
+.fs-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.fs-options-narrow {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* Option card (button) */
+.fs-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--fs-bg);
+  border: 2px solid var(--fs-border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fs-text);
+  text-align: center;
+  transition: all 0.18s ease;
+  min-height: 90px;
+  justify-content: center;
+}
+.fs-option:hover {
+  border-color: var(--fs-orange);
+  background: var(--fs-bg-soft);
+  transform: translateY(-2px);
+}
+.fs-option.fs-selected {
+  border-color: var(--fs-orange);
+  background: var(--fs-orange-light);
+  color: var(--fs-orange-dark);
+}
+.fs-option.fs-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  width: 20px;
+  height: 20px;
+  background: var(--fs-orange);
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.fs-option-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--fs-orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fs-option-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.fs-option.fs-selected .fs-option-icon {
+  color: var(--fs-orange-dark);
+}
+.fs-option-label {
+  line-height: 1.2;
+}
+
+/* Compact list-style options (for sub-questions like electrical) */
+.fs-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fs-options-list .fs-option {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: start;
+  min-height: auto;
+  padding: 14px 16px;
+  gap: 12px;
+}
+.fs-options-list .fs-option-icon {
+  font-size: 1.3rem;
+}
+.fs-options-list .fs-option-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Text input */
+.fs-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--fs-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--fs-text);
+  background: var(--fs-bg);
+  transition: border-color 0.18s ease;
+  box-sizing: border-box;
+}
+.fs-input:focus {
+  outline: none;
+  border-color: var(--fs-orange);
+}
+.fs-input-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--fs-text);
+}
+.fs-input-optional {
+  font-weight: 400;
+  color: var(--fs-text-muted);
+  font-size: 0.8rem;
+  margin-inline-start: 4px;
+}
+
+/* Validation message */
+.fs-error {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.fs-error.fs-error-visible { display: block; animation: fsFadeIn 0.2s ease-out; }
+
+/* Footer */
+.fs-footer {
+  padding: 16px 28px;
+  border-top: 1px solid var(--fs-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--fs-bg-soft);
+  flex-shrink: 0;
+}
+.fs-btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fs-btn-primary {
+  background: var(--fs-orange);
+  color: white;
+}
+.fs-btn-primary:hover {
+  background: var(--fs-orange-dark);
+  transform: translateY(-1px);
+}
+.fs-btn-secondary {
+  background: transparent;
+  color: var(--fs-text);
+  border-color: var(--fs-border);
+}
+.fs-btn-secondary:hover {
+  border-color: var(--fs-text-muted);
+  background: var(--fs-bg);
+}
+.fs-btn-whatsapp {
+  background: var(--fs-orange);
+  color: white;
+  width: 100%;
+  justify-content: center;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+.fs-btn-whatsapp:hover {
+  background: var(--fs-orange-dark);
+  transform: translateY(-1px);
+}
+.fs-btn[disabled],
+.fs-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* RTL flips for arrow chevrons inside buttons */
+[dir="rtl"] .fs-btn svg {
+  transform: scaleX(-1);
+}
+
+/* Summary */
+.fs-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fs-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--fs-bg-soft);
+  border-radius: 10px;
+  border: 1px solid var(--fs-border);
+}
+.fs-summary-icon {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+.fs-summary-text {
+  flex: 1;
+  min-width: 0;
+}
+.fs-summary-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fs-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fs-summary-value {
+  font-size: 0.95rem;
+  color: var(--fs-text);
+  line-height: 1.4;
+}
+.fs-summary-cta {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--fs-border);
+}
+.fs-summary-cta-lead {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--fs-text-muted);
+  margin: 0 0 14px;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 480px) {
+  .fs-header { padding: 20px 18px 14px; }
+  .fs-body { padding: 18px; }
+  .fs-footer { padding: 12px 18px; }
+  .fs-title { font-size: 1.25rem; }
+  .fs-question { font-size: 1.05rem; }
+  .fs-options { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .fs-btn { padding: 10px 18px; font-size: 0.9rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fs-modal,
+  .fs-modal-panel,
+  .fs-progress-bar,
+  .fs-step-fade,
+  .fs-option,
+  .fs-btn { transition: none !important; animation: none !important; }
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   Design D ("Panel & Villa", 2026-11-19): the wizard as in docs/redesign,
+   black-glass head with a wire-style progress line, square keys, yellow for
+   the chosen answer. Overrides the look above; the markup (find-solution.js)
+   is unchanged. Colours come from assets/se.css.
+   ========================================================================== */
+.fs-modal { font-family: var(--f-body, "Readex Pro", system-ui, sans-serif); color: var(--ink, #1f2a37); }
+.fs-modal-backdrop { background: rgba(10, 11, 12, 0.55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.fs-modal-panel { max-width: 720px; border-radius: 14px; background: var(--wash, #efefed); box-shadow: var(--shadow-lg, 0 34px 80px -30px rgba(10, 11, 12, .65)); }
+.fs-modal .fs-close {
+  top: 16px; inset-inline-end: 16px; width: 40px; height: 40px; border-radius: 4px;
+  background: transparent; border: 1px solid var(--line-dark, rgba(243, 242, 239, .14)); color: var(--on-dark, #f3f2ef);
+}
+.fs-modal .fs-close:hover { background: rgba(243, 242, 239, .06); border-color: var(--y, #5ee07a); transform: none; }
+/* Head as in the prototype: "Step 2 of 5" in yellow beside the close key, the wire under it */
+.fs-modal .fs-header { padding: 18px 24px 16px; background: var(--glass, #111827); border-bottom: 0; }
+.fs-modal .fs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fs-modal .fs-top { display: flex; align-items: center; min-height: 40px; padding-inline-end: 52px; }
+.fs-modal .fs-progress { display: block; margin-top: 14px; }
+.fs-modal .fs-progress-track { height: 4px; border-radius: 4px; background: rgba(243, 242, 239, .15); overflow: visible; }
+.fs-modal .fs-progress-bar { position: relative; border-radius: 4px; background: var(--y, #5ee07a); box-shadow: 0 0 12px rgba(94, 224, 122, .22); }
+.fs-modal .fs-progress-bar::after {
+  content: ""; position: absolute; inset-inline-end: -5px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 4px rgba(94, 224, 122, .5), 0 0 16px 4px rgba(94, 224, 122, .22);
+}
+.fs-modal .fs-progress-text { font-family: var(--f-disp, "Barlow Condensed", sans-serif); font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--y, #5ee07a); }
+.fs-modal[dir="rtl"] .fs-progress-text { font-family: inherit; letter-spacing: 0; text-transform: none; font-size: 13.5px; }
+.fs-modal .fs-question { font-family: var(--f-disp, "Barlow Condensed", sans-serif); font-size: clamp(22px, 2.3vw, 29px); font-weight: 600; line-height: 1.12; color: var(--ink, #1f2a37); }
+.fs-modal[dir="rtl"] .fs-question { font-family: var(--f-ar, "Changa", sans-serif); font-size: 20px; }
+.fs-modal .fs-question-hint { color: var(--ink-faint, #8a8d91); }
+/* Answer cards as in the prototype: icon top, label under it, both at the start edge; the chosen one
+   turns pale yellow with a yellow ring and an LED dot in its corner */
+.fs-modal .fs-options { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.fs-modal .fs-option {
+  display: grid; align-content: start; justify-items: start; justify-content: stretch; grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 96px; padding: 15px;
+  border-radius: 14px; border: 1.5px solid var(--line-strong, rgba(23, 24, 26, .22)); background: var(--white, #fff);
+  color: var(--ink, #1f2a37); font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: start; box-shadow: none;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.fs-modal .fs-option:hover { border-color: var(--graphite, #232528); background: var(--white, #fff); transform: none; }
+.fs-modal .fs-option.fs-selected, .fs-modal .fs-option[aria-pressed="true"] { border-color: var(--graphite, #232528); background: var(--y-pale, #e4f7e9); color: var(--ink, #1f2a37); box-shadow: 0 0 0 3px rgba(94, 224, 122, .55); }
+.fs-modal .fs-option.fs-selected::after {
+  content: ""; top: 12px; inset-inline-end: 12px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--y, #5ee07a); box-shadow: 0 0 0 2px var(--graphite, #232528), 0 0 10px 2px rgba(94, 224, 122, .22);
+}
+.fs-modal .fs-option-icon { color: var(--graphite, #232528); background: none; font-size: inherit; }
+.fs-modal .fs-option-icon svg { width: 26px; height: 26px; }
+.fs-modal .fs-option.fs-selected .fs-option-icon { color: var(--graphite, #232528); }
+.fs-modal .fs-option-label { line-height: 1.35; }
+.fs-modal .fs-options-list .fs-option { display: flex; align-items: center; min-height: 0; padding: 13px 15px; gap: 12px; }
+.fs-modal .fs-options-list .fs-option-icon svg { width: 22px; height: 22px; }
+.fs-modal .fs-input { border-radius: 4px; border: 1.5px solid var(--line-strong, rgba(23, 24, 26, .22)); background: var(--white, #fff); color: var(--ink, #1f2a37); }
+.fs-modal .fs-input:focus { border-color: var(--graphite, #232528); box-shadow: 0 0 0 4px rgba(94, 224, 122, .4); }
+.fs-modal .fs-footer { background: var(--white, #fff); border-top: 1px solid var(--line, rgba(23, 24, 26, .12)); }
+/* Keys as in the prototype: "next / send" is the yellow key, "back" a white key with a thin dark rim
+   (the buttons need their own padding: the page reset `.se-page button` zeroes it) */
+.fs-modal .fs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 22px;
+  border-radius: 4px; font-family: var(--f-disp, "Barlow Condensed", sans-serif); font-size: 17px; font-weight: 700; line-height: 1.15;
+  letter-spacing: .06em; text-transform: uppercase; box-shadow: none;
+}
+.fs-modal[dir="rtl"] .fs-btn { font-family: var(--f-ar, "Changa", sans-serif); font-size: 15.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.fs-modal .fs-btn svg { width: 18px; height: 18px; flex: none; }
+.fs-modal .fs-btn-primary, .fs-modal .fs-btn-whatsapp { background: var(--y, #5ee07a); color: var(--glass, #111827); border: 2px solid transparent; }
+.fs-modal .fs-btn-primary:hover, .fs-modal .fs-btn-whatsapp:hover { background: #7ce894; color: var(--glass, #111827); box-shadow: 0 0 0 4px rgba(94, 224, 122, .28); }
+.fs-modal .fs-btn-secondary { background: var(--white, #fff); color: var(--ink, #1f2a37); border: 1px solid var(--ink, #1f2a37); }
+.fs-modal .fs-btn-secondary:hover { background: var(--ink, #1f2a37); color: #fff; border-color: var(--ink, #1f2a37); }
+.fs-modal .fs-summary-list { border-radius: 10px; border: 1px solid var(--line, rgba(23, 24, 26, .12)); background: var(--white, #fff); }
+@media (max-width: 600px) {
+  .fs-modal { align-items: flex-end; }
+  .fs-modal-panel { margin: 0; width: 100%; max-height: 92dvh; height: auto; border-radius: 22px 22px 0 0; }
+  .fs-modal .fs-header { padding: 16px 18px 14px; }
+}
+/* question → hint → answers: the same rhythm as the prototype, also on steps without a hint */
+.fs-modal .fs-question { margin: 0 0 6px; }
+.fs-modal .fs-question-hint { margin: 0 0 4px; font-size: 14px; }
+.fs-modal .fs-options, .fs-modal .fs-options-list { margin-top: 16px; }
+.fs-modal .fs-input-label { display: block; margin: 16px 0 8px; }
+
+/* the wizard's name above the first question: brass zellige star + small caps, like every section label */
+.fs-modal .fs-kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 12px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft, #55585c);
+}
+.fs-modal .fs-kicker::before { content: ""; width: 16px; height: 16px; flex: none; background: var(--khatam) center / 16px no-repeat; }
+.fs-modal[dir="rtl"] .fs-kicker { letter-spacing: 0; font-size: 13px; }
+/* questions after the first two: text-only cards, tighter */
+.fs-modal .fs-compact .fs-option { min-height: 0; padding: 13px 15px; padding-inline-end: 32px; } /* room for the LED dot of the chosen answer */
+/* summary: one white table, label | answer, dashed rules between rows */
+.fs-modal .fs-summary { display: grid; margin: 16px 0 0; border-radius: 12px; border: 1px solid var(--line, rgba(23, 24, 26, .12)); overflow: hidden; background: var(--white, #fff); }
+.fs-modal .fs-summary > div { display: grid; grid-template-columns: 40% 1fr; gap: 14px; padding: 11px 16px; border-bottom: 1px dashed var(--line-strong, rgba(23, 24, 26, .22)); font-size: 14.5px; }
+.fs-modal .fs-summary > div:last-child { border-bottom: 0; }
+.fs-modal .fs-summary dt { margin: 0; color: var(--ink-soft, #55585c); }
+.fs-modal .fs-summary dd { margin: 0; font-weight: 600; color: var(--ink, #1f2a37); }
+.fs-modal .fs-summary-cta-lead { margin-top: 16px; text-align: start; }
+/* footer keys: the arrow on "next", the WhatsApp mark on "send" (never mirrored) */
+.fs-modal .fs-footer { padding: 14px 24px 20px; }
+.fs-modal .fs-send[hidden] { display: none; }
+.fs-modal .fs-copy { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+.fs-modal .fs-arrow { margin-inline-start: 2px; }
+.fs-modal[dir="rtl"] .fs-send svg { transform: none; }
+@media (max-width: 600px) {
+  .fs-modal .fs-header { padding: 16px 18px 14px; }
+  .fs-modal .fs-footer { padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); }
+  .fs-modal .fs-options { grid-template-columns: 1fr 1fr; }
+}

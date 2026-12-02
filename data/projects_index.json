@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "knx-smart-home-abu-dhabi",
+    "date": "2026-11-01",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Smart Home Automation",
+      "Security & Surveillance",
+      "Network & Wi-Fi"
+    ],
+    "title": {
+      "en": "Integrated KNX Smart Home with Security, Audio and Wi-Fi",
+      "fr": "Maison intelligente KNX intégrée : sécurité, audio et Wi-Fi",
+      "ar": "منزل ذكي متكامل بنظام KNX مع المراقبة والصوت والـ Wi-Fi"
+    },
+    "short_description": {
+      "en": "One integrated system for lighting, climate, blinds, cameras, ceiling audio and Wi-Fi.",
+      "fr": "Un seul système intégré pour l'éclairage, la climatisation, les stores, les caméras, l'audio et le Wi-Fi.",
+      "ar": "نظام واحد متكامل للإضاءة والتكييف والستائر والكاميرات والصوت السقفي والـ Wi-Fi."
+    },
+    "cover": "/assets/projects/knx-smart-home-abu-dhabi/cover.webp",
+    "media_count": 5
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "id": "knx-smart-home-abu-dhabi",
+  "date": "2026-11-01",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Smart Home Automation", "Security & Surveillance", "Network & Wi-Fi"],
+
+  "title": {
+    "en": "Integrated KNX Smart Home with Security, Audio and Wi-Fi",
+    "fr": "Maison intelligente KNX intégrée : sécurité, audio et Wi-Fi",
+    "ar": "منزل ذكي متكامل بنظام KNX مع المراقبة والصوت والـ Wi-Fi"
+  },
+
+  "short_description": {
+    "en": "One integrated system for lighting, climate, blinds, cameras, ceiling audio and Wi-Fi.",
+    "fr": "Un seul système intégré pour l'éclairage, la climatisation, les stores, les caméras, l'audio et le Wi-Fi.",
+    "ar": "نظام واحد متكامل للإضاءة والتكييف والستائر والكاميرات والصوت السقفي والـ Wi-Fi."
+  },
+
+  "description": {
+    "en": "This home was handed over with one integrated smart system instead of separate gadgets. The brief: everyday comfort and a system that stays stable for years. Lighting, air conditioning and blinds run on a wired automation bus, with scenes that respond the same way every time. High-resolution cameras watch the property around the clock, and ceiling speakers carry music from room to room. A professional access point covers the whole home with Wi-Fi. Every detail was programmed so the household simply lives in the house, without thinking about the technology.",
+    "fr": "Cette maison a été livrée avec un système intelligent unique et cohérent, au lieu d'appareils séparés. Les attentes : du confort au quotidien et un système qui reste stable pendant des années. L'éclairage, la climatisation et les stores fonctionnent sur un bus d'automatisation filaire, avec des scènes qui réagissent toujours de la même façon. Des caméras haute résolution surveillent la propriété jour et nuit, et des haut-parleurs encastrés au plafond diffusent la musique d'une pièce à l'autre. Un point d'accès professionnel couvre toute la maison en Wi-Fi. Chaque détail a été programmé pour que la famille profite simplement de sa maison, sans penser à la technique.",
+    "ar": "سُلّم هذا المنزل بمنظومة ذكية واحدة متكاملة بدلاً من أجهزة متفرقة. كان المطلوب راحة يومية ونظاماً يبقى مستقراً على مدى سنوات. تعمل الإضاءة والتكييف والستائر على ناقل أتمتة سلكي، مع سيناريوهات تستجيب بالطريقة نفسها في كل مرة. وتراقب كاميرات عالية الدقة المكان على مدار الساعة، بينما تنقل سماعات سقفية الموسيقى من غرفة إلى أخرى. ويغطي access point احترافي المنزل كله بشبكة Wi-Fi. وقد بُرمجت كل التفاصيل كي تعيش العائلة في منزلها ببساطة، دون أن تفكر في التقنية."
+  },
+
+  "cover": "/assets/projects/knx-smart-home-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/knx-smart-home-abu-dhabi.mp4",
+      "poster": "/assets/reels/knx-smart-home-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DfNcxgzMI-h/",
+      "alt": {
+        "en": "Short video walking through the finished KNX panel, network cabinet and Wi-Fi setup",
+        "fr": "Courte vidéo présentant le tableau KNX terminé, la baie réseau et la mise en place du Wi-Fi",
+        "ar": "فيديو قصير يعرض لوحة KNX المكتملة وخزانة الشبكة وإعداد الـ Wi-Fi"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-smart-home-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "KNX distribution panel with actuators and neatly routed cables",
+        "fr": "Tableau de distribution KNX avec actionneurs et câblage soigné",
+        "ar": "لوحة توزيع KNX مع الـ actuators وتمديدات أسلاك مرتبة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-smart-home-abu-dhabi/knx-panel.webp",
+      "alt": {
+        "en": "Close-up of the KNX actuators with their status lights on",
+        "fr": "Gros plan sur les actionneurs KNX, voyants allumés",
+        "ar": "صورة قريبة لوحدات KNX ومؤشراتها مضاءة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-smart-home-abu-dhabi/access-points.webp",
+      "alt": {
+        "en": "Ceiling Wi-Fi access points ready to be mounted",
+        "fr": "Points d'accès Wi-Fi de plafond prêts à être posés",
+        "ar": "نقاط وصول Wi-Fi سقفية جاهزة للتثبيت"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-smart-home-abu-dhabi/panel-and-rack.webp",
+      "alt": {
+        "en": "The automation panel and the network cabinet side by side",
+        "fr": "Le tableau d'automatisation et la baie réseau côte à côte",
+        "ar": "لوحة الأتمتة وخزانة الشبكة جنباً إلى جنب"
+      }
+    }
+  ],
+
+  "extra_brands": ["Ruijie", "Reyee"],
+  "extra_protocols": ["KNX", "Wi-Fi"]
+}

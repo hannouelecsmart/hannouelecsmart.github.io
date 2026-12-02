@@ -40,31 +40,39 @@
   "lastmod": "2026-12-02"
  },
  "page:after-sales.html": {
-  "hash": "e3edbede7ae5a3d1",
+  "hash": "afffb6c3f99fe7b1",
   "lastmod": "2026-12-02"
  },
  "page:articles.html": {
-  "hash": "5188432a988b35d7",
+  "hash": "d6ffd4fbc2f94f2a",
   "lastmod": "2026-12-02"
  },
  "page:brands.html": {
-  "hash": "9fd5039e97b490e2",
+  "hash": "44c4585c6cd15966",
   "lastmod": "2026-12-02"
  },
  "page:index.html": {
-  "hash": "7642cde1718f70b8",
+  "hash": "06a150a44e1b2875",
+  "lastmod": "2026-12-02"
+ },
+ "page:previous-work.html": {
+  "hash": "e3e83cc51b55d971",
   "lastmod": "2026-12-02"
  },
  "page:privacy.html": {
-  "hash": "6b4b35d4bf31279f",
+  "hash": "ec788d2a879d3228",
   "lastmod": "2026-12-02"
  },
  "page:protocols.html": {
-  "hash": "22ac262a7513bb8e",
+  "hash": "a475aa6971f018a0",
   "lastmod": "2026-12-02"
  },
  "page:terms.html": {
-  "hash": "36f20dd9343d8946",
+  "hash": "0696ec642af61450",
+  "lastmod": "2026-12-02"
+ },
+ "project:knx-smart-home-abu-dhabi": {
+  "hash": "231c73307e2118ce",
   "lastmod": "2026-12-02"
  },
  "protocol:bluetooth": {

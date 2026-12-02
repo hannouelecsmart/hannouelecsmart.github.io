@@ -55,10 +55,10 @@ BRAND_OPTIONAL = {"country_of_origin", "founded", "website", "logo", "protocols"
 
 PROJECT_REQUIRED = {
     "id", "date", "location", "categories", "title", "short_description",
-    "description", "cover", "media", "duration_days",
+    "description", "cover", "media",
 }
 # seo_title: {lang: text}, only where the title is too long for search results (build_projects.py)
-PROJECT_OPTIONAL = {"testimonial", "extra_brands", "extra_protocols", "seo_title"}
+PROJECT_OPTIONAL = {"duration_days", "testimonial", "extra_brands", "extra_protocols", "seo_title"}
 PROTOCOL_REQUIRED = {"id", "name", "match", "tagline", "description"}
 PROTOCOL_OPTIONAL = {"logo", "standard", "diagram", "graph", "seo_title", "kicker", "medium", "when",
                      "less_suited", "diagram_labels"}

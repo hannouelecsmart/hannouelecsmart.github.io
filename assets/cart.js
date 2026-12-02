@@ -12,7 +12,7 @@
   'use strict';
 
   const STORAGE_KEY = 'se_cart_v1';
-  const SITE_ORIGIN = 'https://hannouelecsmart.ae';
+  const SITE_ORIGIN = 'https://hannouelecsmart.com';
   const el = SE.el;
   // Planner mode: with a consultation contact the yellow key sends the list on WhatsApp and a second
   // key copies it; without one the yellow key only copies.
@@ -203,7 +203,7 @@
   function buildWhatsAppHref() { return SE.whatsapp(buildText()); }
   function buildText() {
     const lines = [];
-    lines.push(t('cart_msg_header', '🛒 Quote request from hannouelecsmart.ae'));
+    lines.push(t('cart_msg_header', '🛒 Quote request from hannouelecsmart.com'));
     lines.push('');
 
     const prefix = SE.prefix();

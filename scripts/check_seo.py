@@ -64,7 +64,7 @@ class Page(HTMLParser):
 
 
 def local(url: str):
-    """https://hannouelecsmart.ae/fr/x.html -> ROOT/fr/x.html ; .../fr/ -> fr/index.html"""
+    """https://hannouelecsmart.com/fr/x.html -> ROOT/fr/x.html ; .../fr/ -> fr/index.html"""
     path = urlparse(url).path.lstrip("/")
     if path == "" or path.endswith("/"):
         path += "index.html"

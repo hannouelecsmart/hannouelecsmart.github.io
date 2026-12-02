@@ -473,5 +473,20 @@
   "meta_description_after_sales": "Ce à quoi penser avant un projet de maison connectée.",
   "list_copied": "Copié",
   "list_copy_manual": "Copiez ce texte :",
-  "consult_msg": "Bonjour, j’ai une question sur la maison connectée."
+  "consult_msg": "Bonjour, j’ai une question sur la maison connectée.",
+  "home_svc_k": "Sujets",
+  "home_svc_h": "Ce sur quoi nous vous aidons",
+  "home_svc_lead": "Choisissez un sujet et posez-nous votre question sur WhatsApp. Le conseil est gratuit.",
+  "hs_elec": "Plan électrique",
+  "hs_elec_d": "Tableaux, circuits et éclairage, pensés avant les travaux.",
+  "hs_elec_msg": "Bonjour, j'ai une question sur le plan électrique.",
+  "hs_smart": "Maison connectée et KNX",
+  "hs_smart_d": "Éclairage, volets et climatisation depuis une appli ou un interrupteur.",
+  "hs_smart_msg": "Bonjour, j'ai une question sur la maison connectée.",
+  "hs_cam": "Caméras de surveillance",
+  "hs_cam_d": "Choix des caméras, enregistrement et visionnage sur votre téléphone.",
+  "hs_cam_msg": "Bonjour, j'ai une question sur les caméras de surveillance.",
+  "hs_wifi": "Wi-Fi et réseau",
+  "hs_wifi_d": "Un Wi-Fi fort dans chaque pièce, pour maisons, bureaux et cafés.",
+  "hs_wifi_msg": "Bonjour, j'ai une question sur le Wi-Fi."
 }

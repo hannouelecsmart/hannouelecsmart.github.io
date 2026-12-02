@@ -80,8 +80,9 @@ SITE_MEDIA = {
 # (VIDEO, POSTER, width/height) — update it there if the video's shape changes.
 # ffmpeg is needed only when the source or these settings change.
 SITE_VIDEO = {
-    "example01.mp4": {"max_w": 1280, "crf": 26, "aq_mode": 3,
-                      "poster": "example01-poster.webp", "poster_at": 2.0},
+    # a villa with intercom, lighting and wall panels (Zennio's home film, sound removed)
+    "home-film.mp4": {"max_w": 1280, "crf": 28, "aq_mode": 3,
+                      "poster": "home-film-poster.webp", "poster_at": 1.0},
 }
 
 # Bump when the encoding logic changes so every output is rebuilt once.

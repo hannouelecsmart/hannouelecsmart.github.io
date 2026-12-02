@@ -462,5 +462,20 @@
   "meta_description_after_sales": "What to think about before starting a smart home project.",
   "list_copied": "Copied",
   "list_copy_manual": "Copy this text:",
-  "consult_msg": "Hello, I have a question about a smart home."
+  "consult_msg": "Hello, I have a question about a smart home.",
+  "home_svc_k": "Topics",
+  "home_svc_h": "What we can help with",
+  "home_svc_lead": "Pick a topic and ask us on WhatsApp. The advice is free.",
+  "hs_elec": "Electrical planning",
+  "hs_elec_d": "Panels, circuits and lighting, thought out before the work starts.",
+  "hs_elec_msg": "Hello, I have a question about electrical planning.",
+  "hs_smart": "Smart home & KNX",
+  "hs_smart_d": "Lighting, shutters and climate from one app or one switch.",
+  "hs_smart_msg": "Hello, I have a question about a smart home.",
+  "hs_cam": "Security cameras",
+  "hs_cam_d": "Choosing cameras, recording and viewing on your phone.",
+  "hs_cam_msg": "Hello, I have a question about security cameras.",
+  "hs_wifi": "Wi-Fi & network",
+  "hs_wifi_d": "Strong Wi-Fi in every room, for homes, offices and cafés.",
+  "hs_wifi_msg": "Hello, I have a question about Wi-Fi."
 }

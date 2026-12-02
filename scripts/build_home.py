@@ -22,8 +22,8 @@ from _icons import WA_ICON, ic
 from _lib import LANGS, t
 from _ui import PHONE_TEL, PHONE_TXT, PLANNER, SHOW_IG, SHOW_WA, Page, brand_mark, cats_of, data, esc, insta, pimg, ruler, wa
 
-VIDEO = "/assets/example01.mp4"
-POSTER = "/assets/example01-poster.webp"
+VIDEO = "/assets/home-film.mp4"
+POSTER = "/assets/home-film-poster.webp"
 VILLA = "/assets/home/"          # the demo panel's three layers (night base + two light layers)
 
 # The panel's light layers and shutters, as % of the photo (docs/redesign/media/villa-geometry.json)
@@ -35,16 +35,9 @@ SCENE_GEO = {"int": {"left": 43.152, "top": 6.848, "width": 38.696, "height": 65
 SCENES = ["sc_dinner", "sc_movie", "sc_sleep", "sc_away"]
 SCENE_ICON = {"sc_dinner": "dinner", "sc_movie": "movie", "sc_sleep": "sleep", "sc_away": "away"}
 
-SERVICES = [
-    ("spa_feat_thermostats", ["spa_title_smart_lighting", "svc_shutters", "spa_title_thermostat", "spa_title_voice_integration"], "controls", "smart_home"),
-    ("spa_feat_locks", ["spa_title_security_cameras", "spa_title_smart_locks", "svc_intercom", "svc_access"], "security", "cameras"),
-    ("spa_feat_voice", ["spa_title_network", "svc_mesh", "svc_ap", "svc_office"], "networking", "network"),
-    ("spa_feat_lighting", ["spa_title_electrical_installations", "spa_title_power_distribution_panels",
-                           "spa_title_lighting_fixture_installation", "spa_title_cabling_wiring_solutions"], "system", "electrical"),
-]
-# (wizard building id or "" for WhatsApp, icon, string key)
-CLIENTS = [("villa", "villa", "cl_villa"), ("apartment", "apartment", "cl_apt"), ("restaurant", "restaurant", "cl_shop"),
-           ("office", "office", "cl_office"), ("", "plan", "cl_pro")]
+# The four topics, in the order the Morocco site uses: (string key, icon).
+# Each card opens WhatsApp with "<key>_msg" ready to send (a question, not an order).
+SERVICES = [("hs_elec", "electrical"), ("hs_smart", "smart_home"), ("hs_cam", "cctv"), ("hs_wifi", "network")]
 FAQ = [("spa_q_services", "spa_a_services"), ("spa_q_price", "spa_a_prices"),
        ("spa_q_sell_products", "spa_a_sell_products"), ("spa_q_schedule", "spa_a_schedule")]
 
@@ -98,22 +91,6 @@ def strip(p: Page, d) -> str:
     )
 
 
-def clients(p: Page) -> str:
-    cards = []
-    for building, icon, key in CLIENTS:
-        inner = (f'<span class="client-ic">{ic(icon)}</span><span class="client-t"><b>{p.s(key)}</b>'
-                 f'<span>{p.e(key + "_d")}</span></span>' + ic("arrow", "flip client-go"))
-        if building:
-            cards.append(f'<button class="client" type="button" data-trigger="find-solution" data-building="{building}">{inner}</button>')
-        elif PLANNER:
-            cards.append(f'<a class="client" href="{p.base}protocols.html">{inner}</a>')
-        else:
-            cards.append(f'<a class="client" href="{wa()}" target="_blank" rel="noopener">{inner}</a>')
-    return ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("sec_clients"))
-            + f'<div class="sec-head"><h2 class="h2">{p.e("clients_title")}</h2><p class="lead">{p.e("clients_lead")}</p></div>'
-            + '<div class="clients">' + "".join(cards) + '</div></div></section>')
-
-
 def plate(p: Page, d, pj, i: int) -> str:
     full = d["full"].get(pj["id"]) or {}
     link = f'{p.base}projects/{esc(pj["id"])}.html'
@@ -142,32 +119,18 @@ def plate(p: Page, d, pj, i: int) -> str:
     )
 
 
-def work(p: Page, d) -> str:
-    if not d["projects"]:
-        return ""
-    return ('<section class="sec"><div class="wrap">' + ruler(p.s("sec_field"))
-            + f'<div class="sec-head"><h2 class="h2">{p.e("spa_recent_projects")}</h2>'
-            f'<div class="sec-aside"><p class="lead">{p.e("spa_recent_projects_desc")}</p>'
-            f'<a class="link-arrow" href="{p.base}previous-work.html">{p.e("all_projects")}{ic("arrow")}</a></div></div>'
-            + '<div class="plates">' + "".join(plate(p, d, pj, i) for i, pj in enumerate(d["projects"])) + '</div></div></section>')
-
-
 def services(p: Page) -> str:
-    cards = []
-    for key, items, cat, icon in SERVICES:
-        raw = p.s(key)
-        title, _, desc = raw.partition(" — ")
-        cards.append(
-            f'<div class="svc"><span class="svc-n">{ic(icon)}</span>'
-            f'<div><h3 class="h3">{esc(title)}</h3><p>{esc(desc)}</p></div>'
-            '<ul class="svc-items">' + "".join(f"<li>{p.e(k)}</li>" for k in items) + '</ul>'
-            '<div class="svc-foot">'
-            + ("" if PLANNER else f'<a class="link-arrow" href="{esc(wa(p.s("svc_msg", t=title)))}" target="_blank" rel="noopener">'
-               f'{p.e("svc_ask")}{ic("arrow")}</a>')
-            + f'<a class="svc-prod" href="{p.base}products.html?category={cat}">{p.e("svc_go")}</a></div></div>')
-    return ('<section class="sec" id="services"><div class="wrap">' + ruler(p.s("sec_expertise"))
-            + f'<div class="sec-head"><h2 class="h2">{p.e("spa_trusted_partner")}</h2><p class="lead">{p.e("spa_transform_house")}</p></div>'
-            + '<div class="svc-list">' + "".join(cards) + '</div></div></section>')
+    """Right under the first screen: one card per topic, each a WhatsApp link with its own question."""
+    if not SHOW_WA:
+        return ""
+    cards = "".join(
+        f'<a class="client" href="{esc(wa(p.s(key + "_msg")))}" target="_blank" rel="noopener">'
+        f'<span class="client-ic">{ic(icon)}</span><span class="client-t"><b>{p.e(key)}</b>'
+        f'<span>{p.e(key + "_d")}</span></span>' + ic("arrow", "flip client-go") + '</a>'
+        for key, icon in SERVICES)
+    return ('<section class="sec-tight" id="services"><div class="wrap">' + ruler(p.s("home_svc_k"))
+            + f'<div class="sec-head"><h2 class="h2">{p.e("home_svc_h")}</h2><p class="lead">{p.e("home_svc_lead")}</p></div>'
+            + '<div class="clients">' + cards + '</div></div></section>')
 
 
 def panel(p: Page) -> str:
@@ -270,8 +233,8 @@ def contact(p: Page) -> str:
 def home(lang: str) -> str:
     p, d = Page(lang), data()
     # the film and the brand strip share the first screen exactly, on any screen size
-    return ('<div class="first-screen">' + hero(p, d) + strip(p, d) + '</div>' + clients(p) + work(p, d) + services(p)
-            + demo(p) + tiles(p, d) + method(p) + faq(p) + contact(p))
+    return ('<div class="first-screen">' + hero(p, d) + strip(p, d) + '</div>' + services(p)
+            + method(p) + demo(p) + tiles(p, d) + faq(p) + contact(p))
 
 
 if __name__ == "__main__":

@@ -349,8 +349,8 @@ body.se-page {
   .se-page .svc-n { width: 48px; height: 48px; }
   .se-page .svc-items { grid-column: 1 / -1; }
 }
-/* Who we work with */
-.se-page .clients { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+/* Topics (homepage, under the first screen): four cards, each a WhatsApp link */
+.se-page .clients { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .se-page .client { position: relative; display: grid; align-content: start; gap: 14px; min-height: 180px; padding: 20px 18px; border-radius: var(--r-lg); text-align: start; color: var(--ink); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: border-color .2s, box-shadow .2s, transform .2s; }
 .se-page .client:hover { border-color: var(--brass-line); box-shadow: var(--shadow); transform: translateY(-2px); }
 .se-page .client-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--glass); color: var(--y); }
@@ -361,7 +361,7 @@ body.se-page {
 .se-page .client-go { position: absolute; top: 22px; inset-inline-end: 18px; width: 16px; height: 16px; color: var(--ink-faint); transition: color .2s, transform .2s; }
 .se-page .client:hover .client-go { color: var(--ink); }
 @media (max-width: 1100px) {
-  .se-page .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .se-page .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .se-page .clients { grid-template-columns: 1fr; }
@@ -884,7 +884,7 @@ body.se-page { --r-lg: 16px; --r-xl: 24px; }
   .se-page .brand-logos a { flex: 0 0 124px; }
 }
 /* Category card (D): light photo on top, black-glass base with a yellow hairline — echoes the header and the D buttons */
-.se-page .tile { position: relative; }
+.se-page .tile { position: relative; grid-template-rows: auto 1fr; }   /* a taller neighbour (two-line title) stretches the text part, never the picture: the line stays on the picture */
 .se-page .tile-n, .se-page .tile-go { display: none; }
 .se-page .tiles { gap: 16px; }
 .se-page .tile { border-radius: 10px; transition: transform .25s var(--ease), box-shadow .25s; }

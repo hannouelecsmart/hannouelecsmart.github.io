@@ -8,24 +8,20 @@ build_all.py and each build_*.py call `ensure()` first, so a broken file
 stops the build before a single page is written.
 
 Errors stop the build — the site would show something broken: a missing
-translation, a dead link, an unknown filter value, a missing image, a field
-with a typo in its name, a placeholder new_product.py left behind.
+translation, a dead link, an unknown value, a missing image, a field with a
+typo in its name, a placeholder new_brand.py left behind.
 
-Warnings never stop it — house-style rules worth a look: a short description
-over 10 words (cards get crowded), a brand with no products yet. Oversized
-originals are reported by build_images.py itself.
+Warnings never stop it — things worth a look, such as a protocol no brand
+lists yet.
 
 What it checks:
-  data/products/*.json   fields, id = file name, en/fr/ar text, specs with
-                         the same number of rows in each language, values
-                         from data/taxonomy.json, brand has a file, images
-                         exist in media/products/, document links
-  data/brands/*.json     fields, id, en/fr/ar text, logo file, unique names
+  data/brands/*.json     fields, id, en/fr/ar text, logo file, unique names,
+                         protocols from data/taxonomy.json
   data/projects/*.json   fields, id, date, categories from the taxonomy,
-                         related products exist, cover/media files exist
+                         cover/media files exist
   data/protocols/*.json  fields, id, en/fr/ar text, the technology names it
                          covers, logo file, diagram labels in every language
-  data/articles/*.json   fields, id, date, type, protocols and products exist,
+  data/articles/*.json   fields, id, date, type, protocols exist,
                          en/fr/ar text, the same blocks in every language
   assets/locales/*.json  fr and ar have every key en has, and the same keys
                          as each other (fr/ar-only keys feed the localized
@@ -47,27 +43,19 @@ from _lib import LANGS, ROOT
 
 DATA = ROOT / "data"
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-SHORT_DESC_MAX_WORDS = 10
-# new_product.py / new_brand.py write this in front of every text still to
+# new_brand.py writes this in front of every text still to
 # be filled in; the build refuses to publish one.
 PLACEHOLDER = "TODO"
 
-PRODUCT_REQUIRED = {
-    "id", "brand", "technology", "product_type", "installation", "title",
-    "short_description", "description", "specs", "images", "files",
-}
-# No "rating" here: this edition publishes no ratings (build_products.build_json_ld).
-# also_types: other product types the device can also serve (an actuator whose outputs drive
-# shutters lists "Shutter"); the product then shows in those categories too (build_products.py).
-PRODUCT_OPTIONAL = {"also_types"}
-
 BRAND_REQUIRED = {"id", "brand", "tagline", "description"}
 # Omitted (or logo: null) when unknown — the page shows a text card instead.
-BRAND_OPTIONAL = {"country_of_origin", "founded", "website", "logo"}
+# protocols: the technology names the brand works with (data/taxonomy.json "technologies");
+# the brand is then listed on those protocol pages.
+BRAND_OPTIONAL = {"country_of_origin", "founded", "website", "logo", "protocols"}
 
 PROJECT_REQUIRED = {
     "id", "date", "location", "categories", "title", "short_description",
-    "description", "cover", "media", "related_products", "duration_days",
+    "description", "cover", "media", "duration_days",
 }
 # seo_title: {lang: text}, only where the title is too long for search results (build_projects.py)
 PROJECT_OPTIONAL = {"testimonial", "extra_brands", "extra_protocols", "seo_title"}
@@ -75,7 +63,7 @@ PROTOCOL_REQUIRED = {"id", "name", "match", "tagline", "description"}
 PROTOCOL_OPTIONAL = {"logo", "standard", "diagram", "graph", "seo_title", "kicker", "medium", "when",
                      "less_suited", "diagram_labels"}
 ARTICLE_REQUIRED = {"id", "date", "type", "protocols", "title", "summary", "body"}
-ARTICLE_OPTIONAL = {"seo_title", "related_products", "icon", "figures", "scene"}
+ARTICLE_OPTIONAL = {"seo_title", "icon", "figures", "scene"}
 ARTICLE_TYPES = {"guide", "comparison", "problems", "explainer"}
 ARTICLE_BLOCKS = {"h2", "p", "ul", "tip", "figure", "image"}
 MEDIA_TYPES = {"image", "video", "reel"}      # video also needs a "poster" image
@@ -163,116 +151,9 @@ def _local_file(url: str) -> Path:
     return ROOT / url.lstrip("/").split("?")[0].split("#")[0]
 
 
-# ---------------- Products ----------------
-
-def check_products(rep: Report, taxonomy, brand_names: set) -> dict:
-    """Returns {id: product} for the files that could be read."""
-    import build_images                  # one image rule set, shared with the pipeline
-
-    products = {}
-    readable = []
-    for path in sorted((DATA / "products").glob("*.json")):
-        where = f"data/products/{path.name}"
-        data = _read(rep, path, where)
-        if data is None:
-            continue
-        readable.append((path.name, data))
-        products[data.get("id") or path.stem] = data
-
-        _fields(rep, where, data, PRODUCT_REQUIRED, PRODUCT_OPTIONAL)
-        _id(rep, where, data, path)
-        _placeholders(rep, where, data)
-        for key in ("title", "short_description", "description"):
-            _localized(rep, where, data, key)
-
-        brand = data.get("brand")
-        if "brand" in data and brand not in brand_names:
-            rep.error(where, f'brand "{brand}" has no file in data/brands/'
-                             f'{_suggest(str(brand), brand_names)} — add it with new_brand.py')
-
-        tech = data.get("technology")
-        if "technology" in data and (not isinstance(tech, list) or not tech
-                                     or not all(_text(t) for t in tech)):
-            rep.error(where, '"technology" must list at least one value, e.g. ["KNX"]')
-        elif isinstance(tech, list) and len(set(tech)) != len(tech):
-            rep.error(where, '"technology" lists a value twice')
-        if "installation" in data and not _text(data.get("installation")):
-            rep.error(where, '"installation" is empty')
-        if taxonomy is not None:
-            for msg in taxonomy.check_product(data):
-                rep.error(where, msg)
-
-        also = data.get("also_types")
-        if also is not None and taxonomy is not None:
-            if not isinstance(also, list) or not also:
-                rep.error(where, '"also_types" must list at least one product type, e.g. ["Shutter"]')
-            else:
-                for ty in also:
-                    if ty not in taxonomy.type_category:
-                        rep.error(where, f'"also_types" has an unknown product type {ty!r}'
-                                         f'{_suggest(str(ty), taxonomy.type_category)}')
-                    elif taxonomy.type_category[ty] == taxonomy.category_of(data.get("product_type", "")):
-                        rep.error(where, f'"also_types": {ty!r} is in the product own category already')
-                if len(set(also)) != len(also):
-                    rep.error(where, '"also_types" lists a type twice')
-
-        _specs(rep, where, data)
-        _files(rep, where, data)
-
-        short = data.get("short_description")
-        if isinstance(short, dict) and _text(short.get("en")):
-            words = len(short["en"].split())
-            if words > SHORT_DESC_MAX_WORDS:
-                rep.warn(where, f"English short_description has {words} words "
-                                f"(house style: at most {SHORT_DESC_MAX_WORDS})")
-
-    for msg in build_images.check_product_images(readable):
-        rep.errors.append(f"data/products/{msg}")
-    return products
-
-
-def _specs(rep: Report, where: str, data: dict) -> None:
-    specs = data.get("specs")
-    if "specs" not in data:
-        return
-    if not isinstance(specs, dict) or any(not isinstance(specs.get(l), dict) for l in LANGS):
-        rep.error(where, '"specs" must be {"en": {...}, "fr": {...}, "ar": {...}}')
-        return
-    counts = {lang: len(specs[lang]) for lang in LANGS}
-    if len(set(counts.values())) > 1:
-        rep.error(where, "specs need the same number of rows in every language ("
-                  + ", ".join(f"{l} {n}" for l, n in counts.items()) + ")")
-    if not counts["en"]:
-        rep.error(where, '"specs" is empty')
-    for lang in LANGS:
-        empty = [k for k, v in specs[lang].items() if not _text(k) or not _text(v)]
-        if empty:
-            rep.error(where, f'specs.{lang} has empty rows: {", ".join(map(repr, empty[:3]))}')
-
-
-def _files(rep: Report, where: str, data: dict) -> None:
-    files = data.get("files")
-    if "files" not in data:
-        return
-    if not isinstance(files, list):
-        rep.error(where, '"files" must be a list (use [] when there are none)')
-        return
-    for i, item in enumerate(files):
-        if not isinstance(item, dict) or set(item) != {"name", "url"}:
-            rep.error(where, f'files[{i}] must be {{"name": ..., "url": ...}}')
-            continue
-        url = item["url"]
-        if not _text(item["name"]):
-            rep.error(where, f"files[{i}] has no name")
-        if not isinstance(url, str) or not url.startswith(("https://", "/")):
-            rep.error(where, f'files[{i}] url must start with https:// or / (got {url!r})')
-        elif url.startswith("/") and not _local_file(url).is_file():
-            rep.error(where, f"files[{i}] points to {url}, which does not exist")
-
-
 # ---------------- Brands ----------------
 
-def check_brands(rep: Report) -> set:
+def check_brands(rep: Report, taxonomy=None) -> set:
     """Returns the set of brand names that have a file."""
     names: dict = {}
     for path in sorted((DATA / "brands").glob("*.json")):
@@ -312,9 +193,15 @@ def check_brands(rep: Report) -> set:
                 rep.error(where, f'"logo" must be a file in /assets/brands/ or null (got {logo!r})')
             elif not _local_file(logo).is_file():
                 rep.error(where, f"logo {logo} does not exist")
-            elif logo != f"/assets/brands/{data.get('id')}.svg":
-                rep.warn(where, f"product cards show /assets/brands/{data.get('id')}.svg; "
-                                f"with {logo} they fall back to the brand name")
+        prs = data.get("protocols")
+        if "protocols" in data:
+            if not (isinstance(prs, list) and all(_text(x) for x in prs)) or len(set(prs or [])) != len(prs or []):
+                rep.error(where, '"protocols" must list technology names once each, e.g. ["KNX", "LAN"]')
+            elif taxonomy is not None:
+                known = list(taxonomy.technologies)
+                for x in prs:
+                    if x not in known:
+                        rep.error(where, f'protocol "{x}" is not a technology in data/taxonomy.json{_suggest(str(x), known)}')
     return set(names)
 
 
@@ -325,7 +212,7 @@ def brand_slug(name: str) -> str:
 
 # ---------------- Projects ----------------
 
-def check_projects(rep: Report, taxonomy, product_ids: set) -> None:
+def check_projects(rep: Report, taxonomy) -> None:
     for path in sorted((DATA / "projects").glob("*.json")):
         where = f"data/projects/{path.name}"
         data = _read(rep, path, where)
@@ -358,15 +245,6 @@ def check_projects(rep: Report, taxonomy, product_ids: set) -> None:
         elif taxonomy is not None:
             for msg in taxonomy.check_project(data):
                 rep.error(where, msg)
-
-        related = data.get("related_products")
-        if isinstance(related, list):
-            for pid in related:
-                if pid not in product_ids:
-                    rep.error(where, f'related product "{pid}" does not exist'
-                                     f'{_suggest(str(pid), product_ids)}')
-        elif "related_products" in data:
-            rep.error(where, '"related_products" must be a list of product ids')
 
         cover = data.get("cover")
         if "cover" in data and not (isinstance(cover, str) and _local_file(cover).is_file()):
@@ -407,7 +285,7 @@ def _media(rep: Report, where: str, data: dict) -> None:
 # ---------------- Protocols ----------------
 
 def check_protocols(rep: Report, technologies: set) -> None:
-    """technologies: every "technology" value the products use (lower case)."""
+    """technologies: every "protocols" value the brands use (lower case)."""
     claimed: dict = {}
     for path in sorted((DATA / "protocols").glob("*.json")):
         where = f"data/protocols/{path.name}"
@@ -430,7 +308,7 @@ def check_protocols(rep: Report, technologies: set) -> None:
                     rep.error(where, f'"{m}" is also claimed by {claimed[m.lower()]}')
                 claimed[m.lower()] = path.name
                 if m.lower() not in technologies:
-                    rep.warn(where, f'no product has the technology "{m}" yet')
+                    rep.warn(where, f'no brand lists the protocol "{m}" yet')
         logo = data.get("logo")
         if "logo" in data and not (isinstance(logo, str) and _local_file(logo).is_file()):
             rep.error(where, f"logo {logo!r} does not exist")
@@ -463,7 +341,7 @@ def check_protocols(rep: Report, technologies: set) -> None:
 
 # ---------------- Articles ----------------
 
-def check_articles(rep: Report, product_ids: set) -> None:
+def check_articles(rep: Report) -> None:
     protocol_ids = {p.stem for p in (DATA / "protocols").glob("*.json")}
     for path in sorted((DATA / "articles").glob("*.json")):
         where = f"data/articles/{path.name}"
@@ -488,9 +366,6 @@ def check_articles(rep: Report, product_ids: set) -> None:
             for x in prs:
                 if x not in protocol_ids:
                     rep.error(where, f'protocol "{x}" has no file in data/protocols/{_suggest(str(x), protocol_ids)}')
-        for pid in data.get("related_products") or []:
-            if pid not in product_ids:
-                rep.error(where, f'related product "{pid}" does not exist{_suggest(str(pid), product_ids)}')
         from _diagram import GRAPH_ICONS
         if "icon" in data and data.get("icon") not in GRAPH_ICONS:
             rep.error(where, f'"icon" must be one of: {", ".join(sorted(GRAPH_ICONS))}')
@@ -600,16 +475,17 @@ def run() -> Report:
         rep.error("data/taxonomy.json", str(exc))
         taxonomy = None
 
-    brand_names = check_brands(rep)
-    products = check_products(rep, taxonomy, brand_names)
-    check_projects(rep, taxonomy, set(products))
-    check_articles(rep, set(products))
-    check_protocols(rep, {str(x).lower() for p in products.values() for x in p.get("technology") or []})
+    check_brands(rep, taxonomy)
+    check_projects(rep, taxonomy)
+    check_articles(rep)
+    brand_protocols = set()
+    for path in (DATA / "brands").glob("*.json"):
+        try:
+            brand_protocols |= {str(x).lower() for x in json.loads(path.read_text(encoding="utf-8")).get("protocols") or []}
+        except Exception:
+            pass                              # reported by check_brands
+    check_protocols(rep, brand_protocols)
     check_locales(rep)
-
-    used = {p.get("brand") for p in products.values()}
-    for name in sorted(brand_names - used):
-        rep.warn("data/brands", f'brand "{name}" has no products yet (its page will be empty)')
     return rep
 
 

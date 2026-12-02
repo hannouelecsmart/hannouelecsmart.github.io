@@ -1,7 +1,7 @@
 """
 Shared pieces for the pages written at build time (redesign phase 7):
-strings per language, counted nouns, links, images, the product card,
-protocol chips, breadcrumbs and section heads. Same markup as the design
+strings per language, counted nouns, links, protocol chips, brand marks,
+breadcrumbs and section heads. Same markup as the design
 prototype (docs/redesign/proto.js); styles in assets/se-pages.css.
 """
 
@@ -19,7 +19,6 @@ from site_config import INSTAGRAM, PHONE_TEL, PHONE_TXT, PLANNER, SHOW_IG, SHOW_
 
 # Counted nouns. Arabic: 1 / 2 / 3–10 / 11+
 NOUNS = {
-    "product": {"en": ["product", "products"], "fr": ["produit", "produits"], "ar": ["منتج واحد", "منتجان", "منتجات", "منتجاً"]},
     "minute": {"en": ["min read", "min read"], "fr": ["min de lecture", "min de lecture"], "ar": ["دقيقة للقراءة", "دقيقتان للقراءة", "دقائق للقراءة", "دقيقة للقراءة"]},
     "article": {"en": ["article", "articles"], "fr": ["article", "articles"], "ar": ["مقال واحد", "مقالان", "مقالات", "مقالاً"]},
     "protocol": {"en": ["protocol", "protocols"], "fr": ["protocole", "protocoles"], "ar": ["بروتوكول واحد", "بروتوكولان", "بروتوكولات", "بروتوكولاً"]},
@@ -54,7 +53,6 @@ def wa(text: str = "") -> str:
 def data():
     """Everything the pages read from data/, loaded once per build."""
     rd = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
-    products = rd("data/products_index.json")
     projects = rd("data/projects_index.json")
     full = {}
     for pj in projects:
@@ -65,16 +63,10 @@ def data():
     # newest first, then by id (same order as build_article_pages.load_all)
     articles = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "data" / "articles").glob("*.json")),
                       key=lambda a: (a.get("date", ""), a.get("id", "")), reverse=True)
-    return {"products": products, "by_id": {p["id"]: p for p in products},
-            "brands": brands, "brand_by_name": {b["brand"]: b for b in brands},
+    return {"brands": brands, "brand_by_name": {b["brand"]: b for b in brands},
             "protocols": protocols, "articles": articles, "protocol_by_tech": {m.lower(): pr for pr in protocols for m in pr.get("match") or []},
             "projects": projects, "full": full, "tax": load_taxonomy(),
-            "tax_raw": rd("data/taxonomy.json"), "images": rd("data/product_images.json")}
-
-
-@lru_cache(maxsize=None)
-def product(pid: str) -> dict:
-    return json.loads((ROOT / "data" / "products" / f"{pid}.json").read_text(encoding="utf-8"))
+            "tax_raw": rd("data/taxonomy.json")}
 
 
 class Page:
@@ -127,26 +119,11 @@ class Page:
         return t(lab, self.lang) if lab else iid
 
     # links
-    def product_url(self, pid: str) -> str:
-        return f"{self.base}products/{pid}.html"
-
-    def catalog_url(self, cat: str = "") -> str:
-        return f"{self.base}products.html" + (f"?category={cat}" if cat else "")
-
     def brand_url(self, bid: str) -> str:
         return f"{self.base}brands/{bid}.html"
 
     def protocol_url(self, pid: str) -> str:
         return f"{self.base}protocols/{pid}.html"
-
-
-def pimg(desc, sizes: str, alt: str = "", eager: bool = False) -> str:
-    if not desc:
-        return ""
-    srcset = f' srcset="{esc(desc["srcset"])}" sizes="{esc(sizes)}"' if desc.get("srcset") else ""
-    wh = f' width="{desc["width"]}" height="{desc["height"]}"' if desc.get("width") else ""
-    lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return f'<img class="prod-img" src="{esc(desc["src"])}"{srcset}{wh} alt="{esc(alt)}"{lazy} decoding="async">'
 
 
 def ruler(label: str, meta: str = "") -> str:
@@ -197,18 +174,9 @@ def protocol_of(tech: str):
     return data()["protocol_by_tech"].get(str(tech).lower())
 
 
-def cats_of(x: dict) -> list:
-    """Every category a product is listed under: its own first, then those of its also_types."""
-    return x.get("categories") or [x.get("category", "")]
-
-
-def types_of(x: dict) -> list:
-    return x.get("types") or [x.get("product_type", "")]
-
-
 def proto(tech: str, p: "Page | None" = None) -> str:
     """A protocol chip. With a Page, and when the protocol has its own page, the chip links to it
-    (not inside product cards, whose title link covers the whole card)."""
+    (not inside article cards, whose link covers the whole card)."""
     pr = protocol_of(tech) if p is not None else None
     tag, href = ("a", f' href="{p.protocol_url(pr["id"])}"') if pr else ("span", "")
     if "knx" in str(tech).lower():   # the official KNX logo in its colours stands for icon and name
@@ -238,34 +206,3 @@ def brand_mark(b: dict, decorative: bool = False) -> str:
         alt = "" if decorative else esc(b["brand"])
         return f'<img src="{esc(b["logo"])}" alt="{alt}" loading="lazy">'
     return f'<span class="brand-txt">{esc(b["brand"])}</span>'
-
-
-def brand_logo(name: str, cls: str = "") -> str:
-    b = data()["brand_by_name"].get(name)
-    if b and b.get("logo"):
-        return f'<img class="{cls}" src="{esc(b["logo"])}" alt="{esc(name)}" loading="lazy">'
-    return f'<span class="card-logo-text">{esc(name)}</span>'
-
-
-def add_btn(p: Page, pid: str) -> str:
-    """'Add to quote' on a card: cart.js handles data-trigger="cart-add"; se.js shows the added state."""
-    return (f'<button class="btn-add" type="button" data-trigger="cart-add" data-product-id="{esc(pid)}" '
-            f'aria-label="{p.e("cart_aria_add_btn")}" data-added="{p.e("added")}">'
-            f'<span class="lbl-long">{p.e("cart_add_to_quote")}</span><span class="lbl-short">{p.e("add_short")}</span></button>')
-
-
-def card(p: Page, prod: dict, extra: str = "") -> str:
-    link = p.product_url(prod["id"])
-    title = t(prod["title"], p.lang)
-    return (
-        f'<article class="card crop-host" data-id="{esc(prod["id"])}"{extra}>'
-        f'<a class="card-media recess crop" href="{link}" tabindex="-1" aria-hidden="true">'
-        + pimg(prod.get("image"), "(max-width: 820px) 46vw, 300px") + '</a>'
-        '<div class="card-body">'
-        f'<p class="card-kicker">{esc(p.type(prod.get("product_type")))}</p>'
-        f'<h3 class="card-title"><a href="{link}">{esc(title)}</a></h3>'
-        + protos(prod.get("technology")) +
-        '</div>'
-        f'<div class="card-foot">{brand_logo(prod.get("brand"), "card-logo")}{add_btn(p, prod["id"])}</div>'
-        '</article>'
-    )

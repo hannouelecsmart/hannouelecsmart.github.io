@@ -38,22 +38,19 @@ from pathlib import Path
 
 import build_article_pages
 import build_brand_pages
-import build_catalog
 import build_home
 import build_legal_pages
 import build_notfound
-import build_product
 import build_project_pages
 import build_protocol_pages
 from _icons import WA_ICON, ic
-from _ui import insta
+from _ui import data, insta
 from _lib import ROOT, LANGS, load_locale, load_taxonomy, t
 
 # Pages whose content is still drawn by the React bundle or has its own layout, until their wave
 SKIP: set = set()
 # Pages whose content is written here too (the rest: header/footer around a page app)
 CONTENT = {"index.html": (build_home.home, None),
-           "products.html": (build_catalog.catalog, "/assets/se-catalog.js"),
            "brands.html": (build_brand_pages.brands, None),
            "protocols.html": (build_protocol_pages.protocols, None),
            "articles.html": (build_article_pages.articles, "/assets/se-articles.js"),
@@ -61,10 +58,9 @@ CONTENT = {"index.html": (build_home.home, None),
            "404.html": (build_notfound.notfound, None),
            **{f"{k}.html": ((lambda lang, k=k: build_legal_pages.legal(lang, k)), None) for k in build_legal_pages.PAGES}}
 # Generated detail pages: folder → (render(lang, id), page script)
-DETAIL = {"products/": (build_product.page, "/assets/se-product.js"),
-          "brands/": (build_brand_pages.brand, "/assets/se-brand.js"),
+DETAIL = {"brands/": (build_brand_pages.brand, None),
           "projects/": (build_project_pages.project, None),
-          "protocols/": (build_protocol_pages.protocol, "/assets/se-brand.js"),
+          "protocols/": (build_protocol_pages.protocol, None),
           "articles/": (build_article_pages.article, None)}
 
 
@@ -97,7 +93,7 @@ def esc(s) -> str:
 
 
 def page_of(rel: str):
-    """'fr/products/x.html' → ('fr', 'products/x.html')."""
+    """'fr/brands/x.html' → ('fr', 'brands/x.html')."""
     parts = rel.split("/", 1)
     if parts[0] in ("fr", "ar") and len(parts) == 2:
         return parts[0], parts[1]
@@ -105,8 +101,6 @@ def page_of(rel: str):
 
 
 def section_of(suffix: str) -> str:
-    if suffix.startswith("products/") or suffix in ("products.html", "product.html"):
-        return "products"
     if suffix.startswith("brands/") or suffix in ("brands.html", "brand.html"):
         return "brands"
     if suffix.startswith("projects/") or suffix in ("previous-work.html", "project.html"):
@@ -157,7 +151,6 @@ def header(lang: str, suffix: str, s: dict) -> str:
     cur = section_of(suffix)
     b = base(lang)
     links = [
-        ("products", f"{b}products.html", s["nav_products"]),
         ("brands", f"{b}brands.html", s["nav_brands"]),
         ("protocols", f"{b}protocols.html", s["nav_protocols"]),
         ("articles", f"{b}articles.html", s["nav_articles"]),
@@ -178,9 +171,7 @@ def header(lang: str, suffix: str, s: dict) -> str:
         + logo(lang, s, True)
         + f'<nav class="nav" aria-label="Main">{nav}</nav>'
         '<div class="hdr-tools">' + switch
-        + f'<button class="icon-btn" type="button" data-trigger="cart-open" aria-label="{esc(s["cart_aria_open"])}">'
-        + ic("quote") + '<span class="count" data-cart-badge></span></button>'
-        f'<button class="btn btn-primary btn-sm hdr-cta" type="button" data-trigger="find-solution">{cta}</button>'
+        + f'<button class="btn btn-primary btn-sm hdr-cta" type="button" data-trigger="find-solution">{cta}</button>'
         f'<button class="icon-btn burger" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="{esc(s["menu"])}">'
         + ic("menu") + ic("x") + '</button>'
         '</div></div>' + knx_wires() + '</header>\n'
@@ -192,15 +183,14 @@ def header(lang: str, suffix: str, s: dict) -> str:
 
 def footer(lang: str, s: dict, tax) -> str:
     b = base(lang)
-    cats = "".join(
-        f'<li><a href="{b}products.html?category={esc(cid)}">{esc(t(tax.category_labels[cid], lang))}</a></li>'
-        for cid in tax.category_order[:6])
+    protocols = "".join(
+        f'<li><a href="{b}protocols/{esc(pr["id"])}.html">{esc(pr["name"])}</a></li>'
+        for pr in data()["protocols"])
     return (
         '<footer class="ftr" id="contact" data-se>' + wires() + '<div class="wrap">'
         '<div class="ftr-grid">'
         '<div class="ftr-about">' + logo(lang, s, False) + f'<p>{esc(s["spa_tagline"])}</p></div>'
         f'<div><h2>{esc(s["ftr_explore"])}</h2><ul>'
-        f'<li><a href="{b}products.html">{esc(s["nav_products"])}</a></li>'
         f'<li><a href="{b}brands.html">{esc(s["nav_brands"])}</a></li>'
         f'<li><a href="{b}protocols.html">{esc(s["nav_protocols"])}</a></li>'
         f'<li><a href="{b}articles.html">{esc(s["nav_articles"])}</a></li>'
@@ -208,7 +198,7 @@ def footer(lang: str, s: dict, tax) -> str:
         f'<li><a href="{b}#services">{esc(s["nav_services"])}</a></li>'
         f'<li><button type="button" data-trigger="find-solution">{esc(s["spa_cta_find_solution"])}</button></li>'
         '</ul></div>'
-        f'<div><h2>{esc(s["ftr_catalogue"])}</h2><ul>{cats}</ul></div>'
+        f'<div><h2>{esc(s["nav_protocols"])}</h2><ul>{protocols}</ul></div>'
         f'<div><h2>{esc(s["spa_contact"])}</h2><ul class="ftr-contact">'
         + (f'<li>{ic("phone")}<a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_TXT}</a></li>' if PHONE_TEL else "") +
         (f'<li>{WA_ICON}<a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{esc(s["spa_cta_whatsapp"])}</a></li>' if SHOW_WA else "")

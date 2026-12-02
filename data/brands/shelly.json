@@ -14,5 +14,10 @@
     "en": "Shelly is a Bulgarian smart-home and IoT manufacturer founded in 2017, focused on compact devices that retrofit existing electrical installations without rewiring. Its catalogue spans smart switching and dimming, environmental and presence sensors, thermostats, energy metering, smart plugs and lighting, door locks, and professional-grade DIN-rail controllers for electrical panels. The brand serves both residential customers upgrading their homes and commercial integrators handling office and facilities projects. Its distinguishing strength is broad interoperability: devices speak Wi-Fi, Bluetooth, Matter, Zigbee, Z-Wave, LAN and KNXnet/IP, so they slot natively into any standards-compliant smart-home or building-management stack.",
     "fr": "Shelly est un fabricant bulgare de domotique et d'IoT fondé en 2017, focalisé sur des appareils compacts qui s'intègrent aux installations électriques existantes sans recâblage. Son catalogue couvre les interrupteurs et variateurs intelligents, capteurs environnementaux et de présence, thermostats, compteurs d'énergie, prises et éclairages intelligents, serrures de porte, et contrôleurs professionnels sur rail DIN pour tableaux électriques. La marque s'adresse aussi bien aux particuliers qui modernisent leur logement qu'aux intégrateurs commerciaux pour des projets de bureaux et de gestion d'installations. Sa force distinctive est l'interopérabilité étendue : ses appareils parlent Wi-Fi, Bluetooth, Matter, Zigbee, Z-Wave, LAN et KNXnet/IP, et s'intègrent nativement à toute stack smart home ou GTB conforme aux standards.",
     "ar": "Shelly شركة بلغارية متخصّصة في أجهزة المنزل الذكي وإنترنت الأشياء تأسّست سنة 2017، وتُركّز على أجهزة مدمجة تندمج بالتركيبات الكهربائية القائمة دون إعادة أسلاك. يغطّي كتالوجها مفاتيح وdimmers ذكية، ومستشعرات بيئية وحضور، وthermostats، وعدّادات الطاقة، ومآخذ وإضاءة ذكية، وأقفال الأبواب، وcontrollers احترافية لـ DIN Rail للوحات الكهرباء. تخدم العلامة الأفراد الذين يطوّرون منازلهم والمدمجين التجاريين في مشاريع المكاتب وإدارة المنشآت. ميزتها الأبرز قابلية التشغيل البيني الواسعة: أجهزتها تتحدّث Wi-Fi وBluetooth وMatter وZigbee وZ-Wave وLAN وKNXnet/IP، فتندمج أصلياً في أي smart home أو building-management stack متوافقة مع المعايير."
-  }
+  },
+  "protocols": [
+    "Bluetooth",
+    "Wi-Fi",
+    "LAN"
+  ]
 }

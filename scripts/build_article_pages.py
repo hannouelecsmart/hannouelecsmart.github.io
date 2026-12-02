@@ -7,12 +7,12 @@ Article pages as static HTML.
                         the choice in the address (?protocol=knx&type=guide), so a protocol page
                         can link to "all KNX articles".
 `article(lang, id)`   — articles/<id>.html: type, date and reading time, the title, the summary,
-                        the protocols it covers (links), the text, the products it mentions,
-                        more articles on the same protocols, then the contact block.
+                        the protocols it covers (links), the text, more articles on the
+                        same protocols, then the contact block.
 `latest(p, pid)`      — the "Articles about <protocol>" block of a protocol page: its three newest
                         articles and a link to all of them.
 
-Data: data/articles/<id>.json — date, type, protocols (ids of data/protocols), related_products,
+Data: data/articles/<id>.json — date, type, protocols (ids of data/protocols),
 title / summary / seo_title in en/fr/ar, "icon" (a diagram icon name, drawn on the card), and
 "body": per language a list of blocks {"h2": text} {"p": text} {"ul": [text, ...]} {"tip": text}
 {"figure": name} (a diagram from the article's "figures": {name: {"graph", "labels": {lang: {...}}}},
@@ -29,7 +29,7 @@ import math
 from _diagram import GRAPH_ICONS, graph_diagram, scene
 from _icons import ic
 from _lib import LANGS, ROOT, t
-from _ui import MONTHS, Page, card, crumbs, data, esc, proto, proto_icon, ruler
+from _ui import MONTHS, Page, crumbs, data, esc, proto, proto_icon, ruler
 from build_home import contact
 
 TYPES = ("guide", "comparison", "problems", "explainer")
@@ -164,7 +164,6 @@ def article(lang: str, aid: str) -> str:
     a = next(x for x in d["articles"] if x["id"] == aid)
     prs = _protocols(d)
     names = [prs[x]["name"] for x in a.get("protocols") or [] if x in prs]
-    mine = [d["by_id"][x] for x in a.get("related_products") or [] if x in d["by_id"]]
     more = [x for x in d["articles"] if x["id"] != aid and set(x.get("protocols") or []) & set(a.get("protocols") or [])][:3]
 
     out = (
@@ -178,9 +177,6 @@ def article(lang: str, aid: str) -> str:
         + '</header>'
         '<div class="art-body">' + "".join(_block(b, a, lang) for b in a["body"][lang]) + '</div></div>'
     )
-    if mine:
-        out += ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("art_products"), p.count(len(mine), "product"))
-                + '<div class="grid grid-4">' + "".join(card(p, q) for q in mine) + '</div></div></section>')
     if more:
         out += ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("art_more"))
                 + '<div class="art-grid">' + "".join(art_card(p, x, d) for x in more) + '</div>'

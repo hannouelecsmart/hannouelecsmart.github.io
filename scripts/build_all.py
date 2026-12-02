@@ -15,12 +15,8 @@ Order:
                           re-checked by build_products, instant when unchanged).
   2. build_projects     — read data/projects/*.json, enrich media, write
                           per-project HTML, inject ItemList into previous-work.
-  3. build_products     — read data/products/*.json, write per-product HTML,
-                          inject ItemList into products.html.
-  4. build_brands       — read data/brands/*.json (joined with products_index.json
-                          from stage 3), write per-brand HTML, inject ItemList
-                          into brands.html. Runs after build_products so the
-                          freshest products_index.json is available.
+  4. build_brands       — read data/brands/*.json, write per-brand HTML, inject
+                          ItemList into brands.html.
   4b. build_protocols — read data/protocols/*.json, write the head of each
                         protocol page (protocols/<id>.html in en/fr/ar).
   4c. build_articles  — read data/articles/*.json, write the head of each
@@ -50,7 +46,6 @@ import validate
 import generate_localized
 import build_images
 import build_projects
-import build_products
 import build_brands
 import build_protocols
 import build_articles
@@ -73,7 +68,6 @@ def main() -> int:
     run_stage("generate_localized", generate_localized.main)
     run_stage("build_images", build_images.main)
     run_stage("build_projects", build_projects.main)
-    run_stage("build_products", build_products.main)
     run_stage("build_brands", build_brands.main)
     run_stage("build_protocols", build_protocols.main)
     run_stage("build_articles", build_articles.main)

@@ -31,7 +31,7 @@ LOCALES_DIR = ROOT / "assets" / "locales"
 
 # Files that exist in the repo root but must NOT be emitted into sitemap.xml
 # (SPA templates marked noindex, error pages, and search-engine verification pages).
-SITEMAP_EXCLUDE = {"product.html", "project.html", "brand.html", "404.html"}
+SITEMAP_EXCLUDE = {"project.html", "brand.html", "404.html"}
 if not any((ROOT / "data" / "projects").glob("*.json")):
     SITEMAP_EXCLUDE.add("previous-work.html")     # no case studies yet: the page stays unlinked and out of the sitemap
 
@@ -419,27 +419,25 @@ def _existing_sitemap_lastmods() -> dict:
 
 def write_sitemap() -> None:
     """Write the authoritative sitemap.xml covering: static root pages,
-    every product, every project, every brand.
+    every project, every brand, every protocol, every article.
 
     Idempotent and order-independent: reads everything from disk, so it
-    doesn't matter which of build_products / build_projects / build_brands /
+    doesn't matter which of build_projects / build_brands /
     generate_localized ran last. Callers can invoke this from any script
     without fearing that a later script will overwrite and drop entries.
 
-    URL ordering (preserved from the legacy pipeline so golden-diffs stay clean):
-      1. Static pages (index, previous-work, products, brands) × (en, fr, ar)
-      2. Products, sorted by id (ascending) × (en, fr, ar)
-      3. Projects, in the order stored in data/projects_index.json × (en, fr, ar)
-      4. Brands, in the order stored in data/brands_index.json × (en, fr, ar)
-      5. Protocols, sorted by id × (en, fr, ar)
-      6. Articles, sorted by id × (en, fr, ar)
+    URL ordering:
+      1. Static pages (index, previous-work, brands, ...) × (en, fr, ar)
+      2. Projects, in the order stored in data/projects_index.json × (en, fr, ar)
+      3. Brands, in the order stored in data/brands_index.json × (en, fr, ar)
+      4. Protocols, sorted by id × (en, fr, ar)
+      5. Articles, sorted by id × (en, fr, ar)
 
     lastmod policy — a URL's date moves only when its source content changes:
       - static pages: the English root template (incl. its injected ItemList)
-      - products:     data/products/<id>.json
       - projects:     data/projects/<id>.json
-      - brands:       data/brands/<id>.json + the ids of that brand's products
-      - protocols:    data/protocols/<id>.json + the ids of the products it covers
+      - brands:       data/brands/<id>.json
+      - protocols:    data/protocols/<id>.json + the ids of the brands it lists
       - articles:     data/articles/<id>.json
     Each source's fingerprint and date are kept in scripts/state/sitemap.json.
     Unchanged fingerprint → date kept. Changed → today. First time seen → the
@@ -485,31 +483,7 @@ def write_sitemap() -> None:
             loc = f"{HOST}{prefix}/{suffix}"
             urls.append(_sitemap_url_block(loc, lastmod, suffix))
 
-    # 2. Products (sorted by id, matching legacy behavior).
-    products_dir = ROOT / "data" / "products"
-    product_files: dict = {}            # id -> source JSON path
-    brand_product_ids: dict = {}        # brand name -> [product ids]
-    if products_dir.exists():
-        for pf in sorted(products_dir.glob("*.json")):
-            try:
-                pdata = json.loads(pf.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            pid = pdata.get("id")
-            if pid:
-                product_files[pid] = pf
-                brand_product_ids.setdefault(pdata.get("brand"), []).append(pid)
-    for pid in sorted(product_files):
-        suffix = f"products/{pid}.html"
-        lastmod = lastmod_for(
-            f"product:{pid}", _fingerprint(product_files[pid]), f"{HOST}/{suffix}"
-        )
-        for lang in LANGS:
-            prefix = "" if lang == "en" else f"/{lang}"
-            loc = f"{HOST}{prefix}/{suffix}"
-            urls.append(_sitemap_url_block(loc, lastmod, suffix))
-
-    # 3. Projects (order preserved from projects_index.json — date desc).
+    # 2. Projects (order preserved from projects_index.json — date desc).
     projects_index_path = ROOT / "data" / "projects_index.json"
     if projects_index_path.exists():
         try:
@@ -531,7 +505,7 @@ def write_sitemap() -> None:
                 loc = f"{HOST}{prefix}/{suffix}"
                 urls.append(_sitemap_url_block(loc, lastmod, suffix))
 
-    # 4. Brands (order preserved from brands_index.json — product_count desc).
+    # 3. Brands (order preserved from brands_index.json).
     brands_index_path = ROOT / "data" / "brands_index.json"
     if brands_index_path.exists():
         try:
@@ -544,12 +518,8 @@ def write_sitemap() -> None:
                 continue
             suffix = f"brands/{bid}.html"
             source = ROOT / "data" / "brands" / f"{bid}.json"
-            # A brand page lists that brand's products, so it changes when the
-            # brand's own data changes or when a product joins/leaves the brand.
-            its_products = ",".join(sorted(brand_product_ids.get(entry.get("brand"), [])))
             fingerprint = _fingerprint(
-                source if source.exists() else json.dumps(entry, sort_keys=True),
-                its_products,
+                source if source.exists() else json.dumps(entry, sort_keys=True)
             )
             lastmod = lastmod_for(f"brand:{bid}", fingerprint, f"{HOST}/{suffix}")
             for lang in LANGS:
@@ -557,16 +527,16 @@ def write_sitemap() -> None:
                 loc = f"{HOST}{prefix}/{suffix}"
                 urls.append(_sitemap_url_block(loc, lastmod, suffix))
 
-    # 5. Protocols (sorted by id). A protocol page lists the products whose "technology"
-    # is in its "match", so it changes with the file or when such a product comes or goes.
-    tech_product_ids: dict = {}
-    for pid, pf in product_files.items():
+    # 4. Protocols (sorted by id). A protocol page lists the brands whose "protocols" are in
+    # its "match", so it changes with the file or when such a brand comes or goes.
+    tech_brand_ids: dict = {}
+    for bf in sorted((ROOT / "data" / "brands").glob("*.json")):
         try:
-            techs = json.loads(pf.read_text(encoding="utf-8")).get("technology") or []
+            bdata = json.loads(bf.read_text(encoding="utf-8"))
         except Exception:
-            techs = []
-        for tech in techs:
-            tech_product_ids.setdefault(str(tech).lower(), []).append(pid)
+            continue
+        for tech in bdata.get("protocols") or []:
+            tech_brand_ids.setdefault(str(tech).lower(), []).append(bdata.get("id") or bf.stem)
     for source in sorted((ROOT / "data" / "protocols").glob("*.json")):
         try:
             pr = json.loads(source.read_text(encoding="utf-8"))
@@ -575,14 +545,14 @@ def write_sitemap() -> None:
         prid = pr.get("id")
         if not prid:
             continue
-        its = sorted({i for m in pr.get("match") or [] for i in tech_product_ids.get(str(m).lower(), [])})
+        its = sorted({i for m in pr.get("match") or [] for i in tech_brand_ids.get(str(m).lower(), [])})
         suffix = f"protocols/{prid}.html"
         lastmod = lastmod_for(f"protocol:{prid}", _fingerprint(source, ",".join(its)), f"{HOST}/{suffix}")
         for lang in LANGS:
             prefix = "" if lang == "en" else f"/{lang}"
             urls.append(_sitemap_url_block(f"{HOST}{prefix}/{suffix}", lastmod, suffix))
 
-    # 6. Articles (sorted by id). The date moves only when the article file changes.
+    # 5. Articles (sorted by id). The date moves only when the article file changes.
     for source in sorted((ROOT / "data" / "articles").glob("*.json")):
         try:
             aid = json.loads(source.read_text(encoding="utf-8")).get("id")

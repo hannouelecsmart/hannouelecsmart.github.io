@@ -1,10 +1,9 @@
 /*
- * site-core.js — shared runtime helpers for the quote cart (cart.js) and the
- * solution wizard (find-solution.js), exposed as window.SE. Loaded (defer)
- * before both.
+ * site-core.js — shared runtime helpers for the solution wizard
+ * (find-solution.js), exposed as window.SE. Loaded (defer) before it.
  *
  *  - SE.lang / prefix / t / locale / msg / translate   language and text
- *  - SE.data       JSON fetched once per page (the cart reads the product index)
+ *  - SE.data       JSON fetched once per page
  *  - SE.whatsapp / el / modal   WhatsApp link, DOM builder, modal shell
  *
  * The pages themselves are written at build time (scripts/build_layout.py and
@@ -73,9 +72,8 @@
 
   // ---------------- Data ----------------
   //
-  // Each JSON file is fetched once per page, whichever script asks first
-  // (the catalog, a detail page and the quote cart all read the product
-  // index). Never rejects: a failed load gives `fallback`.
+  // Each JSON file is fetched once per page, whichever script asks first.
+  // Never rejects: a failed load gives `fallback`.
 
   var jsonCache = {};
   function json(url, fallback) {
@@ -96,12 +94,6 @@
   var data = {
     json: json,
     // A fresh array per call — callers sort or shuffle their copy freely.
-    products: function () {
-      return json('/data/products_index.json', []).then(function (list) {
-        return Array.isArray(list) ? list.slice() : [];
-      });
-    },
-    galleries: function () { return json('/data/product_images.json', {}); },
     brands: function () {
       return json('/data/brands_index.json', []).then(function (list) {
         return Array.isArray(list) ? list.slice() : [];

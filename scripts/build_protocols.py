@@ -4,7 +4,7 @@ Build the protocol pages' head: protocols/<id>.html, fr/protocols/<id>.html, ar/
 
 For every data/protocols/*.json this writes the page from the brand.html template with its
 title, meta description, canonical, hreflang, Open Graph and JSON-LD (WebPage about the
-protocol + BreadcrumbList + ItemList of its products). The page body is written by
+protocol + BreadcrumbList). The page body is written by
 build_protocol_pages.py, via build_layout.py, which runs after this stage.
 Pages whose protocol file is gone are deleted; sitemap.xml lists the rest.
 
@@ -21,10 +21,10 @@ import re
 import _lib
 import validate
 from _lib import HOST, LANGS, OG_LOCALES, ROOT, t, make_meta_description, write_sitemap
-from build_protocol_pages import products_of
+from build_protocol_pages import brands_of
 
 PROTOCOLS_DIR = ROOT / "data" / "protocols"
-PRODUCTS_INDEX_PATH = ROOT / "data" / "products_index.json"
+BRANDS_INDEX_PATH = ROOT / "data" / "brands_index.json"
 TEMPLATE_PATH = ROOT / "brand.html"
 
 
@@ -32,7 +32,7 @@ def load_all() -> list:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(PROTOCOLS_DIR.glob("*.json"))]
 
 
-def jsonld(pr: dict, products: list, lang: str, canonical: str, desc: str) -> list:
+def jsonld(pr: dict, lang: str, canonical: str, desc: str) -> list:
     prefix = "" if lang == "en" else f"/{lang}"
     name = pr["name"]
     page = {
@@ -54,21 +54,10 @@ def jsonld(pr: dict, products: list, lang: str, canonical: str, desc: str) -> li
             {"@type": "ListItem", "position": 3, "name": name, "item": canonical},
         ],
     }
-    items = {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": f"{name} products",
-        "numberOfItems": len(products),
-        "itemListElement": [
-            {"@type": "ListItem", "position": i, "url": f"{HOST}{prefix}/products/{p.get('id', '')}.html",
-             "name": t(p.get("title"), lang)}
-            for i, p in enumerate(products, 1)
-        ],
-    }
-    return [page, crumbs, items]
+    return [page, crumbs]
 
 
-def page_html(template: str, pr: dict, products: list, lang: str) -> str:
+def page_html(template: str, pr: dict, lang: str) -> str:
     pid = pr["id"]
     title = _lib.page_title(t(pr.get("seo_title"), lang) or pr["name"], lang)
     desc = make_meta_description(pr, lang)
@@ -103,7 +92,7 @@ def page_html(template: str, pr: dict, products: list, lang: str) -> str:
             raise SystemExit(f"build_protocols: brand.html has no tag matching {pat}")
 
     ld = "".join(f'\n  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>'
-                 for x in jsonld(pr, products, lang, canonical, desc))
+                 for x in jsonld(pr, lang, canonical, desc))
     locales = f'<meta property="og:locale" content="{OG_LOCALES[lang]}" />' + "".join(
         f'\n  <meta property="og:locale:alternate" content="{OG_LOCALES[l]}" />' for l in LANGS if l != lang)
     out = out.replace("</head>", f"  {locales}{ld}\n  </head>", 1)
@@ -114,9 +103,9 @@ def page_html(template: str, pr: dict, products: list, lang: str) -> str:
     return out
 
 
-def inject_list_itemlist(protocols: list, products: list) -> None:
+def inject_list_itemlist(protocols: list, brands: list) -> None:
     """ItemList JSON-LD in protocols.html (en/fr/ar): one entry per protocol page."""
-    order = sorted(protocols, key=lambda pr: (-len(products_of(pr, products)), pr["name"].lower()))
+    order = sorted(protocols, key=lambda pr: (-len(brands_of(pr, brands)), pr["name"].lower()))
     for lang in LANGS:
         path = ROOT / "protocols.html" if lang == "en" else ROOT / lang / "protocols.html"
         if not path.exists():
@@ -137,18 +126,17 @@ def inject_list_itemlist(protocols: list, products: list) -> None:
 def main():
     print("=== Building protocol pages ===\n")
     validate.ensure()
-    products = json.loads(PRODUCTS_INDEX_PATH.read_text(encoding="utf-8"))
+    brands = json.loads(BRANDS_INDEX_PATH.read_text(encoding="utf-8"))
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     protocols = load_all()
     for pr in protocols:
-        mine = products_of(pr, products)
         for lang in LANGS:
             folder = ROOT / "protocols" if lang == "en" else ROOT / lang / "protocols"
             folder.mkdir(parents=True, exist_ok=True)
             path = folder / f"{pr['id']}.html"
-            path.write_text(page_html(template, pr, mine, lang), encoding="utf-8")
+            path.write_text(page_html(template, pr, lang), encoding="utf-8")
             print(f"  OK {path.relative_to(ROOT)}")
-    inject_list_itemlist(protocols, products)
+    inject_list_itemlist(protocols, brands)
     for page in _lib.remove_orphan_pages("protocols", [pr.get("id") for pr in protocols]):
         print(f"  Removed {page} (its protocol file is gone)")
     write_sitemap()

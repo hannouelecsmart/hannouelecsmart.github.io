@@ -5,14 +5,6 @@
   "protocols": [
     "wifi"
   ],
-  "related_products": [
-    "shelly-1-gen3",
-    "shelly-2pm-gen3",
-    "shelly-dimmer-gen3",
-    "shelly-pro-4pm",
-    "shelly-pro-dual-cover-shutter-pm",
-    "shelly-wall-display"
-  ],
   "title": {
     "en": "Local or cloud: what happens to your Wi-Fi devices when the internet goes down",
     "fr": "Local ou cloud : que deviennent vos appareils Wi-Fi quand internet tombe ?",

@@ -11,7 +11,7 @@ Every URL in sitemap.xml must map to a page that:
   - is not noindex
   - gives every <img> an alt attribute
 and no internal link may point at a page that does not exist.
-The pages kept out of the sitemap (product/brand/project templates, 404) must be noindex.
+The pages kept out of the sitemap (brand/project templates, 404) must be noindex.
 
 Errors stop with exit code 1 (the GitHub check turns red). Titles over 70 characters and
 descriptions over 170 are warnings: search results cut them, nothing breaks.
@@ -31,7 +31,7 @@ from urllib.parse import urljoin, urlparse
 from _lib import HOST, ROOT
 from site_config import DRAFT
 
-NOT_IN_SITEMAP = ["404.html", "fr/404.html", "ar/404.html", "product.html", "brand.html", "project.html"]
+NOT_IN_SITEMAP = ["404.html", "fr/404.html", "ar/404.html", "brand.html", "project.html"]
 
 
 class Page(HTMLParser):

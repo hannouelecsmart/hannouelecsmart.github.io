@@ -104,7 +104,7 @@ def build_index():
     projects = []
 
     # Every file was checked by validate.ensure() in main(): readable,
-    # categories from data/taxonomy.json, related products and media exist.
+    # categories from data/taxonomy.json, media exist.
     for pf in project_files:
         with open(pf, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -147,8 +147,8 @@ def build_index():
 
 # ---------------- Static HTML per project ----------------
 
-def build_json_ld(project, lang, products_index):
-    """CreativeWork + BreadcrumbList as a JSON array. Adds `mentions` for related products. The testimonial stays out (see below)."""
+def build_json_ld(project, lang):
+    """CreativeWork + BreadcrumbList as a JSON array. The testimonial stays out (see below)."""
     pid = project.get("id", "")
     title = t(project.get("title"), lang)
     desc = t(project.get("description"), lang) or t(project.get("short_description"), lang)
@@ -157,19 +157,6 @@ def build_json_ld(project, lang, products_index):
 
     prefix = "" if lang == "en" else f"/{lang}"
     canonical = f"{HOST}{prefix}/projects/{pid}.html"
-
-    mentions = []
-    for rpid in project.get("related_products", []) or []:
-        prod = next((p for p in products_index if p.get("id") == rpid), None)
-        if not prod:
-            continue
-        # Thing, not Product: Google rejects a Product without offers/review/aggregateRating,
-        # and those belong on the product's own page.
-        mentions.append({
-            "@type": "Thing",
-            "name": t(prod.get("title"), lang),
-            "url": f"{HOST}{prefix}/products/{rpid}.html"
-        })
 
     cw = {
         "@context": "https://schema.org",
@@ -190,8 +177,6 @@ def build_json_ld(project, lang, products_index):
         cw["locationCreated"] = {"@type": "Place", "name": project["location"]}
     if cover_url:
         cw["image"] = cover_url
-    if mentions:
-        cw["mentions"] = mentions
 
     # The client's testimonial is shown on the page only. As a Review on this CreativeWork,
     # Google rejects it ("Invalid object type for field <parent_node>"), and it cannot go on
@@ -214,7 +199,7 @@ def build_json_ld(project, lang, products_index):
     return json.dumps(cw, ensure_ascii=False), json.dumps(bc, ensure_ascii=False)
 
 
-def generate_project_html(template_html, project, lang, products_index):
+def generate_project_html(template_html, project, lang):
     pid = project.get("id", "")
     title = t(project.get("title"), lang)
     desc_text = make_meta_description(project, lang)
@@ -289,7 +274,7 @@ def generate_project_html(template_html, project, lang, products_index):
                  f'<meta name="twitter:image" content="{cover_url}" id="meta-twitter-image" />', out, count=1)
 
     # JSON-LD: CreativeWork + BreadcrumbList
-    cw_json, bc_json = build_json_ld(project, lang, products_index)
+    cw_json, bc_json = build_json_ld(project, lang)
     ld_script = f'<script type="application/ld+json" id="project-jsonld">{cw_json}</script>'
     bc_script = f'<script type="application/ld+json" id="breadcrumb-jsonld">{bc_json}</script>'
 
@@ -316,7 +301,7 @@ def generate_project_html(template_html, project, lang, products_index):
     return out
 
 
-def generate_all_pages(projects, products_index):
+def generate_all_pages(projects):
     if not TEMPLATE_PATH.exists():
         print(f"ERROR: template {TEMPLATE_PATH} not found.")
         return
@@ -328,7 +313,7 @@ def generate_all_pages(projects, products_index):
             out_dir = ROOT / "projects" if lang == "en" else ROOT / lang / "projects"
             out_dir.mkdir(parents=True, exist_ok=True)
             out_path = out_dir / f"{pid}.html"
-            page_html = generate_project_html(template_html, project, lang, products_index)
+            page_html = generate_project_html(template_html, project, lang)
             out_path.write_text(page_html, encoding="utf-8")
             print(f"  OK {out_path.relative_to(ROOT)}")
 
@@ -377,7 +362,7 @@ def inject_previous_work_itemlist(projects):
 
 # ---------------- Sitemap ----------------
 # Sitemap writing is delegated to _lib.write_sitemap(), which is idempotent
-# and reads product/project indexes from disk. No partial writer needed —
+# and reads the project and brand indexes from disk. No partial writer needed —
 # running this script alone still produces a complete, correct sitemap.
 
 
@@ -392,23 +377,14 @@ def main():
         print("No projects found. Nothing to generate.")
         return
 
-    # Load products_index.json (if it exists) so related_products can resolve to names
-    products_index = []
-    products_index_path = ROOT / "data" / "products_index.json"
-    if products_index_path.exists():
-        try:
-            products_index = json.loads(products_index_path.read_text(encoding="utf-8"))
-        except Exception as e:
-            print(f"  WARN: couldn't load products_index.json: {e}")
-
     print(f"\n[2/3] Generating static HTML pages for {len(projects)} projects × {len(LANGS)} languages...")
-    generate_all_pages(projects, products_index)
+    generate_all_pages(projects)
 
     print(f"\n[3/3] Injecting ItemList JSON-LD into previous-work.html...")
     inject_previous_work_itemlist(projects)
 
     write_sitemap()
-    print("\nOK Wrote sitemap.xml (complete — static + products + projects).")
+    print("\nOK Wrote sitemap.xml (complete — static + projects).")
 
     print("\n=== Project build complete. ===")
 

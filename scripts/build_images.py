@@ -2,27 +2,12 @@
 """
 Image pipeline: turn the originals in media/ into the files the site serves.
 
-  media/products/<file>  ->  assets/products/<stem>-<w>.webp   w = 400 / 800 / 1200,
-                                                                never wider than the original
-  first product image    ->  assets/og/products/<id>.jpg        1200x630 share card
   project "cover"        ->  assets/og/projects/<slug>.jpg      1200x630 share card
   media/site/<file>      ->  assets/<file>                      homepage / 404 media (SITE_MEDIA)
   media/site/<video>     ->  assets/<video> + poster .webp      homepage video (SITE_VIDEO, ffmpeg)
 
-Nothing under assets/products/ or assets/og/ is edited by hand: the build
-deletes any file there that no product or project uses any more.
-
-Product files list their images by file name only, first = primary:
-    "images": ["zennio-z50.png", "zennio-z50-2.jpg"]
-
-data/product_images.json  {product id: [descriptor, ...]} in that order.
-A descriptor is what the browser needs to draw the image:
-    {"src": "/assets/products/x-800.webp",
-     "srcset": "/assets/products/x-400.webp 400w, /assets/products/x-800.webp 800w",
-     "width": 800, "height": 600}
-width/height are those of the largest variant. build_products.py copies the
-first descriptor into products_index.json ("image"); build_product.py reads
-the whole list for the gallery.
+Nothing under assets/og/ is edited by hand: the build deletes any file there
+that no project uses any more.
 
 Incremental: scripts/state/images.json remembers each source's sha1 and the
 settings used. Unchanged sources are skipped, so a rebuild with no image
@@ -37,33 +22,20 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
-import _lib
 from _lib import ROOT, STATE_DIR
 
-MEDIA_PRODUCTS = ROOT / "media" / "products"
 MEDIA_SITE = ROOT / "media" / "site"
-OUT_PRODUCTS = ROOT / "assets" / "products"
 OUT_OG = ROOT / "assets" / "og"
-MANIFEST_PATH = ROOT / "data" / "product_images.json"
 STATE_PATH = STATE_DIR / "images.json"
 
-# Card images need 400/800, the product-page gallery 800/1200.
-WIDTHS = (400, 800, 1200)
-WEBP_QUALITY = 80
 OG_SIZE = (1200, 630)
 OG_QUALITY = 85
-OG_BG = (241, 239, 236)        # --cream, the card image backdrop
-OG_GLOW = (47, 168, 79)        # logo green, soft glow behind the product
-MAX_SOURCE_PX = 2000           # originals larger than this only get a warning
-SOURCE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
-SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 # Decorative media used by the homepage bundle, project galleries and 404.
 # served name in assets/ -> (max width, WebP quality). Source: media/site/<name>.
@@ -133,16 +105,6 @@ def _open(path: Path) -> Image.Image:
     return im
 
 
-def _ladder(width: int) -> list:
-    """Variant widths for an original this wide: the standard steps below it,
-    plus one at min(width, largest step). Never upscales."""
-    steps = [w for w in WIDTHS if w < width]
-    top = min(width, WIDTHS[-1])
-    if top not in steps:
-        steps.append(top)
-    return steps
-
-
 def _resize(im: Image.Image, width: int) -> Image.Image:
     if width >= im.width:
         return im
@@ -153,55 +115,6 @@ def _resize(im: Image.Image, width: int) -> Image.Image:
 def _save_webp(im: Image.Image, path: Path, quality: int) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, "WEBP", quality=quality, method=6)
-
-
-def _descriptor(variants: list) -> dict:
-    """variants: [[url, w, h], ...] ascending by width."""
-    mid = [v for v in variants if v[1] <= 800][-1]
-    largest = variants[-1]
-    return {
-        "src": mid[0],
-        "srcset": ", ".join(f"{u} {w}w" for u, w, _ in variants),
-        "width": largest[1],
-        "height": largest[2],
-    }
-
-
-_og_bg_cache = None
-
-
-def _og_background() -> Image.Image:
-    """Cream canvas with the cards' faint copper glow from the top centre."""
-    global _og_bg_cache
-    if _og_bg_cache is None:
-        w, h = OG_SIZE
-        mask = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(mask).ellipse((-w * 0.1, -h * 0.9, w * 1.1, h * 0.75), fill=22)
-        mask = mask.filter(ImageFilter.GaussianBlur(120))
-        bg = Image.new("RGB", (w, h), OG_BG)
-        bg.paste(Image.new("RGB", (w, h), OG_GLOW), (0, 0), mask)
-        _og_bg_cache = bg
-    return _og_bg_cache.copy()
-
-
-def _og_product(im: Image.Image) -> Image.Image:
-    """Product cut-out centred on the cream card, trimmed of empty margins."""
-    if im.mode == "RGBA":
-        bbox = im.getchannel("A").point(lambda p: 255 if p > 10 else 0).getbbox()
-        if bbox:
-            im = im.crop(bbox)
-    w, h = OG_SIZE
-    box_w, box_h = w * 0.84, h * 0.80
-    scale = min(box_w / im.width, box_h / im.height, 2.0)  # small originals: at most 2x
-    size = (max(1, round(im.width * scale)), max(1, round(im.height * scale)))
-    im = im.resize(size, Image.LANCZOS)
-    card = _og_background()
-    pos = ((w - size[0]) // 2, (h - size[1]) // 2)
-    if im.mode == "RGBA":
-        card.paste(im, pos, im)
-    else:
-        card.paste(im, pos)
-    return card
 
 
 def _og_photo(im: Image.Image) -> Image.Image:
@@ -269,44 +182,12 @@ class Pipeline:
             and all((ROOT / o).exists() for o in outputs)
         )
 
-    # -- product variants --
-    def product_variants(self, name: str) -> list:
-        key = f"products/{name}"
-        if key in self.state:                     # same file used by two products
-            return self.state[key]["variants"]
-        src = MEDIA_PRODUCTS / name
-        fp =f"{_sha1(src)}:{_settings_key(WIDTHS, WEBP_QUALITY)}"
-        prev = self.old_state.get(key) or {}
-        variants = prev.get("variants") or []
-        outputs = [u.lstrip("/") for u, _, _ in variants]
-        if not (variants and self._fresh(key, fp, outputs)):
-            im = _open(src)
-            if max(im.size) > MAX_SOURCE_PX:
-                self.warnings.append(
-                    f"media/products/{name} is {im.width}x{im.height}; originals should be "
-                    f"at most {MAX_SOURCE_PX}px (the site still gets correct sizes)"
-                )
-            stem = Path(name).stem
-            variants = []
-            for w in _ladder(im.width):
-                out = OUT_PRODUCTS / f"{stem}-{w}.webp"
-                v = _resize(im, w)
-                _save_webp(v, out, WEBP_QUALITY)
-                variants.append([_url(out), v.width, v.height])
-            self.made += 1
-        else:
-            self.kept += 1
-        self.state[key] = {"fp": fp, "variants": variants}
-        self.expected.update(u.lstrip("/") for u, _, _ in variants)
-        return variants
-
     # -- share cards --
     def og(self, key: str, src: Path, out: Path, kind: str) -> str:
-        fp = f"{_sha1(src)}:{_settings_key(OG_SIZE, OG_QUALITY, OG_BG, OG_GLOW, kind)}"
+        fp = f"{_sha1(src)}:{_settings_key(OG_SIZE, OG_QUALITY, kind)}"
         rel = out.relative_to(ROOT).as_posix()
         if not self._fresh(key, fp, [rel]):
-            im = _open(src)
-            _save_jpg(_og_product(im) if kind == "product" else _og_photo(im), out)
+            _save_jpg(_og_photo(_open(src)), out)
             self.made += 1
         else:
             self.kept += 1
@@ -362,10 +243,8 @@ class Pipeline:
 
     def clean_orphans(self) -> list:
         removed = []
-        for folder in (OUT_PRODUCTS, OUT_OG):
-            if not folder.exists():
-                continue
-            for f in sorted(folder.rglob("*")):
+        if OUT_OG.exists():
+            for f in sorted(OUT_OG.rglob("*")):
                 rel = f.relative_to(ROOT).as_posix()
                 if f.is_file() and rel not in self.expected:
                     f.unlink()
@@ -377,71 +256,9 @@ class Pipeline:
         _write_if_changed(STATE_PATH, text)
 
 
-def _read_products() -> tuple:
-    products, problems = [], []
-    for pf in sorted((ROOT / "data" / "products").glob("*.json")):
-        try:
-            products.append((pf.name, json.loads(pf.read_text(encoding="utf-8"))))
-        except Exception as e:
-            problems.append(f"{pf.name}: not valid JSON ({e})")
-    return products, problems
-
-
-def check_product_images(products: list) -> list:
-    """Every listed image must be a file in media/products/ with a safe name.
-    Two different files may not share a stem (x.png and x.jpg would both
-    produce x-400.webp)."""
-    problems = []
-    stems = {}
-    for fname, data in products:
-        images = data.get("images", [])
-        if not isinstance(images, list) or not images:
-            problems.append(f"{fname}: \"images\" must list at least one file from media/products/")
-            continue
-        for name in images:
-            if not isinstance(name, str) or "/" in name or "\\" in name:
-                problems.append(
-                    f"{fname}: image {name!r} must be a file name only, "
-                    f"e.g. \"{data.get('id', 'product')}.png\" (the file lives in media/products/)"
-                )
-                continue
-            if not SAFE_NAME.match(name) or Path(name).suffix.lower() not in SOURCE_EXT:
-                problems.append(
-                    f"{fname}: image \"{name}\" — use lowercase letters, digits, '-', '_' "
-                    f"and one of {', '.join(sorted(SOURCE_EXT))}"
-                )
-                continue
-            if not (MEDIA_PRODUCTS / name).is_file():
-                problems.append(f"{fname}: image \"{name}\" not found in media/products/")
-                continue
-            stem = Path(name).stem
-            if stems.setdefault(stem, name) != name:
-                problems.append(
-                    f"{fname}: \"{name}\" and \"{stems[stem]}\" share the name \"{stem}\" — rename one"
-                )
-    return problems
-
-
-def build() -> dict:
-    """Run the whole pipeline. Returns {product id: [descriptor, ...]}."""
-    products, problems = _read_products()
-    problems += check_product_images(products)
-    _lib.abort_on_problems(
-        problems, "product images",
-        hint="Put the original in media/products/ and list its file name in \"images\".",
-    )
-
+def build() -> None:
+    """Run the whole pipeline."""
     p = Pipeline()
-    manifest = {}
-    for _, data in products:
-        pid = data["id"]
-        descs = []
-        for name in data["images"]:
-            descs.append(_descriptor(p.product_variants(name)))
-        manifest[pid] = descs
-        p.og(f"og/products/{pid}", MEDIA_PRODUCTS / data["images"][0],
-             OUT_OG / "products" / f"{pid}.jpg", "product")
-
     for pf in sorted((ROOT / "data" / "projects").glob("*.json")):
         try:
             data = json.loads(pf.read_text(encoding="utf-8"))
@@ -461,9 +278,6 @@ def build() -> dict:
     p.site_media()
     p.site_video()
     removed = p.clean_orphans()
-
-    manifest_text = json.dumps(dict(sorted(manifest.items())), indent=1, ensure_ascii=False) + "\n"
-    _write_if_changed(MANIFEST_PATH, manifest_text)
     p.save_state()
 
     print(f"  Images: {p.made} generated, {p.kept} unchanged, {len(removed)} orphan file(s) removed.")
@@ -471,25 +285,12 @@ def build() -> dict:
         print(f"    removed {r}")
     for w in p.warnings:
         print(f"  WARNING: {w}")
-    return manifest
-
-
-def largest_url(desc: dict) -> str:
-    """URL of the widest variant in a descriptor (structured data wants big)."""
-    return desc["srcset"].split(", ")[-1].split(" ")[0]
 
 
 def og_url(kind: str, ident: str) -> str:
     """Public path of a share card written by build(); '' if there is none."""
     path = OUT_OG / kind / f"{ident}.jpg"
     return _url(path) if path.exists() else ""
-
-
-def load_manifest() -> dict:
-    try:
-        return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
 
 
 def main():

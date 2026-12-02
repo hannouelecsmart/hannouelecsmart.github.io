@@ -6,11 +6,10 @@ Project pages as static HTML (redesign phase 7, wave 5).
                      with tabs by kind of work, then the contact block.
 `project(lang, id)` — projects/<id>.html: the cover hero, the facts (place, date,
                      duration, scope), the story and the client's words, the photo
-                     and video gallery, the brands and protocols used, the products
-                     installed, and the next project.
+                     and video gallery, the brands and protocols used ("extra_brands",
+                     "extra_protocols"), and the next project.
 
-Data: data/projects_index.json, data/projects/<id>.json, products_index.json and
-brands_index.json. Heads (title, meta, JSON-LD) stay with build_projects.py;
+Data: data/projects_index.json, data/projects/<id>.json and brands_index.json. Heads (title, meta, JSON-LD) stay with build_projects.py;
 build_layout.py puts this between the header and the footer.
 assets/se-projects.js runs the tabs on the list page; the project page needs no script.
 """
@@ -19,7 +18,7 @@ from __future__ import annotations
 
 from _icons import ic
 from _lib import LANGS, t
-from _ui import Page, crumbs, data, esc, pimg, proto, ruler
+from _ui import Page, crumbs, data, esc, proto, ruler
 from build_home import contact, plate
 
 
@@ -57,16 +56,6 @@ def projects(lang: str) -> str:
     )
 
 
-def _tile(p: Page, prod: dict) -> str:
-    """An installed product, drawn like the homepage category cards (D8.4): light photo,
-    black-glass base with the yellow hairline, name, brand · type, arrow key."""
-    return (f'<a class="tile" href="{p.product_url(prod["id"])}">'
-            f'<span class="tile-img recess">{pimg(prod.get("image"), "(max-width: 760px) 46vw, 280px")}</span>'
-            f'<span class="tile-t"><b>{esc(t(prod["title"], p.lang))}</b>'
-            f'<small>{esc(prod.get("brand"))} · {esc(p.type(prod.get("product_type")))}</small></span>'
-            f'<span class="tile-go">{ic("arrow", "flip")}</span></a>')
-
-
 def _spec_row(label: str, cells: list) -> str:
     """One row of the Brands & Protocols datasheet: the label, then its cells in a grid that
     shares the row's width out evenly (cells wrap onto a new line when they run out of room)."""
@@ -83,20 +72,12 @@ def project(lang: str, pid: str) -> str:
     pj = d["full"].get(pid) or {}
     title = t(pj.get("title"), lang)
 
-    prods = [d["by_id"][x] for x in pj.get("related_products") or [] if x in d["by_id"]]
     brands = []
-    for x in prods:
-        if x.get("brand") not in brands:
-            brands.append(x.get("brand"))
     for b in pj.get("extra_brands") or []:
         b = t(b, lang) if isinstance(b, dict) else b   # a generic name ("advanced server") is translated
         if b not in brands:
             brands.append(b)
     techs = []
-    for x in prods:
-        for tech in x.get("technology") or []:
-            if tech not in techs:
-                techs.append(tech)
     for tech in pj.get("extra_protocols") or []:
         if tech not in techs:
             techs.append(tech)
@@ -148,8 +129,6 @@ def project(lang: str, pid: str) -> str:
         + (f'<div class="spec">{_spec_row(p.e("proj_brands_label"), logos)}'
            f'{_spec_row(p.e("proj_protocols_label"), [proto(x, p) for x in techs])}</div>')
         + '</div></section>'
-        + ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("products_used"), p.count(len(prods), "product"))
-           + '<div class="tiles tiles-base">' + "".join(_tile(p, x) for x in prods) + '</div></div></section>' if prods else "")
         # next project: the same black-glass base with the yellow hairline, as one link
         + (f'<section class="sec-tight"><div class="wrap"><a class="next-pj" href="{p.base}projects/{esc(nxt["id"])}.html">'
            f'<span class="next-pj-t"><small>{p.e("next_project")}</small><b class="h3">{esc(t(nxt["title"], lang))}</b></span>'

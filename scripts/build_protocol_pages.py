@@ -3,15 +3,14 @@
 Protocol pages as static HTML: protocols/<id>.html (and fr/, ar/).
 
 `protocol(lang, id)` — the protocol's hero (logo, facts, description), how an installation
-works (a diagram), when to choose it, the brands we supply for it, its products with category
-tabs, the projects that used it, then the contact block.
+works (a diagram), when to choose it, the brands that work with it, the projects that used it,
+its articles, then the contact block.
 
 Data: data/protocols/<id>.json (texts in en/fr/ar, the technology names it covers in "match")
-joined with products_index.json and projects_index.json. A product belongs to a protocol when
-one of its "technology" values is in "match"; a project, when it uses one of those products or
-lists the protocol in "extra_protocols". The head of each page (title, meta, JSON-LD) is written
-by build_protocols.py; build_layout.py puts this between the header and the footer.
-assets/se-brand.js filters the products by category and shows all of them.
+joined with brands_index.json and projects_index.json. A brand belongs to a protocol when one
+of its "protocols" is in "match"; a project, when it lists the protocol in "extra_protocols".
+The head of each page (title, meta, JSON-LD) is written by build_protocols.py; build_layout.py
+puts this between the header and the footer.
 
 The diagram is drawn per protocol (DIAGRAMS below, picked by the file's "diagram"); its labels
 come from the file's "diagram_labels", and a label may break over two lines with "\\n".
@@ -23,11 +22,9 @@ import json
 
 from _diagram import DEV_ICONS, graph_diagram
 from _lib import LANGS, ROOT, t
-from _ui import Page, brand_mark, card, cats_of, crumbs, data, esc, proto_mark, ruler
+from _ui import Page, brand_mark, crumbs, data, esc, proto_mark, protos, ruler
 from build_article_pages import latest
 from build_home import contact, plate
-
-LIMIT = 12
 
 
 def load(pid: str) -> dict:
@@ -35,19 +32,18 @@ def load(pid: str) -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
-def products_of(pr: dict, products: list) -> list:
+def brands_of(pr: dict, brands: list) -> list:
+    """The brands (brands_index.json entries) whose "protocols" include one of the protocol's names."""
     names = {m.lower() for m in pr.get("match") or []}
-    return [q for q in products if any(str(x).lower() in names for x in q.get("technology") or [])]
+    return [b for b in brands if any(str(x).lower() in names for x in b.get("protocols") or [])]
 
 
-def projects_of(pr: dict, d: dict, mine: list) -> list:
-    ids = {q["id"] for q in mine}
+def projects_of(pr: dict, d: dict) -> list:
     names = {m.lower() for m in pr.get("match") or []}
     out = []
     for pj in d["projects"]:
         full = d["full"].get(pj["id"]) or {}
-        if ids & set(full.get("related_products") or []) or \
-                any(str(x).lower() in names for x in full.get("extra_protocols") or []):
+        if any(str(x).lower() in names for x in full.get("extra_protocols") or []):
             out.append(pj)
     return out
 
@@ -97,15 +93,15 @@ DIAGRAMS = {"knx": knx_diagram}
 # ---------------- Protocols list (protocols.html) ----------------
 
 def ordered(d: dict) -> list:
-    """Every protocol, the one with the most products first (then by name)."""
-    return sorted(d["protocols"], key=lambda pr: (-len(products_of(pr, d["products"])), pr["name"].lower()))
+    """Every protocol, the one with the most brands first (then by name)."""
+    return sorted(d["protocols"], key=lambda pr: (-len(brands_of(pr, d["brands"])), pr["name"].lower()))
 
 
 def protocols(lang: str) -> str:
     p, d = Page(lang), data()
     rows = []
     for pr in ordered(d):
-        mine = products_of(pr, d["products"])
+        mine = brands_of(pr, d["brands"])
         rows.append(
             '<article class="ledger-row crop-host">'
             f'<div class="ledger-logo recess crop">{proto_mark(pr, decorative=True)}</div>'
@@ -113,7 +109,7 @@ def protocols(lang: str) -> str:
             f'<span class="ledger-origin">{esc(t(pr.get("kicker"), lang))}</span></div>'
             f'<p class="ledger-tag">{esc(t(pr.get("tagline"), lang))}</p></div>'
             '<div class="ledger-focus"></div>'
-            f'<div class="ledger-count"><b>{len(mine)}</b><span>{p.e("in_catalogue")}</span></div>'
+            f'<div class="ledger-count"><b>{len(mine)}</b><span>{p.e("proto_brands")}</span></div>'
             '</article>')
     return (
         '<section class="page-head"><div class="wrap">'
@@ -132,19 +128,13 @@ def protocol(lang: str, pid: str) -> str:
     p, d = Page(lang), data()
     pr = load(pid)
     name = pr.get("name", pid)
-    mine = products_of(pr, d["products"])
-    cats = [c for c in d["tax"].category_order if any(c in cats_of(q) for q in mine)]
-    brands = []
-    for q in mine:
-        if q.get("brand") not in brands:
-            brands.append(q.get("brand"))
-    brands.sort(key=lambda n: -sum(1 for q in mine if q.get("brand") == n))
-    projs = projects_of(pr, d, mine)
+    brands = brands_of(pr, d["brands"])
+    projs = projects_of(pr, d)
 
     logo = proto_mark(pr)
     facts = ([(p.s("proto_standard"), esc(pr["standard"]), "")] if pr.get("standard") else []) \
         + ([(p.s("proto_medium"), esc(t(pr["medium"], lang)), "")] if pr.get("medium") else []) \
-        + [(p.s("proto_brands"), str(len(brands)), "big"), (p.s("products_lbl"), str(len(mine)), "big")]
+        + [(p.s("proto_brands"), str(len(brands)), "big")]
     hero = (
         '<section class="brand-hero reveal">'
         f'<div class="brand-hero-logo recess crop static">{logo}</div>'
@@ -176,46 +166,23 @@ def protocol(lang: str, pid: str) -> str:
 
     if brands:
         rows = []
-        for bname in brands:
-            b = d["brand_by_name"].get(bname) or {"brand": bname}
-            full = {}
-            if b.get("id"):
-                f = ROOT / "data" / "brands" / f"{b['id']}.json"
-                full = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        for b in brands:
+            f = ROOT / "data" / "brands" / f"{b['id']}.json"
+            full = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
             origin = esc(p.country(b.get("country_of_origin", "")))
             if full.get("founded"):
                 origin += " · " + p.e("since", y=full["founded"])
-            own = [q for q in mine if q.get("brand") == bname]
-            chips = "".join(f'<span class="chip">{esc(p.cat(c))}</span>' for c in cats if any(q.get("category") == c for q in own))
-            title = f'<a href="{p.brand_url(b["id"])}">{esc(bname)}</a>' if b.get("id") else esc(bname)
             rows.append(
                 '<article class="ledger-row crop-host">'
                 f'<div class="ledger-logo recess crop">{brand_mark(b, decorative=True)}</div>'
-                f'<div><div class="ledger-name"><h3 class="h3">{title}</h3>'
+                f'<div><div class="ledger-name"><h3 class="h3"><a href="{p.brand_url(b["id"])}">{esc(b["brand"])}</a></h3>'
                 f'<span class="ledger-origin">{origin}</span></div>'
                 f'<p class="ledger-tag">{esc(t(b.get("tagline"), lang))}</p></div>'
-                f'<div class="ledger-focus"><div class="ledger-cats">{chips}</div></div>'
-                f'<div class="ledger-count"><b>{len(own)}</b><span>{p.e("proto_brand_n", name=name)}</span></div>'
+                f'<div class="ledger-focus">{protos(b.get("protocols"))}</div>'
+                '<div class="ledger-count"></div>'
                 '</article>')
         out += ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("proto_brands_t", name=name), p.count(len(brands), "brand"))
                 + '<div class="ledger">' + "".join(rows) + '</div></div></section>')
-
-    if mine:
-        tabs = ""
-        if len(cats) > 1:
-            tabs = ('<div class="rail-box in-wrap">'
-                    '<button type="button" class="rail-btn rail-prev" data-rail="-1" tabindex="-1" aria-hidden="true"></button>'
-                    '<div class="tabs cat-rail" id="btabs" role="toolbar">'
-                    f'<button class="cat-tab" type="button" data-bcat="all" aria-pressed="true">{p.e("all")}<span class="n">{len(mine)}</span></button>'
-                    + "".join(f'<button class="cat-tab" type="button" data-bcat="{esc(c)}" aria-pressed="false">{esc(p.cat(c))}'
-                              f'<span class="n">{sum(1 for q in mine if c in cats_of(q))}</span></button>' for c in cats)
-                    + '</div><button type="button" class="rail-btn rail-next" data-rail="1" tabindex="-1" aria-hidden="true"></button></div>')
-        many = len(mine) > LIMIT
-        grid = (f'<div class="grid grid-4{" collapsed" if many else ""}" id="bgrid">'
-                + "".join(card(p, q, f' data-c="{esc(" ".join(cats_of(q)))}"') for q in mine) + '</div>'
-                + (f'<div class="load-more" id="bmore"><button class="btn btn-line" type="button" data-bmore>{p.e("show_all", n=len(mine))}</button></div>' if many else ""))
-        out += ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("proto_products", name=name), p.count(len(mine), "product"))
-                + tabs + grid + '</div></section>')
 
     if projs:
         out += ('<section class="sec-tight"><div class="wrap">' + ruler(p.s("proto_projects", name=name), p.count(len(projs), "project"))

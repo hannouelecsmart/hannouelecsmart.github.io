@@ -3,10 +3,9 @@
 Homepage content as static HTML (redesign phase 7, wave 2).
 
 `home(lang)` returns the inside of <main> for index.html in one language: the
-approved design D from docs/redesign/ (hero film, brand strip, who we work
-with, projects, services, the live panel, categories, method, FAQ, contact).
-Numbers, brands, categories and projects come from data/, so the page follows
-the catalog on every build. build_layout.py puts it between the header and
+approved design D from docs/redesign/ (hero film, brand strip, topics,
+method, the live panel, FAQ, contact). Numbers and brands come from data/,
+so the page follows the content on every build. build_layout.py puts it between the header and
 the footer; assets/se.js wires the brand strip arrows and the demo panel.
 
 Strings live in assets/locales/*.json. A few of them carry markup on purpose
@@ -20,7 +19,7 @@ import json
 
 from _icons import WA_ICON, ic
 from _lib import LANGS, t
-from _ui import PHONE_TEL, PHONE_TXT, PLANNER, SHOW_IG, SHOW_WA, Page, brand_mark, cats_of, data, esc, insta, pimg, ruler, wa
+from _ui import PHONE_TEL, PHONE_TXT, PLANNER, SHOW_IG, SHOW_WA, Page, brand_mark, data, esc, insta, ruler, wa
 
 VIDEO = "/assets/home-film.mp4"
 POSTER = "/assets/home-film-poster.webp"
@@ -60,9 +59,9 @@ def geo(g) -> str:
 
 def hero(p: Page, d) -> str:
     meter = ('<dl class="meter">'
-             f'<div><dt>{len(d["products"])}</dt><dd>{p.e("fact_products")}</dd></div>'
+             f'<div><dt>{len(d["protocols"])}</dt><dd>{p.e("fact_protocols")}</dd></div>'
              f'<div><dt>{len(d["brands"])}</dt><dd>{p.e("fact_brands")}</dd></div>'
-             f'<div><dt>{len(d["tax"].technologies)}</dt><dd>{p.e("fact_protocols")}</dd></div></dl>')
+             f'<div><dt>{len(d["articles"])}</dt><dd>{p.e("fact_articles")}</dd></div></dl>')
     return (
         '<section class="hero-b dark" id="hero">'
         f'<video class="hb-video" autoplay muted loop playsinline preload="metadata" poster="{POSTER}" width="1280" height="720">'
@@ -72,7 +71,7 @@ def hero(p: Page, d) -> str:
         f'<h1 class="display">{p.s("hero_title")}</h1>'
         f'<p class="lead">{p.e("spa_tagline")}</p>'
         '<div class="actions">' + wizard_btn(p)
-        + f'<a class="btn btn-ghost" href="{p.base}products.html">{p.e("spa_browse_products")}</a></div></div>'
+        + f'<a class="btn btn-ghost" href="{p.base}articles.html">{p.e("spa_browse_guides")}</a></div></div>'
         + meter + '</div></section>'
     )
 
@@ -181,28 +180,6 @@ def demo(p: Page) -> str:
             + panel(p) + '</div></section>')
 
 
-def tiles(p: Page, d) -> str:
-    counts, best = {}, {}
-    for x in d["products"]:
-        for cc in cats_of(x):               # a device that also serves shutters counts there too
-            counts[cc] = counts.get(cc, 0) + 1
-        c = x.get("category")               # the tile's picture: a device of that category itself
-        img = x.get("image")
-        if img and (c not in best or (img.get("width") or 0) > (best[c].get("width") or 0)):
-            best[c] = img
-    tax = d["tax"]
-    cards = "".join(
-        f'<a class="tile" href="{p.base}products.html?category={esc(cid)}">'
-        f'<span class="tile-img recess">{pimg(best.get(cid), "(max-width: 760px) 46vw, 280px")}<span class="tile-n">{counts[cid]}</span></span>'
-        f'<span class="tile-t"><b>{esc(t(tax.category_labels[cid], p.lang))}</b><small>{esc(p.count(counts[cid], "product"))}</small></span>'
-        f'<span class="tile-go">{ic("arrow", "flip")}</span></a>'
-        for cid in tax.category_order if counts.get(cid))
-    return ('<section class="sec" id="cats"><div class="wrap">'
-            + ruler(p.s("sec_catalogue"), p.count(len(d["products"]), "product"))
-            + f'<div class="sec-head"><h2 class="h2">{p.e("cat_title")}</h2><p class="lead">{p.e("cat_lead")}</p></div>'
-            + f'<div class="tiles tiles-base">{cards}</div></div></section>')
-
-
 def method(p: Page) -> str:
     steps = "".join(f'<li><span class="step-n">{n:02d}</span><h3 class="h3">{p.s(f"st{n}")}</h3><p>{p.e(f"st{n}d")}</p></li>'
                     for n in range(1, 6))
@@ -234,7 +211,7 @@ def home(lang: str) -> str:
     p, d = Page(lang), data()
     # the film and the brand strip share the first screen exactly, on any screen size
     return ('<div class="first-screen">' + hero(p, d) + strip(p, d) + '</div>' + services(p)
-            + method(p) + demo(p) + tiles(p, d) + faq(p) + contact(p))
+            + method(p) + demo(p) + faq(p) + contact(p))
 
 
 if __name__ == "__main__":

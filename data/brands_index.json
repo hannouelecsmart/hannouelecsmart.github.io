@@ -1,25 +1,18 @@
 [
   {
-    "id": "zennio",
-    "brand": "Zennio",
+    "id": "dahua",
+    "brand": "Dahua",
     "tagline": {
-      "en": "Spanish KNX engineering — design-led control surfaces for smart homes and buildings.",
-      "fr": "Ingénierie KNX espagnole — des surfaces de contrôle design pour maisons et bâtiments intelligents.",
-      "ar": "هندسة KNX إسبانية — أسطح تحكم بتصميم راقٍ للمنازل والمباني الذكية."
+      "en": "Video-centric AIoT solutions for surveillance, intercom and access control.",
+      "fr": "Solutions AIoT centrées sur la vidéo pour la vidéosurveillance, l'interphonie et le contrôle d'accès.",
+      "ar": "حلول AIoT بمحورية الفيديو للمراقبة والـ intercom وأنظمة access control."
     },
-    "logo": "/assets/brands/zennio.svg",
-    "tech_focus": [
-      "KNX"
+    "logo": "/assets/brands/dahua.svg",
+    "protocols": [
+      "LAN",
+      "Wi-Fi"
     ],
-    "category_focus": [
-      "actuators",
-      "shutters",
-      "controls",
-      "system",
-      "dimming"
-    ],
-    "country_of_origin": "Spain",
-    "product_count": 36
+    "country_of_origin": "China"
   },
   {
     "id": "eae-technology",
@@ -30,42 +23,11 @@
       "ar": "أتمتة المباني والتحكم في الإضاءة بمعيار KNX، تصميم وتصنيع تركي."
     },
     "logo": "/assets/brands/eae-technology.svg",
-    "tech_focus": [
+    "protocols": [
       "KNX",
       "LAN"
     ],
-    "category_focus": [
-      "actuators",
-      "shutters",
-      "system",
-      "controls"
-    ],
-    "country_of_origin": "Turkey",
-    "product_count": 19
-  },
-  {
-    "id": "shelly",
-    "brand": "Shelly",
-    "tagline": {
-      "en": "Smart, interoperable devices that retrofit any standard electrical installation.",
-      "fr": "Des appareils intelligents et interopérables qui s'installent sur toute installation électrique standard.",
-      "ar": "أجهزة ذكية مفتوحة المعايير تُركَّب على أي تركيب كهربائي قياسي."
-    },
-    "logo": "/assets/brands/shelly.svg",
-    "tech_focus": [
-      "Bluetooth",
-      "Wi-Fi",
-      "LAN"
-    ],
-    "category_focus": [
-      "smart-relays",
-      "shutters",
-      "actuators",
-      "controls",
-      "dimming"
-    ],
-    "country_of_origin": "Bulgaria",
-    "product_count": 11
+    "country_of_origin": "Turkey"
   },
   {
     "id": "reyee",
@@ -76,15 +38,27 @@
       "ar": "شبكات مُدارة من السحابة للشركات الصغيرة والمتوسطة، من Ruijie."
     },
     "logo": "/assets/brands/reyee.svg",
-    "tech_focus": [
+    "protocols": [
       "LAN",
       "Wi-Fi"
     ],
-    "category_focus": [
-      "networking"
+    "country_of_origin": "China"
+  },
+  {
+    "id": "shelly",
+    "brand": "Shelly",
+    "tagline": {
+      "en": "Smart, interoperable devices that retrofit any standard electrical installation.",
+      "fr": "Des appareils intelligents et interopérables qui s'installent sur toute installation électrique standard.",
+      "ar": "أجهزة ذكية مفتوحة المعايير تُركَّب على أي تركيب كهربائي قياسي."
+    },
+    "logo": "/assets/brands/shelly.svg",
+    "protocols": [
+      "Bluetooth",
+      "Wi-Fi",
+      "LAN"
     ],
-    "country_of_origin": "China",
-    "product_count": 6
+    "country_of_origin": "Bulgaria"
   },
   {
     "id": "sonoff",
@@ -95,35 +69,10 @@
       "ar": "أجهزة ذكية اقتصادية بمعايير مفتوحة لتجديدات المنازل."
     },
     "logo": "/assets/brands/sonoff.svg",
-    "tech_focus": [
+    "protocols": [
       "Zigbee"
     ],
-    "category_focus": [
-      "smart-relays",
-      "dimming",
-      "shutters"
-    ],
-    "country_of_origin": "China",
-    "product_count": 6
-  },
-  {
-    "id": "dahua",
-    "brand": "Dahua",
-    "tagline": {
-      "en": "Video-centric AIoT solutions for surveillance, intercom and access control.",
-      "fr": "Solutions AIoT centrées sur la vidéo pour la vidéosurveillance, l'interphonie et le contrôle d'accès.",
-      "ar": "حلول AIoT بمحورية الفيديو للمراقبة والـ intercom وأنظمة access control."
-    },
-    "logo": "/assets/brands/dahua.svg",
-    "tech_focus": [
-      "LAN",
-      "Wi-Fi"
-    ],
-    "category_focus": [
-      "security"
-    ],
-    "country_of_origin": "China",
-    "product_count": 5
+    "country_of_origin": "China"
   },
   {
     "id": "tuya",
@@ -134,16 +83,26 @@
       "ar": "منصّة AI سحابية عالمية تشغّل المنتجات المتّصلة لآلاف العلامات."
     },
     "logo": "/assets/brands/tuya.svg",
-    "tech_focus": [
+    "protocols": [
       "LAN",
       "Matter",
       "Thread",
       "Zigbee"
     ],
-    "category_focus": [
-      "system"
+    "country_of_origin": "China"
+  },
+  {
+    "id": "zennio",
+    "brand": "Zennio",
+    "tagline": {
+      "en": "Spanish KNX engineering — design-led control surfaces for smart homes and buildings.",
+      "fr": "Ingénierie KNX espagnole — des surfaces de contrôle design pour maisons et bâtiments intelligents.",
+      "ar": "هندسة KNX إسبانية — أسطح تحكم بتصميم راقٍ للمنازل والمباني الذكية."
+    },
+    "logo": "/assets/brands/zennio.svg",
+    "protocols": [
+      "KNX"
     ],
-    "country_of_origin": "China",
-    "product_count": 1
+    "country_of_origin": "Spain"
   }
 ]

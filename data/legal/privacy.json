@@ -10,14 +10,14 @@
         "h2": "What is collected"
       },
       {
-        "p": "Nothing you type in the list or the planner is sent to us, unless you choose to send it on WhatsApp. There are no forms, accounts or analytics."
+        "p": "Nothing you type in the planner is sent to us, unless you choose to send it on WhatsApp. There are no forms, accounts or analytics."
       },
       {
         "h2": "What stays in your browser"
       },
       {
         "ul": [
-          "Your device list and your language choice, until you clear them.",
+          "Your language choice, until you clear it.",
           "The planner answers: they disappear when you close the window."
         ]
       },
@@ -45,14 +45,14 @@
         "h2": "Ce qui est collecté"
       },
       {
-        "p": "Rien de ce que vous saisissez dans la liste ou le planificateur ne nous est envoyé, sauf si vous choisissez de l'envoyer sur WhatsApp. Il n'y a ni formulaire, ni compte, ni mesure d'audience."
+        "p": "Rien de ce que vous saisissez dans le planificateur ne nous est envoyé, sauf si vous choisissez de l'envoyer sur WhatsApp. Il n'y a ni formulaire, ni compte, ni mesure d'audience."
       },
       {
         "h2": "Ce qui reste dans votre navigateur"
       },
       {
         "ul": [
-          "Votre liste d'appareils et votre langue, jusqu'à ce que vous les effaciez.",
+          "Votre choix de langue, jusqu'à ce que vous l'effaciez.",
           "Les réponses du planificateur : elles disparaissent à la fermeture."
         ]
       },
@@ -80,14 +80,14 @@
         "h2": "ما الذي يُجمع"
       },
       {
-        "p": "لا يُرسل إلينا شيء مما تكتبه في القائمة أو المخطِّط، إلا إذا اخترت إرساله عبر واتساب. لا نماذج ولا حسابات ولا أدوات قياس."
+        "p": "لا يُرسل إلينا شيء مما تكتبه في المخطِّط، إلا إذا اخترت إرساله عبر واتساب. لا نماذج ولا حسابات ولا أدوات قياس."
       },
       {
         "h2": "ما يبقى في متصفحك"
       },
       {
         "ul": [
-          "قائمة أجهزتك واختيار اللغة، إلى أن تمسحهما.",
+          "اختيار اللغة، إلى أن تمسحه.",
           "إجابات المخطِّط: تختفي عند إغلاق النافذة."
         ]
       },

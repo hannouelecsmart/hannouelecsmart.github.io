@@ -1,9 +1,8 @@
 /*
  * se.js — behaviour for the static header and footer (scripts/build_layout.py writes their HTML).
  *
- * The quote button and the "find a solution" buttons need nothing here: they carry
- * data-trigger="cart-open" / "find-solution", which the page's cart and wizard handlers
- * already catch, and cart.js paints the [data-cart-badge] count.
+ * The "find a solution" buttons need nothing here: they carry data-trigger="find-solution",
+ * which the page's wizard handler already catches.
  */
 (function () {
   'use strict';
@@ -185,33 +184,13 @@
     }
   }
 
-  /* ---------- "Add to quote" buttons on cards: show which products are already in the request ---------- */
-  function paintAdds() {
-    if (!window.Cart || !window.Cart.getItems) return;
-    var inCart = {};
-    window.Cart.getItems().forEach(function (it) { inCart[it.id] = 1; });
-    document.querySelectorAll('.btn-add[data-product-id]').forEach(function (b) {
-      var on = !!inCart[b.getAttribute('data-product-id')];
-      if (b.classList.contains('is-added') === on) return;
-      b.classList.toggle('is-added', on);
-      if (!b._label) b._label = b.innerHTML;
-      b.innerHTML = on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>' +
-        b.getAttribute('data-added') + '</span>' : b._label;
-    });
-  }
-  if (document.querySelector('.btn-add[data-product-id]')) {
-    document.addEventListener('cart:change', paintAdds);
-    window.addEventListener('pageshow', paintAdds); // back button: the cart may have changed elsewhere
-    (function wait(n) { if (window.Cart) paintAdds(); else if (n) setTimeout(function () { wait(n - 1); }, 100); })(50);
-  }
-
-  // A visitor who chose French or Arabic and opens an English catalog, brand or project
+  // A visitor who chose French or Arabic and opens an English brand or project
   // address (a shared link, a search result) lands on the same page in their language.
   // The homepage (/) stays English on purpose, so the language can always be changed there.
   (function () {
     var path = location.pathname || '/';
-    var localized = /^\/(?:products|product|brands|brand|project|previous-work)\.html$/.test(path) ||
-      /^\/(?:products|brands|projects)\/[^/]+\.html$/.test(path);
+    var localized = /^\/(?:brands|brand|project|previous-work)\.html$/.test(path) ||
+      /^\/(?:brands|projects)\/[^/]+\.html$/.test(path);
     if (!localized) return;
     var saved = null;
     try { saved = localStorage.getItem('site_lang'); } catch (err) { /* private mode */ }
@@ -227,16 +206,16 @@
     }
   })();
 
-  // Legacy query-string pages (product.html, brand.html, project.html ?id=…): the page now lives at its own address
+  // Legacy query-string pages (brand.html, project.html ?id=…): the page now lives at its own address
   (function () {
-    var m = location.pathname.match(/^(.*\/)(product|brand|project)\.html$/);
+    var m = location.pathname.match(/^(.*\/)(brand|project)\.html$/);
     var id = new URLSearchParams(location.search).get('id');
     if (m && id && /^[\w-]+$/.test(id)) location.replace(m[1] + m[2] + 's/' + id + '.html');
   })();
 
   // Language links are plain links to the page in that language; remember the choice
   // (key site_lang), so the next English address opens in it. The query string
-  // (catalog filters, ?id= on the old product.html links) goes along to the other language.
+  // (article filters, ?id= on the old links) goes along to the other language.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.lang a[hreflang]');
     if (!a) return;

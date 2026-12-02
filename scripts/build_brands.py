@@ -3,17 +3,13 @@
 Build the brand catalog end-to-end:
 
   1. Read every data/brands/*.json.
-  2. Filter data/products_index.json by each brand's `brand` value to know which
-     products belong to which brand.
-  3. Write data/brands_index.json (lean listing index with product_count per brand).
-  4. Generate static SEO HTML pages in brands/, fr/brands/, ar/brands/ with full
-     meta tags, hreflang, og:locale, Brand + BreadcrumbList + ItemList JSON-LD,
+  2. Write data/brands_index.json (lean listing index, sorted by name).
+  3. Generate static SEO HTML pages in brands/, fr/brands/, ar/brands/ with full
+     meta tags, hreflang, og:locale, Brand + BreadcrumbList JSON-LD
      (the page body itself is written by build_brand_pages.py, via build_layout.py).
-  5. Inject ItemList JSON-LD into the root brands.html (EN/FR/AR) for catalog
-     rich results — listing all brands as entry points.
-  6. Write the authoritative sitemap.xml via _lib.write_sitemap().
-
-Mirrors build_products.py's architecture exactly.
+  4. Inject ItemList JSON-LD into the root brands.html (EN/FR/AR) — listing all
+     brands as entry points.
+  5. Write the authoritative sitemap.xml via _lib.write_sitemap().
 
 Usage:
     python scripts/build_brands.py
@@ -32,35 +28,14 @@ from _lib import HOST, LANGS, OG_LOCALES, ROOT, t, make_meta_description, write_
 
 BRANDS_DIR = ROOT / "data" / "brands"
 BRANDS_INDEX_PATH = ROOT / "data" / "brands_index.json"
-PRODUCTS_INDEX_PATH = ROOT / "data" / "products_index.json"
 LIST_TEMPLATE_PATH = ROOT / "brands.html"
 DETAIL_TEMPLATE_PATH = ROOT / "brand.html"
 
 
 # ---------------- Index build ----------------
 
-def derive_chips(brand_products):
-    """Return (technologies, categories) — both sorted by frequency desc.
-    The brands page shows these (protocols and categories per brand)."""
-    # "categories" are taxonomy category ids (data/taxonomy.json), read from
-    # the `category` field build_products.py derives for every index entry.
-    taxonomy = _lib.load_taxonomy()
-    tech_count, cat_count = {}, {}
-    for p in brand_products:
-        for tech in (p.get("technology") or []):
-            if tech:
-                tech_count[tech] = tech_count.get(tech, 0) + 1
-        # every category the product is listed under (its own, then its also_types')
-        for cat in p.get("categories") or [p.get("category") or taxonomy.category_of(p.get("product_type", ""))]:
-            if cat:
-                cat_count[cat] = cat_count.get(cat, 0) + 1
-    techs = sorted(tech_count.keys(), key=lambda k: (-tech_count[k], k))
-    cats  = sorted(cat_count.keys(), key=lambda k: (-cat_count[k], k))
-    return techs, cats
-
-
-def build_index(products_index):
-    """Read every brand JSON, count its products, write lean index."""
+def build_index():
+    """Read every brand JSON, write the lean index (sorted by name)."""
     BRANDS_DIR.mkdir(parents=True, exist_ok=True)
     brand_files = sorted(glob.glob(str(BRANDS_DIR / "*.json")))
     brands = []
@@ -75,25 +50,20 @@ def build_index(products_index):
             continue
 
         brand_name = data.get("brand", "")
-        brand_products = [p for p in products_index if p.get("brand") == brand_name]
-        techs, cats = derive_chips(brand_products)
-
         index_entry = {
             "id": data.get("id"),
             "brand": brand_name,
             "tagline": data.get("tagline", {}),
             "logo": data.get("logo"),
-            "tech_focus": techs,
-            "category_focus": cats,
+            "protocols": data.get("protocols") or [],
             "country_of_origin": data.get("country_of_origin"),
-            "product_count": len(brand_products),
         }
         brands.append(index_entry)
         full_brands.append(data)
-        print(f"  Indexed {data.get('id')} ({brand_name}, {len(brand_products)} products).")
+        print(f"  Indexed {data.get('id')} ({brand_name}).")
 
-    # Sort by product_count desc — biggest brands first on the index page.
-    brands.sort(key=lambda b: -b["product_count"])
+    brands.sort(key=lambda b: b["brand"].lower())
+    full_brands.sort(key=lambda b: b.get("brand", "").lower())
 
     with open(BRANDS_INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump(brands, f, indent=2, ensure_ascii=False)
@@ -104,8 +74,8 @@ def build_index(products_index):
 
 # ---------------- JSON-LD ----------------
 
-def build_brand_jsonld(brand, brand_products, lang):
-    """Brand schema + BreadcrumbList + ItemList of this brand's products."""
+def build_brand_jsonld(brand, lang):
+    """Brand schema + BreadcrumbList."""
     bid = brand.get("id", "")
     brand_name = brand.get("brand", "")
     tagline = t(brand.get("tagline"), lang)
@@ -141,32 +111,15 @@ def build_brand_jsonld(brand, brand_products, lang):
         ],
     }
 
-    item_list = {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": f"{brand_name} products",
-        "numberOfItems": len(brand_products),
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": i,
-                "url": f"{HOST}{prefix}/products/{p.get('id', '')}.html",
-                "name": t(p.get("title"), lang),
-            }
-            for i, p in enumerate(brand_products, 1)
-        ],
-    }
-
     return (
         json.dumps(brand_ld, ensure_ascii=False),
         json.dumps(breadcrumb, ensure_ascii=False),
-        json.dumps(item_list, ensure_ascii=False),
     )
 
 
 # ---------------- Per-brand HTML generation ----------------
 
-def generate_brand_html(template_html, brand, brand_products, lang):
+def generate_brand_html(template_html, brand, lang):
     bid = brand.get("id", "")
     brand_name = brand.get("brand", "")
     tagline = t(brand.get("tagline"), lang)
@@ -242,11 +195,10 @@ def generate_brand_html(template_html, brand, brand_products, lang):
     out = re.sub(r'<meta\s+name="twitter:image"[^>]*>',
                  f'<meta name="twitter:image" content="{og_image}" id="meta-twitter-image" />', out, count=1)
 
-    # JSON-LD: Brand + BreadcrumbList + ItemList of this brand's products
-    brand_json, bc_json, il_json = build_brand_jsonld(brand, brand_products, lang)
+    # JSON-LD: Brand + BreadcrumbList
+    brand_json, bc_json = build_brand_jsonld(brand, lang)
     brand_script = f'<script type="application/ld+json" id="brand-jsonld">{brand_json}</script>'
     bc_script = f'<script type="application/ld+json" id="breadcrumb-jsonld">{bc_json}</script>'
-    il_script = f'<script type="application/ld+json" id="brand-itemlist-jsonld">{il_json}</script>'
 
     og_locale = OG_LOCALES[lang]
     alt_locales = "".join(
@@ -256,7 +208,7 @@ def generate_brand_html(template_html, brand, brand_products, lang):
     locale_tags = f'<meta property="og:locale" content="{og_locale}" />{alt_locales}'
 
     # The page body is written at build time (build_brand_pages.py), so no data is embedded for a script.
-    inject = f"  {locale_tags}\n  {brand_script}\n  {bc_script}\n  {il_script}\n  </head>"
+    inject = f"  {locale_tags}\n  {brand_script}\n  {bc_script}\n  </head>"
     out = out.replace("</head>", inject, 1)
 
     # <noscript> fallback — H1 + tagline
@@ -269,7 +221,7 @@ def generate_brand_html(template_html, brand, brand_products, lang):
     return out
 
 
-def generate_all_brand_pages(brands, products_index):
+def generate_all_brand_pages(brands):
     if not DETAIL_TEMPLATE_PATH.exists():
         print(f"ERROR: template {DETAIL_TEMPLATE_PATH} not found.")
         return
@@ -277,13 +229,11 @@ def generate_all_brand_pages(brands, products_index):
 
     for brand in brands:
         bid = brand.get("id")
-        brand_name = brand.get("brand", "")
-        brand_products = [p for p in products_index if p.get("brand") == brand_name]
         for lang in LANGS:
             out_dir = ROOT / "brands" if lang == "en" else ROOT / lang / "brands"
             out_dir.mkdir(parents=True, exist_ok=True)
             out_path = out_dir / f"{bid}.html"
-            page_html = generate_brand_html(template_html, brand, brand_products, lang)
+            page_html = generate_brand_html(template_html, brand, lang)
             out_path.write_text(page_html, encoding="utf-8")
             print(f"  OK {out_path.relative_to(ROOT)}")
 
@@ -337,32 +287,19 @@ def main():
     print("=== Building Brand Catalog ===\n")
     validate.ensure()
 
-    # Load products index — required to count products per brand and to filter
-    # them onto each brand's detail page.
-    if not PRODUCTS_INDEX_PATH.exists():
-        print(f"ERROR: {PRODUCTS_INDEX_PATH} not found. Run build_products.py first.")
-        return
-    try:
-        products_index = json.loads(PRODUCTS_INDEX_PATH.read_text(encoding="utf-8"))
-    except Exception as e:
-        print(f"ERROR: couldn't load products_index.json: {e}")
-        return
-
-    brands = build_index(products_index)
+    brands = build_index()
     if not brands:
         print("No brands found. Nothing to generate.")
         return
 
     print(f"\n[2/3] Generating static HTML pages for {len(brands)} brands × {len(LANGS)} languages...")
-    generate_all_brand_pages(brands, products_index)
+    generate_all_brand_pages(brands)
 
     print(f"\n[3/3] Injecting ItemList JSON-LD into brands.html...")
-    # Sort by product_count desc (same as index) for stable ItemList ordering.
-    brands_sorted = sorted(brands, key=lambda b: -sum(1 for p in products_index if p.get("brand") == b.get("brand", "")))
-    inject_brands_page_itemlist(brands_sorted)
+    inject_brands_page_itemlist(brands)
 
     write_sitemap()
-    print("\nOK Wrote sitemap.xml (complete — static + products + projects + brands).")
+    print("\nOK Wrote sitemap.xml (complete — static + projects + brands).")
 
     print("\n=== Brand build complete. ===")
 

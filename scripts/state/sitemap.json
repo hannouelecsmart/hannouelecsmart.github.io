@@ -56,7 +56,7 @@
   "lastmod": "2026-12-02"
  },
  "page:previous-work.html": {
-  "hash": "b805879051996205",
+  "hash": "94c20d76c62ec8a4",
   "lastmod": "2026-12-02"
  },
  "page:privacy.html": {
@@ -73,6 +73,10 @@
  },
  "project:knx-smart-home-abu-dhabi": {
   "hash": "2b398c9df0daa7c0",
+  "lastmod": "2026-12-02"
+ },
+ "project:wifi-access-points-abu-dhabi": {
+  "hash": "9b55ee7b493ebd47",
   "lastmod": "2026-12-02"
  },
  "protocol:bluetooth": {

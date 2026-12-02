@@ -20,5 +20,25 @@
     },
     "cover": "/assets/projects/knx-smart-home-abu-dhabi/cover.webp",
     "media_count": 5
+  },
+  {
+    "id": "wifi-access-points-abu-dhabi",
+    "date": "2026-10-19",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Network & Wi-Fi"
+    ],
+    "title": {
+      "en": "Whole-Property Wi-Fi with Seven Access Points",
+      "fr": "Wi-Fi sur toute la propriété avec sept points d'accès",
+      "ar": "تغطية Wi-Fi للمكان كله بسبعة Access Points"
+    },
+    "short_description": {
+      "en": "Seven ceiling access points forming one Wi-Fi network with seamless roaming.",
+      "fr": "Sept points d'accès au plafond formant un seul réseau Wi-Fi, sans coupure en se déplaçant.",
+      "ar": "سبع نقاط وصول سقفية تشكّل شبكة Wi-Fi واحدة مع تنقّل سلس بدون انقطاع."
+    },
+    "cover": "/assets/projects/wifi-access-points-abu-dhabi/cover.webp",
+    "media_count": 5
   }
 ]

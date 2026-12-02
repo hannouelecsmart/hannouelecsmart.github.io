@@ -1,0 +1,79 @@
+{
+  "id": "wifi-access-points-abu-dhabi",
+  "date": "2026-10-19",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Network & Wi-Fi"],
+
+  "title": {
+    "en": "Whole-Property Wi-Fi with Seven Access Points",
+    "fr": "Wi-Fi sur toute la propriété avec sept points d'accès",
+    "ar": "تغطية Wi-Fi للمكان كله بسبعة Access Points"
+  },
+
+  "short_description": {
+    "en": "Seven ceiling access points forming one Wi-Fi network with seamless roaming.",
+    "fr": "Sept points d'accès au plafond formant un seul réseau Wi-Fi, sans coupure en se déplaçant.",
+    "ar": "سبع نقاط وصول سقفية تشكّل شبكة Wi-Fi واحدة مع تنقّل سلس بدون انقطاع."
+  },
+
+  "description": {
+    "en": "The goal was simple: strong Wi-Fi everywhere on the property, with no dead corners and no switching between networks. Seven ceiling access points now share a single network name, so phones and laptops move from room to room without dropping the connection. Every access point was set up and tested on the bench before mounting, then joined into one centrally managed network. The result is even coverage across the whole place and a network that can grow by adding another access point.",
+    "fr": "L'objectif était simple : un Wi-Fi solide partout dans la propriété, sans zone morte et sans passer d'un réseau à l'autre. Sept points d'accès au plafond partagent désormais un seul nom de réseau, si bien que téléphones et ordinateurs passent d'une pièce à l'autre sans perdre la connexion. Chaque point d'accès a été configuré et testé sur table avant la pose, puis intégré à un réseau unique géré de façon centralisée. Résultat : une couverture homogène dans tout le lieu, et un réseau qui peut s'agrandir en ajoutant un point d'accès.",
+    "ar": "كان الهدف بسيطاً: Wi-Fi قوي في كل أنحاء المكان، بلا زوايا ميتة وبلا تنقّل يدوي بين الشبكات. تتشارك الآن سبع نقاط وصول سقفية اسم شبكة واحداً، فتنتقل الهواتف والحواسيب من غرفة إلى أخرى دون أن ينقطع الاتصال. وقد ضُبطت كل نقطة وصول واختُبرت على الطاولة قبل تثبيتها، ثم ضُمّت إلى شبكة واحدة تُدار مركزياً. والنتيجة تغطية متساوية في المكان كله، وشبكة يمكن توسيعها بإضافة نقطة وصول أخرى."
+  },
+
+  "cover": "/assets/projects/wifi-access-points-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/wifi-access-points-abu-dhabi.mp4",
+      "poster": "/assets/reels/wifi-access-points-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DeqxW37MSOl/",
+      "alt": {
+        "en": "Short video of the seven access points being set up as one Wi-Fi network",
+        "fr": "Courte vidéo de la configuration des sept points d'accès en un seul réseau Wi-Fi",
+        "ar": "فيديو قصير لضبط نقاط الوصول السبع كشبكة Wi-Fi واحدة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/wifi-access-points-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "Seven ceiling access points laid out for setup before mounting",
+        "fr": "Sept points d'accès de plafond disposés pour la configuration avant la pose",
+        "ar": "سبع نقاط وصول سقفية مصفوفة للضبط قبل التثبيت"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/wifi-access-points-abu-dhabi/access-points.webp",
+      "alt": {
+        "en": "Access points powered on and joining the network",
+        "fr": "Points d'accès allumés en train de rejoindre le réseau",
+        "ar": "نقاط الوصول مشغّلة وهي تنضم إلى الشبكة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/wifi-access-points-abu-dhabi/poe-switch.webp",
+      "alt": {
+        "en": "The switch that powers and connects the access points",
+        "fr": "Le switch qui alimente et relie les points d'accès",
+        "ar": "الـ switch الذي يغذّي نقاط الوصول ويربطها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/wifi-access-points-abu-dhabi/ready-to-mount.webp",
+      "alt": {
+        "en": "Configured access points ready to be mounted on the ceiling",
+        "fr": "Points d'accès configurés, prêts à être fixés au plafond",
+        "ar": "نقاط وصول مضبوطة وجاهزة للتثبيت في السقف"
+      }
+    }
+  ],
+
+  "extra_brands": ["Ruijie", "Reyee"],
+  "extra_protocols": ["Wi-Fi"]
+}

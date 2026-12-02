@@ -71,7 +71,9 @@ def hero(p: Page, d) -> str:
         f'<h1 class="display">{p.s("hero_title")}</h1>'
         f'<p class="lead">{p.e("spa_tagline")}</p>'
         '<div class="actions">' + wizard_btn(p)
-        + f'<a class="btn btn-ghost" href="{p.base}articles.html">{p.e("spa_browse_guides")}</a></div></div>'
+        + (f'<a class="btn btn-ghost" href="{p.base}previous-work.html">{p.e("nav_projects")}</a>' if d["projects"]
+           else f'<a class="btn btn-ghost" href="{p.base}articles.html">{p.e("spa_browse_guides")}</a>')
+        + '</div></div>'
         + meter + '</div></section>'
     )
 

@@ -2,7 +2,7 @@
 
 NAME = "HannouElecSmart"
 HOST = "https://hannouelecsmart.com"   # live on GitHub Pages (CNAME) since 2026-11-29; also in the root *.html heads
-DRAFT = True                           # True: every page is noindex and robots.txt blocks crawlers. See docs/LAUNCH.md
+DRAFT = False                          # launched 2026-12-02. True: every page is noindex and robots.txt blocks crawlers. See docs/LAUNCH.md
 
 PLANNER = True                        # neutral guide + planner (nothing sold here); change it with scripts/set_mode.py, not by hand
 

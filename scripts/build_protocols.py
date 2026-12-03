@@ -48,7 +48,7 @@ def jsonld(pr: dict, lang: str, canonical: str, desc: str) -> list:
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "HannouElecSmart", "item": f"{HOST}{prefix}/"},
+            {"@type": "ListItem", "position": 1, "name": "hannouelecsmart", "item": f"{HOST}{prefix}/"},
             {"@type": "ListItem", "position": 2, "name": {"en": "Protocols", "fr": "Protocoles", "ar": "البروتوكولات"}[lang],
              "item": f"{HOST}{prefix}/protocols.html"},
             {"@type": "ListItem", "position": 3, "name": name, "item": canonical},
@@ -97,9 +97,9 @@ def page_html(template: str, pr: dict, lang: str) -> str:
         f'\n  <meta property="og:locale:alternate" content="{OG_LOCALES[l]}" />' for l in LANGS if l != lang)
     out = out.replace("</head>", f"  {locales}{ld}\n  </head>", 1)
     out = out.replace(
-        '<p>HannouElecSmart - Smart Home Solutions</p>',
+        '<p>hannouelecsmart - Smart Home Solutions</p>',
         f'<h1>{html_module.escape(pr["name"])}</h1>\n      <p>{html_module.escape(t(pr.get("tagline"), lang))}</p>\n'
-        '      <p>HannouElecSmart - Smart Home Solutions</p>', 1)
+        '      <p>hannouelecsmart - Smart Home Solutions</p>', 1)
     return out
 
 

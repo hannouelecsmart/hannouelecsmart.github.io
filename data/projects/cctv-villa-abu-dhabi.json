@@ -1,0 +1,83 @@
+{
+  "id": "cctv-villa-abu-dhabi",
+  "date": "2026-10-19",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Security & Surveillance", "Network & Wi-Fi"],
+
+  "title": {
+    "en": "Villa CCTV with Face Recognition and Number-Plate Reading",
+    "fr": "Vidéosurveillance de villa avec reconnaissance faciale et lecture des plaques",
+    "ar": "مراقبة فيلا بالكاميرات مع التعرف على الوجوه وقراءة لوحات السيارات"
+  },
+
+  "seo_title": {
+    "fr": "Vidéosurveillance de villa et reconnaissance faciale"
+  },
+
+  "short_description": {
+    "en": "Hidden cabling, one tidy network cabinet and smart video analytics for a villa.",
+    "fr": "Câblage invisible, une baie réseau bien rangée et une analyse vidéo intelligente pour une villa.",
+    "ar": "تمديدات مخفية وخزانة شبكة واحدة مرتبة وتحليل فيديو ذكي لفيلا."
+  },
+
+  "description": {
+    "en": "This villa gained a camera system planned from the very first stage of the build, not added afterwards. Every cable runs hidden inside the walls to one organised network cabinet, so no wire shows on the façade or in the rooms. The video recorder was set up for face recognition, for reading and logging the number plates of cars at the gate, and for smart motion analysis that ignores shadows and swaying trees, which cuts false alarms. The household can watch every camera live from a phone and find any moment in the recordings within seconds.",
+    "fr": "Cette villa a reçu un système de caméras prévu dès les premières étapes du chantier, et non ajouté après coup. Chaque câble passe dans les murs jusqu'à une seule baie réseau bien organisée : aucun fil n'apparaît sur la façade ni dans les pièces. L'enregistreur vidéo a été configuré pour la reconnaissance faciale, pour lire et enregistrer les plaques des voitures au portail, et pour une analyse intelligente des mouvements qui ignore les ombres et les arbres agités par le vent, ce qui réduit les fausses alertes. La famille peut suivre chaque caméra en direct depuis un téléphone et retrouver n'importe quel moment dans les enregistrements en quelques secondes.",
+    "ar": "حصلت هذه الفيلا على منظومة كاميرات خُطّط لها منذ المراحل الأولى للبناء، لا مضافة بعد انتهائه. تمرّ كل الكابلات مخفية داخل الجدران حتى خزانة شبكة واحدة منظمة، فلا يظهر أي سلك على الواجهة ولا داخل الغرف. وضُبط جهاز التسجيل (NVR) للتعرف على الوجوه، ولقراءة لوحات السيارات عند البوابة وتسجيلها، ولتحليل ذكي للحركة يتجاهل الظلال وتمايل الأشجار، فتقلّ الإنذارات الكاذبة. وتستطيع العائلة متابعة كل كاميرا مباشرة من الهاتف، والوصول إلى أي لحظة في التسجيلات خلال ثوانٍ."
+  },
+
+  "cover": "/assets/projects/cctv-villa-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/cctv-villa-abu-dhabi.mp4",
+      "poster": "/assets/reels/cctv-villa-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/Der2RQssksV/",
+      "alt": {
+        "en": "Short video of the camera cabling, the network cabinet and the recorder set-up in the villa",
+        "fr": "Courte vidéo du câblage des caméras, de la baie réseau et de la configuration de l'enregistreur dans la villa",
+        "ar": "فيديو قصير لتمديدات الكاميرات وخزانة الشبكة وإعداد جهاز التسجيل في الفيلا"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/cctv-villa-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "Network cabinet with the camera cables terminated and labelled",
+        "fr": "Baie réseau avec les câbles des caméras raccordés et étiquetés",
+        "ar": "خزانة الشبكة مع كابلات الكاميرات موصولة ومرقّمة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/cctv-villa-abu-dhabi/cable-bundle.webp",
+      "alt": {
+        "en": "Bundle of camera cables arriving at the cabinet through the wall",
+        "fr": "Faisceau de câbles de caméras arrivant à la baie à travers le mur",
+        "ar": "حزمة كابلات الكاميرات تصل إلى الخزانة عبر الجدار"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/cctv-villa-abu-dhabi/recorder-wall.webp",
+      "alt": {
+        "en": "Recorder and network device mounted by the wall box during the set-up",
+        "fr": "Enregistreur et équipement réseau fixés près du boîtier mural pendant la configuration",
+        "ar": "جهاز التسجيل وجهاز الشبكة مثبتان بجانب العلبة الجدارية أثناء الإعداد"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/cctv-villa-abu-dhabi/termination-box.webp",
+      "alt": {
+        "en": "Wall box where the cables from the cameras meet",
+        "fr": "Boîtier mural où se rejoignent les câbles des caméras",
+        "ar": "العلبة الجدارية التي تلتقي فيها كابلات الكاميرات"
+      }
+    }
+  ],
+
+  "extra_brands": ["Hikvision"],
+  "extra_protocols": ["LAN"]
+}

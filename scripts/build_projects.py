@@ -167,7 +167,7 @@ def build_json_ld(project, lang):
         "url": canonical,
         "author": {
             "@type": "Organization",
-            "name": "HannouElecSmart",
+            "name": "hannouelecsmart",
             "url": HOST
         }
     }
@@ -190,7 +190,7 @@ def build_json_ld(project, lang):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "HannouElecSmart", "item": home_url},
+            {"@type": "ListItem", "position": 1, "name": "hannouelecsmart", "item": home_url},
             {"@type": "ListItem", "position": 2, "name": prev_work_label, "item": pw_url},
             {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
         ],
@@ -293,8 +293,8 @@ def generate_project_html(template_html, project, lang):
     safe_h1 = html_module.escape(title)
     safe_lead = html_module.escape(t(project.get("short_description"), lang))
     out = out.replace(
-        '<p>HannouElecSmart - Smart Home Solutions</p>',
-        f'<h1>{safe_h1}</h1>\n      <p>{safe_lead}</p>\n      <p>HannouElecSmart - Smart Home Solutions</p>',
+        '<p>hannouelecsmart - Smart Home Solutions</p>',
+        f'<h1>{safe_h1}</h1>\n      <p>{safe_lead}</p>\n      <p>hannouelecsmart - Smart Home Solutions</p>',
         1
     )
 

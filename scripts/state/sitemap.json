@@ -40,36 +40,48 @@
   "lastmod": "2026-12-02"
  },
  "page:after-sales.html": {
-  "hash": "e7918770413e9690",
+  "hash": "6d7f54bdee4c2325",
   "lastmod": "2026-12-02"
  },
  "page:articles.html": {
-  "hash": "124d706ded99955b",
+  "hash": "c5157ddcaea3380a",
   "lastmod": "2026-12-02"
  },
  "page:brands.html": {
-  "hash": "b3df8bc4da19afe8",
+  "hash": "0ca41f279bcd84e5",
   "lastmod": "2026-12-02"
  },
  "page:index.html": {
-  "hash": "6055b6328de2bf3c",
+  "hash": "544d609534a778e8",
   "lastmod": "2026-12-02"
  },
  "page:previous-work.html": {
-  "hash": "94c20d76c62ec8a4",
-  "lastmod": "2026-12-02"
+  "hash": "a3cefa0cbae57bb9",
+  "lastmod": "2026-12-03"
  },
  "page:privacy.html": {
-  "hash": "9c6841855ddf6cff",
+  "hash": "46d5cf29e960e524",
   "lastmod": "2026-12-02"
  },
  "page:protocols.html": {
-  "hash": "97ad66bef67258d6",
+  "hash": "31f160f812014804",
   "lastmod": "2026-12-02"
  },
  "page:terms.html": {
-  "hash": "81c8717f6f2a08a7",
+  "hash": "03e3eacf4502eb91",
   "lastmod": "2026-12-02"
+ },
+ "project:cctv-villa-abu-dhabi": {
+  "hash": "a7de9172231990b3",
+  "lastmod": "2026-12-03"
+ },
+ "project:electrical-panel-abu-dhabi": {
+  "hash": "cf54b1bbf66dea54",
+  "lastmod": "2026-12-03"
+ },
+ "project:home-assistant-villa-abu-dhabi": {
+  "hash": "2649e596c51c357b",
+  "lastmod": "2026-12-03"
  },
  "project:knx-smart-home-abu-dhabi": {
   "hash": "2b398c9df0daa7c0",

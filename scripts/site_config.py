@@ -1,6 +1,6 @@
 """Everything about the owner of this site, in one place. Run scripts/build_all.py after a change."""
 
-NAME = "HannouElecSmart"
+NAME = "hannouelecsmart"
 HOST = "https://hannouelecsmart.com"   # live on GitHub Pages (CNAME) since 2026-11-29; also in the root *.html heads
 DRAFT = False                          # launched 2026-12-02. True: every page is noindex and robots.txt blocks crawlers. See docs/LAUNCH.md
 

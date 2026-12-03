@@ -132,10 +132,10 @@ def knx_wires() -> str:
 
 
 def logo(lang: str, s: dict, label: bool) -> str:
-    aria = f' aria-label="{esc(s.get("logo_alt_link", "HannouElecSmart"))}"' if label else ""
+    aria = f' aria-label="{esc(s.get("logo_alt_link", "hannouelecsmart"))}"' if label else ""
     return (f'<a class="logo" href="{base(lang)}"{aria}>'
             '<img class="logo-mark" src="/assets/logo-mark.webp" alt="" width="40" height="40">'
-            '<img class="logo-type" src="/assets/logo-word.webp" alt="HannouElecSmart" width="760" height="80"></a>')
+            '<img class="logo-type" src="/assets/logo-word.webp" alt="hannouelecsmart" width="760" height="80"></a>')
 
 
 def lang_switch(lang: str, suffix: str) -> str:

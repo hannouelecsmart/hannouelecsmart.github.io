@@ -1,0 +1,56 @@
+{
+  "id": "home-assistant-villa-abu-dhabi",
+  "date": "2026-07-17",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Smart Home Automation"],
+
+  "title": {
+    "en": "One App for a Villa's KNX, Zigbee and Wi-Fi Devices",
+    "fr": "Une seule application pour les appareils KNX, Zigbee et Wi-Fi d'une villa",
+    "ar": "تطبيق واحد لأجهزة KNX وZigbee وWi-Fi في فيلا"
+  },
+
+  "seo_title": {
+    "fr": "Une application pour KNX, Zigbee et Wi-Fi d'une villa"
+  },
+
+  "short_description": {
+    "en": "Home Assistant brings wired and wireless systems together on one local dashboard.",
+    "fr": "Home Assistant réunit les systèmes filaires et sans fil sur un seul tableau de bord local.",
+    "ar": "Home Assistant يجمع الأنظمة السلكية واللاسلكية في لوحة تحكم محلية واحدة."
+  },
+
+  "description": {
+    "en": "This villa mixes several systems: a wired KNX and TIS installation for lighting and the main circuits, Zigbee sensors that react instantly, and Tuya and Wi-Fi devices added over time. Instead of one app per system, everything was brought together on Home Assistant, a platform that runs inside the home itself. The family now controls the lights, air conditioning and sensors of the whole villa from one screen, and because the control stays local, it keeps working even when the internet is down.",
+    "fr": "Cette villa associe plusieurs systèmes : une installation filaire KNX et TIS pour l'éclairage et les circuits principaux, des capteurs Zigbee qui réagissent instantanément, et des appareils Tuya et Wi-Fi ajoutés au fil du temps. Au lieu d'une application par système, tout a été réuni sur Home Assistant, une plateforme qui fonctionne à l'intérieur même de la maison. La famille pilote désormais l'éclairage, la climatisation et les capteurs de toute la villa depuis un seul écran, et comme le contrôle reste local, il continue de fonctionner même sans internet.",
+    "ar": "تجمع هذه الفيلا عدة أنظمة: تمديدات سلكية بنظامَي KNX وTIS للإضاءة والدوائر الرئيسية، ومستشعرات Zigbee تستجيب فوراً، وأجهزة Tuya وWi-Fi أُضيفت مع الوقت. وبدلاً من تطبيق لكل نظام، جُمع كل شيء في Home Assistant، وهي منصة تعمل داخل المنزل نفسه. صارت العائلة تتحكم في إضاءة الفيلا كلها وتكييفها ومستشعراتها من شاشة واحدة، ولأن التحكم محلي فهو يستمر في العمل حتى عند انقطاع الإنترنت."
+  },
+
+  "cover": "/assets/projects/home-assistant-villa-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/home-assistant-villa-abu-dhabi.mp4",
+      "poster": "/assets/reels/home-assistant-villa-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/Da5oybFShMh/",
+      "alt": {
+        "en": "Short video of the Home Assistant dashboard that controls the whole villa",
+        "fr": "Courte vidéo du tableau de bord Home Assistant qui pilote toute la villa",
+        "ar": "فيديو قصير للوحة تحكم Home Assistant التي تدير الفيلا كلها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/home-assistant-villa-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "Ceiling speaker and a small home server prepared for the set-up",
+        "fr": "Haut-parleur de plafond et petit serveur domestique préparés pour la mise en service",
+        "ar": "سماعة سقفية وخادم منزلي صغير جاهزان للإعداد"
+      }
+    }
+  ],
+
+  "extra_brands": ["Home Assistant", "TIS", "Tuya"],
+  "extra_protocols": ["KNX", "Zigbee", "Wi-Fi"]
+}

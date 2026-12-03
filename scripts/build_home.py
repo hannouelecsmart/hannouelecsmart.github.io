@@ -168,7 +168,7 @@ def panel(p: Page) -> str:
         f'<span class="key-name">{p.e("ctl_climate")}</span><span class="key-state" id="st-clim">22.5°</span></button>'
         '</div>'
         f'<div class="scenes">{scenes}</div>'
-        '<p class="dev-brand" aria-hidden="true">HannouElecSmart</p>'
+        '<p class="dev-brand" aria-hidden="true">hannouelecsmart</p>'
         '</div></div>'
     )
 

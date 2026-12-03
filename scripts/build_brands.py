@@ -105,7 +105,7 @@ def build_brand_jsonld(brand, lang):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "HannouElecSmart", "item": home_url},
+            {"@type": "ListItem", "position": 1, "name": "hannouelecsmart", "item": home_url},
             {"@type": "ListItem", "position": 2, "name": brands_label, "item": brands_url},
             {"@type": "ListItem", "position": 3, "name": brand_name, "item": canonical},
         ],
@@ -176,7 +176,7 @@ def generate_brand_html(template_html, brand, lang):
         1
     )
 
-    # OG image: brand logo if present, else fallback to HannouElecSmart logo.
+    # OG image: brand logo if present, else fallback to hannouelecsmart logo.
     og_image = (HOST + logo) if logo else f"{HOST}/assets/android-chrome-512x512.png"
 
     out = re.sub(r'<meta\s+property="og:title"[^>]*>',
@@ -213,8 +213,8 @@ def generate_brand_html(template_html, brand, lang):
 
     # <noscript> fallback — H1 + tagline
     out = out.replace(
-        '<p>HannouElecSmart - Smart Home Solutions</p>',
-        f'<h1>{safe_brand_name}</h1>\n      <p>{safe_tagline}</p>\n      <p>HannouElecSmart - Smart Home Solutions</p>',
+        '<p>hannouelecsmart - Smart Home Solutions</p>',
+        f'<h1>{safe_brand_name}</h1>\n      <p>{safe_tagline}</p>\n      <p>hannouelecsmart - Smart Home Solutions</p>',
         1
     )
 

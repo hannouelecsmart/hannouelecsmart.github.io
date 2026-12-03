@@ -33,7 +33,7 @@ def description(a: dict, lang: str) -> str:
 
 def jsonld(a: dict, lang: str, canonical: str, desc: str) -> list:
     prefix = "" if lang == "en" else f"/{lang}"
-    org = {"@type": "Organization", "name": "HannouElecSmart", "url": f"{HOST}/",
+    org = {"@type": "Organization", "name": "hannouelecsmart", "url": f"{HOST}/",
            "logo": {"@type": "ImageObject", "url": f"{HOST}/assets/android-chrome-512x512.png"}}
     protocols = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "data" / "protocols").glob("*.json")}
     art = {
@@ -54,7 +54,7 @@ def jsonld(a: dict, lang: str, canonical: str, desc: str) -> list:
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "HannouElecSmart", "item": f"{HOST}{prefix}/"},
+            {"@type": "ListItem", "position": 1, "name": "hannouelecsmart", "item": f"{HOST}{prefix}/"},
             {"@type": "ListItem", "position": 2, "name": LABEL[lang], "item": f"{HOST}{prefix}/articles.html"},
             {"@type": "ListItem", "position": 3, "name": t(a["title"], lang), "item": canonical},
         ],
@@ -103,9 +103,9 @@ def page_html(template: str, a: dict, lang: str) -> str:
         f'\n  <meta property="og:locale:alternate" content="{OG_LOCALES[l]}" />' for l in LANGS if l != lang)
     out = out.replace("</head>", f"  {locales}{ld}\n  </head>", 1)
     out = out.replace(
-        '<p>HannouElecSmart - Smart Home Solutions</p>',
+        '<p>hannouelecsmart - Smart Home Solutions</p>',
         f'<h1>{html_module.escape(t(a["title"], lang))}</h1>\n      <p>{html_module.escape(t(a["summary"], lang))}</p>\n'
-        '      <p>HannouElecSmart - Smart Home Solutions</p>', 1)
+        '      <p>hannouelecsmart - Smart Home Solutions</p>', 1)
     return out
 
 

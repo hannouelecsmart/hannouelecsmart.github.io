@@ -1,0 +1,49 @@
+{
+  "id": "electrical-panel-abu-dhabi",
+  "date": "2025-10-26",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Electrical Installation"],
+
+  "title": {
+    "en": "A Neatly Organised Electrical Distribution Board",
+    "fr": "Un tableau de distribution électrique soigneusement organisé",
+    "ar": "لوحة توزيع كهربائية منظمة بعناية"
+  },
+
+  "short_description": {
+    "en": "Colour-coded wiring and separate breakers that are easy to check and maintain.",
+    "fr": "Un câblage aux couleurs normalisées et des disjoncteurs séparés, faciles à vérifier et à entretenir.",
+    "ar": "تمديدات بألوان قياسية وقواطع منفصلة يسهل فحصها وصيانتها."
+  },
+
+  "description": {
+    "en": "This project gained a distribution board laid out with care: every circuit has its own breaker, the conductors follow the colour code and run in tidy lines, and each end is fitted with a ferrule before it is tightened. A board like this is easier to inspect, faster to troubleshoot and safer to extend later. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Ce projet a gagné un tableau de distribution monté avec soin : chaque circuit a son propre disjoncteur, les conducteurs suivent le code des couleurs et sont alignés proprement, et chaque extrémité reçoit un embout avant d'être serrée. Un tel tableau est plus facile à contrôler, plus rapide à dépanner et plus sûr à étendre plus tard. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "حصل هذا المشروع على لوحة توزيع رُتّبت بعناية: لكل دائرة قاطعها الخاص، والأسلاك تتبع الألوان القياسية وتمتد في خطوط مرتبة، وكل طرف يُركَّب عليه طرف معدني (ferrule) قبل شدّه. لوحة كهذه أسهل في الفحص وأسرع في تتبع الأعطال وأكثر أماناً عند توسيعها لاحقاً. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+  },
+
+  "cover": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/electrical-panel-abu-dhabi.mp4",
+      "poster": "/assets/reels/electrical-panel-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DQRiRtjjx3W/",
+      "alt": {
+        "en": "Short video of the finished distribution board with its breakers and colour-coded wiring",
+        "fr": "Courte vidéo du tableau de distribution terminé, avec ses disjoncteurs et son câblage coloré",
+        "ar": "فيديو قصير للوحة التوزيع المكتملة بقواطعها وأسلاكها الملوّنة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "Rows of circuit breakers with red, yellow and blue conductors fitted with ferrules",
+        "fr": "Rangées de disjoncteurs avec conducteurs rouges, jaunes et bleus munis d'embouts",
+        "ar": "صفوف من القواطع مع أسلاك حمراء وصفراء وزرقاء مركّبة عليها أطراف معدنية"
+      }
+    }
+  ]
+}

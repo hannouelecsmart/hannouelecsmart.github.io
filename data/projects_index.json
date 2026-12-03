@@ -22,6 +22,27 @@
     "media_count": 5
   },
   {
+    "id": "cctv-villa-abu-dhabi",
+    "date": "2026-10-19",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Security & Surveillance",
+      "Network & Wi-Fi"
+    ],
+    "title": {
+      "en": "Villa CCTV with Face Recognition and Number-Plate Reading",
+      "fr": "Vidéosurveillance de villa avec reconnaissance faciale et lecture des plaques",
+      "ar": "مراقبة فيلا بالكاميرات مع التعرف على الوجوه وقراءة لوحات السيارات"
+    },
+    "short_description": {
+      "en": "Hidden cabling, one tidy network cabinet and smart video analytics for a villa.",
+      "fr": "Câblage invisible, une baie réseau bien rangée et une analyse vidéo intelligente pour une villa.",
+      "ar": "تمديدات مخفية وخزانة شبكة واحدة مرتبة وتحليل فيديو ذكي لفيلا."
+    },
+    "cover": "/assets/projects/cctv-villa-abu-dhabi/cover.webp",
+    "media_count": 5
+  },
+  {
     "id": "wifi-access-points-abu-dhabi",
     "date": "2026-10-19",
     "location": "Abu Dhabi, UAE",
@@ -40,5 +61,45 @@
     },
     "cover": "/assets/projects/wifi-access-points-abu-dhabi/cover.webp",
     "media_count": 5
+  },
+  {
+    "id": "home-assistant-villa-abu-dhabi",
+    "date": "2026-07-17",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Smart Home Automation"
+    ],
+    "title": {
+      "en": "One App for a Villa's KNX, Zigbee and Wi-Fi Devices",
+      "fr": "Une seule application pour les appareils KNX, Zigbee et Wi-Fi d'une villa",
+      "ar": "تطبيق واحد لأجهزة KNX وZigbee وWi-Fi في فيلا"
+    },
+    "short_description": {
+      "en": "Home Assistant brings wired and wireless systems together on one local dashboard.",
+      "fr": "Home Assistant réunit les systèmes filaires et sans fil sur un seul tableau de bord local.",
+      "ar": "Home Assistant يجمع الأنظمة السلكية واللاسلكية في لوحة تحكم محلية واحدة."
+    },
+    "cover": "/assets/projects/home-assistant-villa-abu-dhabi/cover.webp",
+    "media_count": 2
+  },
+  {
+    "id": "electrical-panel-abu-dhabi",
+    "date": "2025-10-26",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Electrical Installation"
+    ],
+    "title": {
+      "en": "A Neatly Organised Electrical Distribution Board",
+      "fr": "Un tableau de distribution électrique soigneusement organisé",
+      "ar": "لوحة توزيع كهربائية منظمة بعناية"
+    },
+    "short_description": {
+      "en": "Colour-coded wiring and separate breakers that are easy to check and maintain.",
+      "fr": "Un câblage aux couleurs normalisées et des disjoncteurs séparés, faciles à vérifier et à entretenir.",
+      "ar": "تمديدات بألوان قياسية وقواطع منفصلة يسهل فحصها وصيانتها."
+    },
+    "cover": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
+    "media_count": 2
   }
 ]

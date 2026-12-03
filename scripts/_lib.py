@@ -77,18 +77,18 @@ def t(obj, lang: str = "en") -> str:
 
 
 TITLE_MAX = 65  # search results show about 60 characters of a title; keep the name whole, shorten the tail
-SITE_SUFFIX = {"en": "HannouElecSmart UAE", "fr": "HannouElecSmart Émirats",
-               "ar": "HannouElecSmart الإمارات"}
+SITE_SUFFIX = {"en": "hannouelecsmart UAE", "fr": "hannouelecsmart Émirats",
+               "ar": "hannouelecsmart الإمارات"}
 
 
 def page_title(name: str, lang: str, brand: str = "") -> str:
     """<title> for a generated page: the longest form that fits TITLE_MAX —
-    "Name - Brand | HannouElecSmart UAE", then without the brand, then with the
-    short "HannouElecSmart", then the name alone (a name is never cut)."""
+    "Name - Brand | hannouelecsmart UAE", then without the brand, then with the
+    short "hannouelecsmart", then the name alone (a name is never cut)."""
     forms = []
     if brand and brand.lower() not in name.lower():
         forms.append(f"{name} - {brand} | {SITE_SUFFIX[lang]}")
-    forms += [f"{name} | {SITE_SUFFIX[lang]}", f"{name} | HannouElecSmart", name]
+    forms += [f"{name} | {SITE_SUFFIX[lang]}", f"{name} | hannouelecsmart", name]
     for f in forms:
         if len(f) <= TITLE_MAX:
             return f

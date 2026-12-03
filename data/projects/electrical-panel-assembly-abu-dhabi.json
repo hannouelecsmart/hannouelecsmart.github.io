@@ -1,0 +1,63 @@
+{
+  "id": "electrical-panel-assembly-abu-dhabi",
+  "date": "2025-11-04",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Electrical Installation"],
+
+  "title": {
+    "en": "Pre-Assembling a Distribution Board Before It Goes on the Wall",
+    "fr": "Préassembler un tableau de distribution avant sa pose au mur",
+    "ar": "تجميع لوحة التوزيع مسبقاً قبل تثبيتها على الجدار"
+  },
+
+  "seo_title": {
+    "en": "Pre-Assembling a Distribution Board",
+    "fr": "Préassembler un tableau de distribution électrique"
+  },
+
+  "short_description": {
+    "en": "Breakers, busbars and bridges assembled as one frame, then fitted in a single step.",
+    "fr": "Disjoncteurs, barres et peignes assemblés sur un seul châssis, puis posés en une fois.",
+    "ar": "قواطع وقضبان توزيع وجسور تُجمَّع على هيكل واحد، ثم تُركَّب دفعة واحدة."
+  },
+
+  "description": {
+    "en": "In this project the distribution board was assembled as a complete frame before it went on the wall. The breakers, the comb busbars and the main protection were fitted and bridged together in advance, following the circuit schedule, while the cables from each room waited in the wall box. Working this way keeps the layout clean, makes every connection easy to check, and shortens the time the home spends without power. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Dans ce projet, le tableau de distribution a été assemblé comme un châssis complet avant d'être posé au mur. Les disjoncteurs, les peignes et la protection principale ont été montés et reliés à l'avance, selon le schéma des circuits, pendant que les câbles de chaque pièce attendaient dans le coffret mural. Cette méthode garde une disposition nette, rend chaque raccordement facile à vérifier et réduit le temps pendant lequel la maison reste sans courant. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "في هذا المشروع جُمّعت لوحة التوزيع كهيكل كامل قبل تثبيتها على الجدار. رُكّبت القواطع وقضبان التوزيع (busbars) والحماية الرئيسية ووُصلت ببعضها مسبقاً وفق جدول الدوائر، بينما كانت كابلات كل غرفة تنتظر في العلبة الجدارية. هذه الطريقة تحافظ على ترتيب واضح، وتجعل كل توصيلة سهلة الفحص، وتقلّل مدة بقاء المنزل دون كهرباء. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+  },
+
+  "cover": "/assets/projects/electrical-panel-assembly-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/electrical-panel-assembly-abu-dhabi.mp4",
+      "poster": "/assets/reels/electrical-panel-assembly-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DQocr-0EX_4/",
+      "alt": {
+        "en": "Video explaining the pre-assembled breaker frame in front of the waiting cables",
+        "fr": "Vidéo présentant le châssis de disjoncteurs préassemblé devant les câbles en attente",
+        "ar": "فيديو يشرح هيكل القواطع المجمّع مسبقاً أمام الكابلات المنتظرة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-assembly-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "The pre-assembled frame of breakers, bridged together before mounting",
+        "fr": "Le châssis de disjoncteurs préassemblé, relié avant la pose",
+        "ar": "هيكل القواطع المجمّع مسبقاً والموصول قبل التثبيت"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-assembly-abu-dhabi/cables-waiting.webp",
+      "alt": {
+        "en": "Room cables waiting in the wall box, numbered on the side",
+        "fr": "Câbles des pièces en attente dans le coffret mural, numérotés sur le côté",
+        "ar": "كابلات الغرف تنتظر في العلبة الجدارية مع ترقيمها على الجانب"
+      }
+    }
+  ]
+}

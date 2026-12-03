@@ -83,6 +83,26 @@
     "media_count": 2
   },
   {
+    "id": "electrical-panel-assembly-abu-dhabi",
+    "date": "2025-11-04",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Electrical Installation"
+    ],
+    "title": {
+      "en": "Pre-Assembling a Distribution Board Before It Goes on the Wall",
+      "fr": "Préassembler un tableau de distribution avant sa pose au mur",
+      "ar": "تجميع لوحة التوزيع مسبقاً قبل تثبيتها على الجدار"
+    },
+    "short_description": {
+      "en": "Breakers, busbars and bridges assembled as one frame, then fitted in a single step.",
+      "fr": "Disjoncteurs, barres et peignes assemblés sur un seul châssis, puis posés en une fois.",
+      "ar": "قواطع وقضبان توزيع وجسور تُجمَّع على هيكل واحد، ثم تُركَّب دفعة واحدة."
+    },
+    "cover": "/assets/projects/electrical-panel-assembly-abu-dhabi/cover.webp",
+    "media_count": 3
+  },
+  {
     "id": "electrical-panel-abu-dhabi",
     "date": "2025-10-26",
     "location": "Abu Dhabi, UAE",
@@ -100,6 +120,6 @@
       "ar": "تمديدات بألوان قياسية وقواطع منفصلة يسهل فحصها وصيانتها."
     },
     "cover": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
-    "media_count": 2
+    "media_count": 6
   }
 ]

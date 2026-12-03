@@ -4,8 +4,12 @@
   "out": "assets/og/projects/cctv-villa-abu-dhabi.jpg"
  },
  "og/projects/electrical-panel-abu-dhabi": {
-  "fp": "eda4c858c71e951c9a19bcec3fd4bfea4c201a37:2afa011156d9",
+  "fp": "2891bccaf34ac4b94dac4773963cb9db9fa6e682:2afa011156d9",
   "out": "assets/og/projects/electrical-panel-abu-dhabi.jpg"
+ },
+ "og/projects/electrical-panel-assembly-abu-dhabi": {
+  "fp": "fb97c80f2f3de4c9479f78b6b27d2e149da84f49:2afa011156d9",
+  "out": "assets/og/projects/electrical-panel-assembly-abu-dhabi.jpg"
  },
  "og/projects/home-assistant-villa-abu-dhabi": {
   "fp": "47ffdf8905789c8e77e22aa78267cb8e8d6b4144:2afa011156d9",

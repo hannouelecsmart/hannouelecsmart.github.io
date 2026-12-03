@@ -56,7 +56,7 @@
   "lastmod": "2026-12-02"
  },
  "page:previous-work.html": {
-  "hash": "a3cefa0cbae57bb9",
+  "hash": "46a082b62db2bf16",
   "lastmod": "2026-12-03"
  },
  "page:privacy.html": {
@@ -76,7 +76,11 @@
   "lastmod": "2026-12-03"
  },
  "project:electrical-panel-abu-dhabi": {
-  "hash": "cf54b1bbf66dea54",
+  "hash": "7cada1871bad1416",
+  "lastmod": "2026-12-03"
+ },
+ "project:electrical-panel-assembly-abu-dhabi": {
+  "hash": "3e96107c7c5ec7f4",
   "lastmod": "2026-12-03"
  },
  "project:home-assistant-villa-abu-dhabi": {

@@ -17,14 +17,25 @@
   },
 
   "description": {
-    "en": "This project gained a distribution board laid out with care: every circuit has its own breaker, the conductors follow the colour code and run in tidy lines, and each end is fitted with a ferrule before it is tightened. A board like this is easier to inspect, faster to troubleshoot and safer to extend later. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
-    "fr": "Ce projet a gagné un tableau de distribution monté avec soin : chaque circuit a son propre disjoncteur, les conducteurs suivent le code des couleurs et sont alignés proprement, et chaque extrémité reçoit un embout avant d'être serrée. Un tel tableau est plus facile à contrôler, plus rapide à dépanner et plus sûr à étendre plus tard. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
-    "ar": "حصل هذا المشروع على لوحة توزيع رُتّبت بعناية: لكل دائرة قاطعها الخاص، والأسلاك تتبع الألوان القياسية وتمتد في خطوط مرتبة، وكل طرف يُركَّب عليه طرف معدني (ferrule) قبل شدّه. لوحة كهذه أسهل في الفحص وأسرع في تتبع الأعطال وأكثر أماناً عند توسيعها لاحقاً. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+    "en": "This project gained a distribution board built step by step with care. The incoming cables were numbered on the wall, the earth and neutral conductors were dressed along their own bars, and only then were the breakers fitted. Every circuit has its own breaker, the conductors follow the colour code and run in tidy lines, and each end is fitted with a ferrule before it is tightened. A board like this is easier to inspect, faster to troubleshoot and safer to extend later. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Ce projet a gagné un tableau de distribution monté étape par étape, avec soin. Les câbles d'arrivée ont été numérotés au mur, les conducteurs de terre et de neutre ont été rangés le long de leurs propres barrettes, et c'est seulement ensuite que les disjoncteurs ont été posés. Chaque circuit a son propre disjoncteur, les conducteurs suivent le code des couleurs et sont alignés proprement, et chaque extrémité reçoit un embout avant d'être serrée. Un tel tableau est plus facile à contrôler, plus rapide à dépanner et plus sûr à étendre plus tard. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "حصل هذا المشروع على لوحة توزيع بُنيت خطوة بخطوة وبعناية. رُقّمت الكابلات الواصلة على الجدار، ورُتّبت أسلاك الأرضي والمحايد على قضبانها الخاصة، وبعدها فقط رُكّبت القواطع. لكل دائرة قاطعها الخاص، والأسلاك تتبع الألوان القياسية وتمتد في خطوط مرتبة، وكل طرف يُركَّب عليه طرف معدني (ferrule) قبل شدّه. لوحة كهذه أسهل في الفحص وأسرع في تتبع الأعطال وأكثر أماناً عند توسيعها لاحقاً. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
   },
 
   "cover": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
 
   "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/electrical-panel-abu-dhabi-build.mp4",
+      "poster": "/assets/reels/electrical-panel-abu-dhabi-build-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DQR6JISDCTe/",
+      "alt": {
+        "en": "Video of the board taking shape, from the numbered cables to the finished breakers",
+        "fr": "Vidéo du tableau qui prend forme, des câbles numérotés jusqu'aux disjoncteurs terminés",
+        "ar": "فيديو لمراحل بناء اللوحة، من الكابلات المرقّمة حتى القواطع المكتملة"
+      }
+    },
     {
       "type": "reel",
       "src": "/assets/reels/electrical-panel-abu-dhabi.mp4",
@@ -40,9 +51,36 @@
       "type": "image",
       "src": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
       "alt": {
-        "en": "Rows of circuit breakers with red, yellow and blue conductors fitted with ferrules",
-        "fr": "Rangées de disjoncteurs avec conducteurs rouges, jaunes et bleus munis d'embouts",
-        "ar": "صفوف من القواطع مع أسلاك حمراء وصفراء وزرقاء مركّبة عليها أطراف معدنية"
+        "en": "The finished distribution board with its breakers and colour-coded conductors",
+        "fr": "Le tableau de distribution terminé, avec ses disjoncteurs et ses conducteurs colorés",
+        "ar": "لوحة التوزيع المكتملة بقواطعها وأسلاكها الملوّنة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-abu-dhabi/earth-and-neutral-bars.webp",
+      "alt": {
+        "en": "Earth and neutral conductors dressed along their bars before the breakers go in",
+        "fr": "Conducteurs de terre et de neutre rangés le long de leurs barrettes avant la pose des disjoncteurs",
+        "ar": "أسلاك الأرضي والمحايد مرتبة على قضبانها قبل تركيب القواطع"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-abu-dhabi/breakers-close-up.webp",
+      "alt": {
+        "en": "Close-up of breakers with red, yellow and blue conductors fitted with ferrules",
+        "fr": "Gros plan sur les disjoncteurs avec conducteurs rouges, jaunes et bleus munis d'embouts",
+        "ar": "صورة قريبة للقواطع مع أسلاك حمراء وصفراء وزرقاء مركّبة عليها أطراف معدنية"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/electrical-panel-abu-dhabi/cables-arriving.webp",
+      "alt": {
+        "en": "Incoming cables numbered on the wall, ready to be connected",
+        "fr": "Câbles d'arrivée numérotés au mur, prêts à être raccordés",
+        "ar": "الكابلات الواصلة مرقّمة على الجدار وجاهزة للتوصيل"
       }
     }
   ]

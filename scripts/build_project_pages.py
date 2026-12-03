@@ -84,20 +84,39 @@ def project(lang: str, pid: str) -> str:
     tst = pj.get("testimonial")
 
     media = pj.get("media") or []
-    has_reel = any(m.get("type") == "reel" for m in media)
     n_img = sum(1 for m in media if m.get("type") == "image")
-    figs = []
-    for i, m in enumerate(media):
-        fig = p.s("fig", n=f"{i + 1:02d}")
+
+    def figure(i: int, m: dict, size: str) -> str:
+        fig = p.s("fig", n=f"{i + 1:02d}")   # numbered in the file's order, wherever it is placed
         if m.get("type") == "image":
-            size = " span8" if has_reel else (" hero" if n_img >= 3 and i == 0 else "")
-            figs.append(f'<figure class="gal-item{size}"><img src="{esc(m["src"])}" alt="{esc(t(m.get("alt"), lang))}" loading="lazy" decoding="async">'
-                        f'<figcaption><b>{esc(fig)}</b>{esc(t(m.get("alt"), lang))}</figcaption></figure>')
+            return (f'<figure class="gal-item{size}"><img src="{esc(m["src"])}" alt="{esc(t(m.get("alt"), lang))}" loading="lazy" decoding="async">'
+                    f'<figcaption><b>{esc(fig)}</b>{esc(t(m.get("alt"), lang))}</figcaption></figure>')
+        poster = f' poster="{esc(m["poster"])}"' if m.get("poster") else ""
+        cap = (f'<figcaption><b>{esc(fig)}</b><a href="{esc(m["instagram_url"])}" target="_blank" rel="noopener">{p.e("watch_reel")}</a></figcaption>'
+               if m.get("instagram_url") else "")
+        return f'<figure class="gal-item{size}"><video src="{esc(m["src"])}"{poster} controls playsinline preload="metadata"></video>{cap}</figure>'
+
+    # Layout (assets/se-pages.css): a reel (tall, 4 columns) shares its row with one photo (span8,
+    # which takes the reel's height); the other photos go two per row at 4:3, and an odd last one
+    # spans the row. A span8 photo alone on a row would have no height, so every one is paired.
+    images = [(i, m) for i, m in enumerate(media) if m.get("type") == "image"]
+    paired, figs = set(), []
+    for i, m in enumerate(media):
+        if m.get("type") == "reel":
+            figs.append(figure(i, m, " tall"))
+            mate = next(((j, x) for j, x in images if j not in paired), None)
+            if mate:
+                paired.add(mate[0])
+                figs.append(figure(mate[0], mate[1], " span8"))
+        elif m.get("type") == "video":
+            figs.append(figure(i, m, " hero"))
+    rest = [(j, x) for j, x in images if j not in paired]
+    for k, (j, x) in enumerate(rest):
+        if not paired:   # no reel: the first of three or more photos is shown large
+            size = " hero" if n_img >= 3 and k == 0 else ""
         else:
-            poster = f' poster="{esc(m["poster"])}"' if m.get("poster") else ""
-            cap = (f'<figcaption><b>{esc(fig)}</b><a href="{esc(m["instagram_url"])}" target="_blank" rel="noopener">{p.e("watch_reel")}</a></figcaption>'
-                   if m.get("instagram_url") else "")
-            figs.append(f'<figure class="gal-item{" tall" if m.get("type") == "reel" else " hero"}"><video src="{esc(m["src"])}"{poster} controls playsinline preload="metadata"></video>{cap}</figure>')
+            size = " hero" if len(rest) % 2 and k == len(rest) - 1 else ""
+        figs.append(figure(j, x, size))
 
     logos = []
     for b in brands:

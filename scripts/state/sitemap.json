@@ -56,7 +56,7 @@
   "lastmod": "2026-12-02"
  },
  "page:previous-work.html": {
-  "hash": "46a082b62db2bf16",
+  "hash": "e72416a61fc994f9",
   "lastmod": "2026-12-03"
  },
  "page:privacy.html": {
@@ -85,6 +85,10 @@
  },
  "project:home-assistant-villa-abu-dhabi": {
   "hash": "2649e596c51c357b",
+  "lastmod": "2026-12-03"
+ },
+ "project:knx-panel-villa-abu-dhabi": {
+  "hash": "ddecaf0cad5e598b",
   "lastmod": "2026-12-03"
  },
  "project:knx-smart-home-abu-dhabi": {

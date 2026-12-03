@@ -121,5 +121,25 @@
     },
     "cover": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
     "media_count": 6
+  },
+  {
+    "id": "knx-panel-villa-abu-dhabi",
+    "date": "2025-10-13",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Smart Home Automation"
+    ],
+    "title": {
+      "en": "A KNX Control Panel for a Villa Under Construction",
+      "fr": "Un tableau de commande KNX pour une villa en construction",
+      "ar": "لوحة تحكم KNX لفيلا قيد الإنشاء"
+    },
+    "short_description": {
+      "en": "Lighting and power circuits wired to one panel of programmable actuators, ready to grow.",
+      "fr": "Circuits d'éclairage et de puissance reliés à un tableau d'actionneurs programmables, prêt à évoluer.",
+      "ar": "دوائر الإضاءة والكهرباء موصولة بلوحة واحدة من المشغّلات القابلة للبرمجة، وجاهزة للتوسّع."
+    },
+    "cover": "/assets/projects/knx-panel-villa-abu-dhabi/cover.webp",
+    "media_count": 5
   }
 ]

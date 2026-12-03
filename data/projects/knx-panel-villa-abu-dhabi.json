@@ -1,0 +1,83 @@
+{
+  "id": "knx-panel-villa-abu-dhabi",
+  "date": "2025-10-13",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Smart Home Automation"],
+
+  "title": {
+    "en": "A KNX Control Panel for a Villa Under Construction",
+    "fr": "Un tableau de commande KNX pour une villa en construction",
+    "ar": "لوحة تحكم KNX لفيلا قيد الإنشاء"
+  },
+
+  "seo_title": {
+    "fr": "Tableau de commande KNX pour une villa en construction"
+  },
+
+  "short_description": {
+    "en": "Lighting and power circuits wired to one panel of programmable actuators, ready to grow.",
+    "fr": "Circuits d'éclairage et de puissance reliés à un tableau d'actionneurs programmables, prêt à évoluer.",
+    "ar": "دوائر الإضاءة والكهرباء موصولة بلوحة واحدة من المشغّلات القابلة للبرمجة، وجاهزة للتوسّع."
+  },
+
+  "description": {
+    "en": "This villa was still being finished when its control panel was put in place. Instead of switches wired straight to the lights, every lighting and power circuit runs back to one panel of actuators on a KNX bus, and the green indicator of each output shows its state at a glance. The open standard lets devices from many manufacturers work together, so the family is not tied to a single brand. Lighting and air-conditioning scenes can be programmed around presence and the time of day, which keeps energy use in check. The same wiring can take more rooms and functions later without opening the walls again. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Cette villa était encore en finition lorsque son tableau de commande a été mis en place. Au lieu d'interrupteurs câblés directement sur les luminaires, chaque circuit d'éclairage et de puissance revient vers un tableau d'actionneurs sur un bus KNX, et le voyant vert de chaque sortie indique son état d'un coup d'œil. Ce standard ouvert permet à des appareils de nombreux fabricants de fonctionner ensemble : la famille n'est pas liée à une seule marque. Des scénarios d'éclairage et de climatisation peuvent être programmés selon la présence et l'heure, ce qui maîtrise la consommation d'énergie. Le même câblage pourra accueillir d'autres pièces et fonctions plus tard, sans rouvrir les murs. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "كانت هذه الفيلا لا تزال في مرحلة التشطيب حين رُكّبت لوحة التحكم الخاصة بها. فبدلاً من مفاتيح موصولة مباشرة بالإضاءة، تعود كل دوائر الإضاءة والكهرباء إلى لوحة واحدة من المشغّلات (actuators) على ناقل KNX، ويُظهر المؤشر الأخضر لكل مخرج حالته بنظرة واحدة. هذا المعيار المفتوح يتيح لأجهزة من شركات مصنّعة كثيرة أن تعمل معاً، فلا تكون العائلة مقيّدة بعلامة تجارية واحدة. ويمكن برمجة سيناريوهات للإضاءة والتكييف حسب التواجد وأوقات اليوم، ما يضبط استهلاك الطاقة. والتمديدات نفسها تستوعب لاحقاً غرفاً ووظائف إضافية دون فتح الجدران من جديد. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+  },
+
+  "cover": "/assets/projects/knx-panel-villa-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/knx-panel-villa-abu-dhabi.mp4",
+      "poster": "/assets/reels/knx-panel-villa-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DPwoPYSE2sH/",
+      "alt": {
+        "en": "Video explaining the KNX actuator panel of the villa and how its outputs work",
+        "fr": "Vidéo présentant le tableau d'actionneurs KNX de la villa et le fonctionnement de ses sorties",
+        "ar": "فيديو يشرح لوحة مشغّلات KNX في الفيلا وطريقة عمل مخارجها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-panel-villa-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "KNX actuator panel with the green indicator of each output lit",
+        "fr": "Tableau d'actionneurs KNX avec le voyant vert de chaque sortie allumé",
+        "ar": "لوحة مشغّلات KNX مع إضاءة المؤشر الأخضر لكل مخرج"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-panel-villa-abu-dhabi/actuators-close-up.webp",
+      "alt": {
+        "en": "Close-up of the actuators with the lighting circuits connected below",
+        "fr": "Gros plan sur les actionneurs avec les circuits d'éclairage raccordés en dessous",
+        "ar": "صورة قريبة للمشغّلات مع دوائر الإضاءة موصولة أسفلها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-panel-villa-abu-dhabi/cables-to-panel.webp",
+      "alt": {
+        "en": "Cables from the rooms arriving above the panel in the wall",
+        "fr": "Câbles des pièces arrivant au-dessus du tableau encastré dans le mur",
+        "ar": "كابلات الغرف تصل فوق اللوحة المثبتة داخل الجدار"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/knx-panel-villa-abu-dhabi/villa-interior.webp",
+      "alt": {
+        "en": "The villa's living area during finishing, with its recessed ceiling lights",
+        "fr": "L'espace de vie de la villa pendant la finition, avec ses spots encastrés au plafond",
+        "ar": "صالة الفيلا أثناء التشطيب مع إضاءة السقف المدمجة"
+      }
+    }
+  ],
+
+  "extra_brands": ["Zennio"],
+  "extra_protocols": ["KNX"]
+}

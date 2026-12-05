@@ -251,7 +251,7 @@ body.se-page {
 /* Glass keys: icon, name, state; an active key lights a yellow LED line along its bottom edge */
 .se-page .dev-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-block-start: 14px; }
 .se-page .key {
-  --kc: var(--c-light);
+  --kc: var(--y);          /* the Lights key: logo green (owner's choice) */
   position: relative; display: grid; gap: 5px; align-content: start; min-width: 0; padding: 10px 11px 12px; border-radius: 14px; text-align: start; color: var(--on-dark);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.07);

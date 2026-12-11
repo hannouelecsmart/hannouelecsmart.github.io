@@ -1,5 +1,28 @@
 [
   {
+    "id": "smart-villa-abu-dhabi",
+    "date": "2026-12-09",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Smart Home Automation",
+      "Lighting Design",
+      "Network & Wi-Fi",
+      "Access Control"
+    ],
+    "title": {
+      "en": "A Villa Made Smart From the First Conduit to the Last Touch",
+      "fr": "Une villa rendue intelligente, du premier fourreau à la dernière touche",
+      "ar": "فيلا ذكية من أول ماسورة حتى آخر لمسة"
+    },
+    "short_description": {
+      "en": "Lighting, network, wall panels and the entrance gate, planned from the structure stage.",
+      "fr": "Éclairage, réseau, écrans muraux et portail, prévus dès le gros œuvre.",
+      "ar": "إضاءة وشبكة وشاشات جدارية وبوابة مدخل، خُطّط لها من مرحلة العظم."
+    },
+    "cover": "/assets/projects/smart-villa-abu-dhabi/cover.webp",
+    "media_count": 11
+  },
+  {
     "id": "knx-smart-home-abu-dhabi",
     "date": "2026-11-01",
     "location": "Abu Dhabi, UAE",

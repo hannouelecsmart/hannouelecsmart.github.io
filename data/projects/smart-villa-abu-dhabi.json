@@ -1,0 +1,141 @@
+{
+  "id": "smart-villa-abu-dhabi",
+  "date": "2026-12-09",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Smart Home Automation", "Lighting Design", "Network & Wi-Fi", "Access Control"],
+
+  "title": {
+    "en": "A Villa Made Smart From the First Conduit to the Last Touch",
+    "fr": "Une villa rendue intelligente, du premier fourreau à la dernière touche",
+    "ar": "فيلا ذكية من أول ماسورة حتى آخر لمسة"
+  },
+
+  "seo_title": {
+    "en": "Smart Villa in Abu Dhabi, From Conduits to Control",
+    "fr": "Villa intelligente à Abu Dhabi, du fourreau à la commande"
+  },
+
+  "short_description": {
+    "en": "Lighting, network, wall panels and the entrance gate, planned from the structure stage.",
+    "fr": "Éclairage, réseau, écrans muraux et portail, prévus dès le gros œuvre.",
+    "ar": "إضاءة وشبكة وشاشات جدارية وبوابة مدخل، خُطّط لها من مرحلة العظم."
+  },
+
+  "description": {
+    "en": "This villa was followed from its very first day. The conduits were laid in the ground and the walls at the structure stage, so every cable later reached its place without opening a finished wall. All the data and control lines meet in one organised network cabinet, with the equipment fitted in a rack and labelled. Wall touch panels and a phone app now run the lighting inside and outside the villa, and one tap turns every light of the façade and the rooms on or off. The automatic gate at the entrance was set up and tested on site with the rest of the system. A smart home does not start with the app: it starts with the right wiring. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Cette villa a été suivie dès son premier jour. Les fourreaux ont été posés dans le sol et les murs au stade du gros œuvre : chaque câble a ensuite rejoint sa place sans rouvrir un mur fini. Toutes les lignes de données et de commande se rejoignent dans une seule baie réseau organisée, avec les équipements montés en rack et étiquetés. Des écrans tactiles muraux et une application sur téléphone pilotent désormais l'éclairage intérieur et extérieur de la villa, et une seule touche allume ou éteint toutes les lumières de la façade et des pièces. Le portail automatique de l'entrée a été réglé et testé sur place avec le reste du système. Une maison intelligente ne commence pas par l'application : elle commence par le bon câblage. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "تمّت متابعة هذه الفيلا من يومها الأول. مُدّت المواسير في الأرض والجدران في مرحلة العظم، فوصل كل كابل لاحقاً إلى مكانه دون فتح جدار مشطّب. وتلتقي كل خطوط البيانات والتحكم في خزانة شبكة واحدة منظمة، والأجهزة مثبتة في rack ومرقّمة. وصارت الشاشات الجدارية اللمسية وتطبيق الهاتف تتحكم في إضاءة الفيلا من الداخل والخارج، ولمسة واحدة تشغّل أو تطفئ كل إنارات الواجهة والغرف. أما البوابة الأوتوماتيكية عند المدخل فضُبطت وجُرّبت في الموقع مع بقية النظام. البيت الذكي لا يبدأ من التطبيق، بل من التمديد الصحيح. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+  },
+
+  "cover": "/assets/projects/smart-villa-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/smart-villa-abu-dhabi.mp4",
+      "poster": "/assets/reels/smart-villa-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DgtyRfrsZhi/",
+      "alt": {
+        "en": "Video following the villa from the conduits in the ground to the finished, lit home",
+        "fr": "Vidéo qui suit la villa, des fourreaux dans le sol jusqu'à la maison finie et éclairée",
+        "ar": "فيديو يتابع الفيلا من المواسير في الأرض حتى البيت المكتمل والمضاء"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "The villa at night with its façade lights switched on",
+        "fr": "La villa de nuit, avec l'éclairage de façade allumé",
+        "ar": "الفيلا ليلاً وإنارة واجهتها مضاءة"
+      }
+    },
+    {
+      "type": "reel",
+      "src": "/assets/reels/smart-villa-abu-dhabi-control.mp4",
+      "poster": "/assets/reels/smart-villa-abu-dhabi-control-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DgtrqFUM3qw/",
+      "alt": {
+        "en": "Video of the network cabinet, the wall panel and the lighting tested on site",
+        "fr": "Vidéo de la baie réseau, de l'écran mural et de l'éclairage testé sur place",
+        "ar": "فيديو لخزانة الشبكة والشاشة الجدارية وتجربة الإضاءة في الموقع"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/touch-panel.webp",
+      "alt": {
+        "en": "Wall touch panel beside a smart switch",
+        "fr": "Écran tactile mural à côté d'un interrupteur intelligent",
+        "ar": "شاشة لمس جدارية بجانب مفتاح ذكي"
+      }
+    },
+    {
+      "type": "reel",
+      "src": "/assets/reels/smart-villa-abu-dhabi-gate.mp4",
+      "poster": "/assets/reels/smart-villa-abu-dhabi-gate-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DgutzkTs6Wy/",
+      "alt": {
+        "en": "Video of the automatic entrance gate being set up and tested",
+        "fr": "Vidéo du réglage et de l'essai du portail automatique de l'entrée",
+        "ar": "فيديو لضبط بوابة المدخل الأوتوماتيكية وتجربتها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/gate-controller.webp",
+      "alt": {
+        "en": "The gate's control box opened on the wall during the set-up",
+        "fr": "Le boîtier de commande du portail ouvert au mur pendant le réglage",
+        "ar": "علبة تحكم البوابة مفتوحة على الجدار أثناء الضبط"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/network-cabinet.webp",
+      "alt": {
+        "en": "The network cabinet in the wall, with its equipment in place",
+        "fr": "La baie réseau encastrée, avec ses équipements en place",
+        "ar": "خزانة الشبكة داخل الجدار مع أجهزتها في مكانها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/rack-close-up.webp",
+      "alt": {
+        "en": "Close-up of the rack with the network cables connected",
+        "fr": "Gros plan sur le rack avec les câbles réseau raccordés",
+        "ar": "صورة قريبة للـ rack مع كابلات الشبكة موصولة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/facade-lights.webp",
+      "alt": {
+        "en": "The front of the villa lit by its wall and ceiling lights",
+        "fr": "L'avant de la villa éclairé par ses appliques et ses spots",
+        "ar": "واجهة الفيلا مضاءة بإنارة الجدران والأسقف"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/entrance-at-night.webp",
+      "alt": {
+        "en": "The entrance and its high windows lit in the evening",
+        "fr": "L'entrée et ses hautes fenêtres éclairées le soir",
+        "ar": "المدخل ونوافذه العالية مضاءة في المساء"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/automatic-gate.webp",
+      "alt": {
+        "en": "The automatic entrance gate of the villa",
+        "fr": "Le portail automatique de l'entrée de la villa",
+        "ar": "بوابة المدخل الأوتوماتيكية للفيلا"
+      }
+    }
+  ],
+
+  "extra_protocols": ["LAN", "Wi-Fi"]
+}

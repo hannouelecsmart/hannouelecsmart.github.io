@@ -56,8 +56,8 @@
   "lastmod": "2026-12-09"
  },
  "page:previous-work.html": {
-  "hash": "ab0b5aa253c08a5a",
-  "lastmod": "2026-12-05"
+  "hash": "4cb6d4ac2d41d52f",
+  "lastmod": "2026-12-11"
  },
  "page:privacy.html": {
   "hash": "c60b9cfbd778deb0",
@@ -94,6 +94,10 @@
  "project:knx-smart-home-abu-dhabi": {
   "hash": "2b398c9df0daa7c0",
   "lastmod": "2026-12-02"
+ },
+ "project:smart-villa-abu-dhabi": {
+  "hash": "cc772874fd053217",
+  "lastmod": "2026-12-11"
  },
  "project:wifi-access-points-abu-dhabi": {
   "hash": "9b55ee7b493ebd47",

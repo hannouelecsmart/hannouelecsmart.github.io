@@ -1,7 +1,7 @@
 [
   {
     "id": "smart-villa-abu-dhabi",
-    "date": "2026-12-09",
+    "date": "2026-12-11",
     "location": "Abu Dhabi, UAE",
     "categories": [
       "Smart Home Automation",
@@ -20,7 +20,7 @@
       "ar": "إضاءة وشبكة وشاشات جدارية وبوابة مدخل، خُطّط لها من مرحلة العظم."
     },
     "cover": "/assets/projects/smart-villa-abu-dhabi/cover.webp",
-    "media_count": 11
+    "media_count": 15
   },
   {
     "id": "knx-smart-home-abu-dhabi",

@@ -1,6 +1,6 @@
 {
   "id": "smart-villa-abu-dhabi",
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "location": "Abu Dhabi, UAE",
   "categories": ["Smart Home Automation", "Lighting Design", "Network & Wi-Fi", "Access Control"],
 
@@ -22,9 +22,9 @@
   },
 
   "description": {
-    "en": "This villa was followed from its very first day. The conduits were laid in the ground and the walls at the structure stage, so every cable later reached its place without opening a finished wall. All the data and control lines meet in one organised network cabinet, with the equipment fitted in a rack and labelled. Wall touch panels and a phone app now run the lighting inside and outside the villa, and one tap turns every light of the façade and the rooms on or off. The automatic gate at the entrance was set up and tested on site with the rest of the system. A smart home does not start with the app: it starts with the right wiring. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
-    "fr": "Cette villa a été suivie dès son premier jour. Les fourreaux ont été posés dans le sol et les murs au stade du gros œuvre : chaque câble a ensuite rejoint sa place sans rouvrir un mur fini. Toutes les lignes de données et de commande se rejoignent dans une seule baie réseau organisée, avec les équipements montés en rack et étiquetés. Des écrans tactiles muraux et une application sur téléphone pilotent désormais l'éclairage intérieur et extérieur de la villa, et une seule touche allume ou éteint toutes les lumières de la façade et des pièces. Le portail automatique de l'entrée a été réglé et testé sur place avec le reste du système. Une maison intelligente ne commence pas par l'application : elle commence par le bon câblage. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
-    "ar": "تمّت متابعة هذه الفيلا من يومها الأول. مُدّت المواسير في الأرض والجدران في مرحلة العظم، فوصل كل كابل لاحقاً إلى مكانه دون فتح جدار مشطّب. وتلتقي كل خطوط البيانات والتحكم في خزانة شبكة واحدة منظمة، والأجهزة مثبتة في rack ومرقّمة. وصارت الشاشات الجدارية اللمسية وتطبيق الهاتف تتحكم في إضاءة الفيلا من الداخل والخارج، ولمسة واحدة تشغّل أو تطفئ كل إنارات الواجهة والغرف. أما البوابة الأوتوماتيكية عند المدخل فضُبطت وجُرّبت في الموقع مع بقية النظام. البيت الذكي لا يبدأ من التطبيق، بل من التمديد الصحيح. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+    "en": "This villa was followed from its very first day. The conduits were laid in the ground and the walls at the structure stage, so every cable later reached its place without opening a finished wall. All the data and control lines meet in one organised network cabinet, with the equipment fitted in a rack and labelled. Wall touch panels and a phone app now run the lighting inside and outside the villa, and one tap turns every light of the façade and the rooms on or off. The automatic gate at the entrance was set up and tested on site with the rest of the system. The whole installation was then programmed on site, and every scene was tried before the handover. A smart home does not start with the app: it starts with the right wiring. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Cette villa a été suivie dès son premier jour. Les fourreaux ont été posés dans le sol et les murs au stade du gros œuvre : chaque câble a ensuite rejoint sa place sans rouvrir un mur fini. Toutes les lignes de données et de commande se rejoignent dans une seule baie réseau organisée, avec les équipements montés en rack et étiquetés. Des écrans tactiles muraux et une application sur téléphone pilotent désormais l'éclairage intérieur et extérieur de la villa, et une seule touche allume ou éteint toutes les lumières de la façade et des pièces. Le portail automatique de l'entrée a été réglé et testé sur place avec le reste du système. Toute l'installation a ensuite été programmée sur place, et chaque scénario a été essayé avant la remise. Une maison intelligente ne commence pas par l'application : elle commence par le bon câblage. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "تمّت متابعة هذه الفيلا من يومها الأول. مُدّت المواسير في الأرض والجدران في مرحلة العظم، فوصل كل كابل لاحقاً إلى مكانه دون فتح جدار مشطّب. وتلتقي كل خطوط البيانات والتحكم في خزانة شبكة واحدة منظمة، والأجهزة مثبتة في rack ومرقّمة. وصارت الشاشات الجدارية اللمسية وتطبيق الهاتف تتحكم في إضاءة الفيلا من الداخل والخارج، ولمسة واحدة تشغّل أو تطفئ كل إنارات الواجهة والغرف. أما البوابة الأوتوماتيكية عند المدخل فضُبطت وجُرّبت في الموقع مع بقية النظام. ثم بُرمج النظام كله في الموقع، وجُرّب كل سيناريو قبل التسليم. البيت الذكي لا يبدأ من التطبيق، بل من التمديد الصحيح. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
   },
 
   "cover": "/assets/projects/smart-villa-abu-dhabi/cover.webp",
@@ -72,6 +72,26 @@
     },
     {
       "type": "reel",
+      "src": "/assets/reels/smart-villa-abu-dhabi-programming.mp4",
+      "poster": "/assets/reels/smart-villa-abu-dhabi-programming-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DgzmCsKB6IO/",
+      "alt": {
+        "en": "Video of the system being programmed in front of the cabinets, just before everything comes on",
+        "fr": "Vidéo de la programmation du système devant les coffrets, juste avant que tout s'allume",
+        "ar": "فيديو لبرمجة النظام أمام الخزائن، قبل أن يشتغل كل شيء في البيت"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/cabinets.webp",
+      "alt": {
+        "en": "The distribution board and the network cabinet side by side, opened for programming",
+        "fr": "Le tableau électrique et la baie réseau côte à côte, ouverts pour la programmation",
+        "ar": "لوحة التوزيع وخزانة الشبكة جنباً إلى جنب، مفتوحتان للبرمجة"
+      }
+    },
+    {
+      "type": "reel",
       "src": "/assets/reels/smart-villa-abu-dhabi-gate.mp4",
       "poster": "/assets/reels/smart-villa-abu-dhabi-gate-poster.webp",
       "instagram_url": "https://www.instagram.com/reel/DgutzkTs6Wy/",
@@ -88,6 +108,26 @@
         "en": "The gate's control box opened on the wall during the set-up",
         "fr": "Le boîtier de commande du portail ouvert au mur pendant le réglage",
         "ar": "علبة تحكم البوابة مفتوحة على الجدار أثناء الضبط"
+      }
+    },
+    {
+      "type": "reel",
+      "src": "/assets/reels/smart-villa-abu-dhabi-gate-test.mp4",
+      "poster": "/assets/reels/smart-villa-abu-dhabi-gate-test-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DgzsUtxB9s0/",
+      "alt": {
+        "en": "Video of the automatic gate being wired, programmed and opened for the first test",
+        "fr": "Vidéo du portail automatique raccordé, programmé puis ouvert pour le premier essai",
+        "ar": "فيديو لتوصيل البوابة الأوتوماتيكية وبرمجتها ثم فتحها في أول تجربة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/smart-villa-abu-dhabi/gate-closed.webp",
+      "alt": {
+        "en": "The automatic gate closed after its test, seen from the courtyard",
+        "fr": "Le portail automatique fermé après son essai, vu depuis la cour",
+        "ar": "البوابة الأوتوماتيكية مغلقة بعد تجربتها، من داخل الفناء"
       }
     },
     {

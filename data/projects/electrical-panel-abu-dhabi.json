@@ -48,6 +48,17 @@
       }
     },
     {
+      "type": "reel",
+      "src": "/assets/reels/electrical-panel-abu-dhabi-finished.mp4",
+      "poster": "/assets/reels/electrical-panel-abu-dhabi-finished-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DQRiC1dDznE/",
+      "alt": {
+        "en": "Short video of the finished board with every conductor dressed and fitted",
+        "fr": "Courte vidéo du tableau terminé, chaque conducteur rangé et raccordé",
+        "ar": "فيديو قصير للوحة بعد اكتمالها وكل موصل مرتب ومثبت في مكانه"
+      }
+    },
+    {
       "type": "image",
       "src": "/assets/projects/electrical-panel-abu-dhabi/cover.webp",
       "alt": {

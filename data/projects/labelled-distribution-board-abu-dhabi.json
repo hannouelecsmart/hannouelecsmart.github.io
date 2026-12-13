@@ -1,0 +1,82 @@
+{
+  "id": "labelled-distribution-board-abu-dhabi",
+  "date": "2025-06-16",
+  "location": "Abu Dhabi, UAE",
+  "categories": ["Electrical Installation"],
+
+  "title": {
+    "en": "A Distribution Board Where Every Circuit Has Its Name",
+    "fr": "Un tableau de distribution où chaque circuit porte son nom",
+    "ar": "لوحة توزيع لكل دائرة فيها اسمها"
+  },
+
+  "seo_title": {
+    "fr": "Tableau de distribution aux circuits étiquetés"
+  },
+
+  "short_description": {
+    "en": "A finished distribution board with labelled circuits, covered busbars and neatly dressed conductors.",
+    "fr": "Un tableau terminé aux circuits étiquetés, barres protégées et conducteurs soigneusement rangés.",
+    "ar": "لوحة توزيع مكتملة بدوائر موسومة وقضبان مغطاة وموصلات مرتبة بعناية."
+  },
+
+  "description": {
+    "en": "This home gained a distribution board that is as easy to read as it is to look at. Each breaker carries a label naming the circuit it protects, so anyone opening the board later knows at once which line feeds which part of the house. The busbars sit under their protective covers, the conductors follow the colour code along both sides of the board, and every end is fitted with a ferrule before it is tightened. The result is a board that is quick to inspect, simple to troubleshoot and ready to be extended. Work of this kind is carried out by qualified, authorised people, under the rules of the emirate.",
+    "fr": "Cette maison a gagné un tableau de distribution aussi facile à lire qu'agréable à regarder. Chaque disjoncteur porte une étiquette indiquant le circuit qu'il protège : quiconque ouvre le tableau plus tard sait aussitôt quelle ligne alimente quelle partie de la maison. Les barres de distribution restent sous leurs capots de protection, les conducteurs suivent le code des couleurs le long des deux côtés du tableau, et chaque extrémité reçoit un embout avant d'être serrée. Le résultat : un tableau rapide à vérifier, simple à dépanner et prêt à être étendu. Ce type de travaux est réalisé par des personnes qualifiées et autorisées, selon les règles de l'émirat.",
+    "ar": "حصل هذا المنزل على لوحة توزيع سهلة القراءة بقدر ما هي جميلة المنظر. كل قاطع يحمل ملصقاً باسم الدائرة التي يحميها، فيعرف كل من يفتح اللوحة لاحقاً فوراً أي خط يغذي أي جزء من البيت. قضبان التوزيع (busbars) تبقى تحت أغطيتها الواقية، والموصلات تتبع ترميز الألوان على جانبي اللوحة، وكل طرف يُركَّب عليه طرف معدني (ferrule) قبل شدّه. والنتيجة لوحة سريعة الفحص، سهلة في تحديد الأعطال، وجاهزة للتوسعة. وهذا النوع من الأعمال ينفّذه أشخاص مؤهلون ومصرّح لهم، وفق أنظمة الإمارة."
+  },
+
+  "cover": "/assets/projects/labelled-distribution-board-abu-dhabi/cover.webp",
+
+  "media": [
+    {
+      "type": "reel",
+      "src": "/assets/reels/labelled-distribution-board-abu-dhabi.mp4",
+      "poster": "/assets/reels/labelled-distribution-board-abu-dhabi-poster.webp",
+      "instagram_url": "https://www.instagram.com/reel/DK9wqJqvXML/",
+      "alt": {
+        "en": "Video walking along the finished board, from the labelled breakers to the dressed conductors",
+        "fr": "Vidéo parcourant le tableau terminé, des disjoncteurs étiquetés aux conducteurs rangés",
+        "ar": "فيديو يتجول في اللوحة المكتملة من القواطع الموسومة إلى الموصلات المرتبة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/labelled-distribution-board-abu-dhabi/cover.webp",
+      "alt": {
+        "en": "The finished distribution board with covered busbars and labelled breakers",
+        "fr": "Le tableau de distribution terminé, barres protégées et disjoncteurs étiquetés",
+        "ar": "لوحة التوزيع المكتملة بقضبان مغطاة وقواطع موسومة"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/labelled-distribution-board-abu-dhabi/circuit-labels.webp",
+      "alt": {
+        "en": "Close-up of breakers, each labelled with the circuit it protects",
+        "fr": "Gros plan sur les disjoncteurs, chacun étiqueté avec le circuit qu'il protège",
+        "ar": "لقطة قريبة للقواطع وعلى كل منها اسم الدائرة التي يحميها"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/labelled-distribution-board-abu-dhabi/ferrules.webp",
+      "alt": {
+        "en": "Colour-coded conductors, each end fitted with a ferrule",
+        "fr": "Conducteurs selon le code des couleurs, chaque extrémité munie d'un embout",
+        "ar": "موصلات بترميز الألوان وعلى كل طرف منها ferrule"
+      }
+    },
+    {
+      "type": "image",
+      "src": "/assets/projects/labelled-distribution-board-abu-dhabi/finished-board.webp",
+      "alt": {
+        "en": "The completed board in its wall box",
+        "fr": "Le tableau achevé dans son coffret mural",
+        "ar": "اللوحة المكتملة داخل علبتها الجدارية"
+      }
+    }
+  ],
+
+  "extra_brands": ["Schneider Electric"]
+}

@@ -164,5 +164,25 @@
     },
     "cover": "/assets/projects/knx-panel-villa-abu-dhabi/cover.webp",
     "media_count": 5
+  },
+  {
+    "id": "labelled-distribution-board-abu-dhabi",
+    "date": "2025-06-16",
+    "location": "Abu Dhabi, UAE",
+    "categories": [
+      "Electrical Installation"
+    ],
+    "title": {
+      "en": "A Distribution Board Where Every Circuit Has Its Name",
+      "fr": "Un tableau de distribution où chaque circuit porte son nom",
+      "ar": "لوحة توزيع لكل دائرة فيها اسمها"
+    },
+    "short_description": {
+      "en": "A finished distribution board with labelled circuits, covered busbars and neatly dressed conductors.",
+      "fr": "Un tableau terminé aux circuits étiquetés, barres protégées et conducteurs soigneusement rangés.",
+      "ar": "لوحة توزيع مكتملة بدوائر موسومة وقضبان مغطاة وموصلات مرتبة بعناية."
+    },
+    "cover": "/assets/projects/labelled-distribution-board-abu-dhabi/cover.webp",
+    "media_count": 5
   }
 ]

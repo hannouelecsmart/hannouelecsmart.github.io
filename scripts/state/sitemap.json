@@ -56,7 +56,7 @@
   "lastmod": "2026-12-09"
  },
  "page:previous-work.html": {
-  "hash": "fa78ec885442c1c8",
+  "hash": "76b1454b6567c819",
   "lastmod": "2026-12-13"
  },
  "page:privacy.html": {
@@ -94,6 +94,10 @@
  "project:knx-smart-home-abu-dhabi": {
   "hash": "2b398c9df0daa7c0",
   "lastmod": "2026-12-02"
+ },
+ "project:labelled-distribution-board-abu-dhabi": {
+  "hash": "8e89f62a9c2db4e0",
+  "lastmod": "2026-12-13"
  },
  "project:smart-villa-abu-dhabi": {
   "hash": "99f0abe9334381ef",
